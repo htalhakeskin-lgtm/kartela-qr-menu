@@ -62,3 +62,4 @@ docs/tasarim/temas-sayfasi.*
 
 # Personal Claude Code permissions (local only)
 .claude/settings.local.json
+/portfolyo/faz-1/

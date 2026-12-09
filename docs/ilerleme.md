@@ -4,7 +4,7 @@
 
 ## Şu an
 
-- **Etkin dilim:** Faz 1 teslimi · onay bekliyor (Faz 2 kullanıcı onayıyla başlar)
+- **Etkin dilim:** D-23 — Panel: menüler ve bölümler · ⏳ (Faz 2 onaylandı, 2026-12-09)
 - **Son yapılan:** D-22: mekân test matrisi. Taşma, dokunma, axe, görsel kalitesi rotaları kayıttan türetilir (her mekân × her dil × hızlı menü, Keşfet, bilgi + stil karosu, 404, çevrimdışı); paket ve yazı tipi yalıtımı testi (başka temanın yazı tipi ve modülü 0 bayt, platform yazı tipi mekâna inmez; izler kendi temasında var); Lighthouse matrisi her mekânın hızlı menüsü + Keşfet'i (kayıtla eşitliği birim testinde). Tam e2e 461 test. D-21 canlıda.
 - **Sıradaki adım:** Faz 2 (panel derinliği ve kanıt) kullanıcı onayından sonra; ilk iş Keşfet LCP'si (bilinen sorun).
 
@@ -219,7 +219,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - Mekânın 404'ü istemcide çiziliyor: Next.js 16.4 Cache Components'ta ön oluşturma sırasındaki `notFound()` için gövdesi boş bir "kurtarma kabuğu" üretir, 404 içeriği aynı HTML'deki Flight verisinden tarayıcıda çizilir (ek istek yok, durum kodu 404). JavaScript kapalıyken sayfa boş kalır. Next.js düzeltirse yeniden denenir.
 - Önizlemede panel oturumu otomasyonla doğrulanamadı: Vercel önizlemeleri SSO korumasının arkasında. Kod yolu üretimdekiyle aynı (izinli host listesi `VERCEL_URL` / `VERCEL_BRANCH_URL`); üretimde demo girişi doğrulandı. Önizlemeyi otomasyonla açmak için korumayı atlatma anahtarı (Protection Bypass for Automation) gerekir.
 - Ayarlar SSS ve ek ücretleri düzenlemiyor (K-49): SSS içerik yönetiminde (D-23…), ek ücretler (BR-YSL-001) yasal blokta gösterildiği dilimde.
-- Keşfet sayfalarının Lighthouse performansı yerelde 0,81–0,87 (LCP ≈ 3,3 sn simüle; açılış görseli). FCP 0,9–1,1 sn (sert eşik 1,5 sn tutuyor). Matriste performans uyarı, FCP hata (D-22). Faz 2'nin ilk işi: açılış görselinin boyutu / kalitesi ve öncelik sırası.
+- Keşfet sayfalarının Lighthouse performansı 0,90 civarında (yerel ortanca; Rakım kapakları kalite 60 ile 0,84'ten yükseldi, 2026-12-09). LCP ≈ 3,2 sn simüle (açılış görseli); FCP 0,8–1,1 sn. Matriste performans uyarı, FCP hata (D-22); 0,95 hedefi D-40 cilasında.
 - Panelin 404'ü 200 durumuyla çizilir (K-48): panel her istekte üretildiği için mekân düzeninin `notFound()`'u durum satırından sonra gelir. Sayfa oturumlu ve `noindex`; içerik aynı (BR-KRC-003: olmayan ve erişilemeyen mekân aynı görünür).
 - Saate göre menü sırası sunucuda (K-47): bir pencere sınırından sonraki ilk ziyaretçi sayfanın eski sırasını görür ve tarayıcı sırayı düzeltir (o ziyarette bir kayma), sayfa arkada yenilenir.
 - Rakım ölçüm sayfasındaki "TR · EN" yalnızca metin (dil seçici değil); EN içerikle D-14, dil seçici D-15.
