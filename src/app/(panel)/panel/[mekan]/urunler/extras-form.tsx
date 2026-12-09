@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { type ReactNode, useActionState, useState } from "react";
+import { type ReactNode, useActionState } from "react";
 
+import { ItemChecks } from "@/components/panel/item-checks";
 import { SubmitButton } from "@/components/panel/submit-button";
 import { Field, FormAlert } from "@/components/panel/ui";
 
@@ -33,55 +34,6 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
       {lead ? <p className="mt-1 text-sm text-muted-foreground">{lead}</p> : null}
       <div className="mt-4 flex flex-col gap-3">{children}</div>
     </fieldset>
-  );
-}
-
-function ItemChecks({
-  name,
-  items,
-  checked,
-}: {
-  name: string;
-  items: Choice[];
-  checked: string[];
-}) {
-  const [query, setQuery] = useState("");
-  const needle = query.trim().toLocaleLowerCase("tr-TR");
-  return (
-    <>
-      <label className="sr-only" htmlFor={`ara-${name}`}>
-        Ürün ara
-      </label>
-      <input
-        id={`ara-${name}`}
-        type="search"
-        placeholder="Ürün ara"
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value);
-        }}
-        className="min-h-11 rounded-md border border-control-border bg-surface px-3 text-base"
-      />
-      <ul className="max-h-64 overflow-y-auto rounded-md border border-border">
-        {items.map((item) => (
-          <li
-            key={item.id}
-            hidden={Boolean(needle) && !item.name.toLocaleLowerCase("tr-TR").includes(needle)}
-          >
-            <label className="flex min-h-11 items-center gap-3 px-3 text-sm">
-              <input
-                type="checkbox"
-                name={name}
-                value={item.id}
-                defaultChecked={checked.includes(item.id)}
-                className="size-5 accent-primary"
-              />
-              {item.name}
-            </label>
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }
 

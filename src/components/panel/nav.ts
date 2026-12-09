@@ -54,6 +54,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           permission: "content.edit",
           tab: true,
         },
+        {
+          label: "Seçenekler",
+          path: `${base}/secenekler`,
+          icon: "secenekler",
+          permission: "content.edit",
+        },
       ],
     },
     {

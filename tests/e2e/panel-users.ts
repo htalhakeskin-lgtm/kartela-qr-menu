@@ -151,6 +151,19 @@ export async function removeItemsNamed(prefix: string): Promise<void> {
   }
 }
 
+export async function removeOptionGroupsNamed(prefix: string): Promise<void> {
+  const db = client();
+  await db.connect();
+  try {
+    await db.query("begin");
+    await db.query("select set_config('app.platform', 'on', true)");
+    await db.query("delete from option_groups where name->>'tr' like $1", [`${prefix}%`]);
+    await db.query("commit");
+  } finally {
+    await db.end();
+  }
+}
+
 /** RFC 6238 TOTP (SHA-1, 30 s, 6 digits) from the base32 key the setup page shows. */
 export function totp(base32Key: string, now = Date.now()): string {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
