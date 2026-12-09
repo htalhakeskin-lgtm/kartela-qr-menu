@@ -11,6 +11,21 @@ export {
   saveAvailability,
 } from "./availability-panel";
 export { clearExpiredSoldOut } from "./day-end";
+export {
+  insertItem,
+  itemDetail,
+  type ItemListRow,
+  type ItemRow,
+  itemSlugTaken,
+  type ItemValues,
+  listItems,
+  type PriceRow,
+  replacePrices,
+  type SectionChoice,
+  sectionChoices,
+  setItemSections,
+  updateItem,
+} from "./items-panel";
 export { addMember, type PanelVenue, panelVenue, panelVenues } from "./members";
 export { loadVenueMenu } from "./menu";
 export {

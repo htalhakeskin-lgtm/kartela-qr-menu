@@ -34,6 +34,8 @@ const ACTIONS: Record<string, string> = {
   "content.section_created": "bölüm ekledi",
   "content.section_updated": "bölümü güncelledi",
   "content.section_deleted": "bölüm sildi",
+  "content.item_created": "ürün ekledi",
+  "content.item_updated": "ürünü güncelledi",
 };
 
 const FIELDS: Record<string, string> = {

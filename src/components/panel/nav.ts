@@ -47,6 +47,13 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
       label: "İçerik",
       items: [
         { label: "Menüler", path: `${base}/menuler`, icon: "menuler", permission: "content.edit" },
+        {
+          label: "Ürünler",
+          path: `${base}/urunler`,
+          icon: "urunler",
+          permission: "content.edit",
+          tab: true,
+        },
       ],
     },
     {

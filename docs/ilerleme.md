@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-24 — Ürün düzenleme I · ⏳
-- **Son yapılan:** D-23: panelde menüler ve bölümler. Menü ekleme / düzenleme (her dilde ad, tür, günler, iki saat penceresi, pencere dışı davranışı; sürüm kilidi), yukarı / aşağı sıralama (klavye ve dokunmayla), silme (mekânın son menüsü silinmez); bölümler iki düzey, ekle / düzenle (ad, açıklama, her dilde) / sırala / sil; işlem geçmişinde "İçerik" grubu. Keşfet kapakları kalite 60 (0,84 → 0,90); `cross-spawn` güvenlik yaması (ESLint üzerinden, yalnız geliştirme).
-- **Sıradaki adım:** D-24 — ürün düzenleme I: liste (arama, bölüm, durum, eksik bilgi süzgeci), genel bilgiler, fiyat satırları, ürün bilgisi (alerjen, diyet, bileşen, enerji), bölümlere ekleme.
+- **Etkin dilim:** D-25 — Ürün düzenleme II · ⏳
+- **Son yapılan:** D-24: ürünler. Liste (arama, bölüm, durum, eksik bilgi süzgeci adreste; telefonda sekme çubuğunda "Ürünler"), yeni ürün ve düzenleme: tür, durum, her dilde ad / tanım / bileşen, fiyat satırları (birim, etiket, tutar kuruşlu, menüde gösterilen satır; BR-FYT-001…002), alerjen, eser miktar, beslenme, acılık, enerji, porsiyon, hacim, bölüm üyelikleri; sürüm kilidi; yayındaki üründe bileşen / enerji eksikse kayıtta uyarı (BR-YSL-005). D-23 canlıda.
+- **Sıradaki adım:** D-25 — ürün düzenleme II: görsel seçimi, "Yanına" ilişkileri ve öneriler, set bileşenleri, tadım durakları.
 
 ## Gözetimsiz çalışma notları
 
@@ -80,7 +80,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | No | Dilim | Kapsam (özellik / REQ) | Efor | Öncelik | Durum | 360 px | Test |
 |---|---|---|---|---|---|---|---|
 | D-23 | Panel: menüler ve bölümler (pencereler, pencere dışı davranışı, sıralama) | QR-24 · REQ-024 · SCR-103, SCR-104 | M | P1 | ✅ | ✅ 390 / 1440 (menüler, menü) | 4 entegrasyon (form, yetki ve başka mekân, sürüm çakışması ve sıralama, bölüm düzeyi / sıralama / silme) + 1 e2e (menü + bölüm ekle, sil) |
-| D-24 | Panel: ürün düzenleme I (genel, fiyat türleri, ürün bilgisi, bileşen / enerji eksik raporu) | QR-24, QR-05 · REQ-024, REQ-005 · SCR-105, SCR-106 | M | P1 | ⏳ | — | — |
+| D-24 | Panel: ürün düzenleme I (genel, fiyat türleri, ürün bilgisi, bileşen / enerji eksik raporu) | QR-24, QR-05 · REQ-024, REQ-005 · SCR-105, SCR-106 | M | P1 | ✅ | ✅ 390 / 1440 (ürünler, ürün) | 3 entegrasyon (fiyat kuralları, yetki ve başka mekân, sürüm / fiyat / bölüm değişimi ve eksik bilgi) + 1 e2e (ürün eklenir, ziyaretçi menüsünde fiyatıyla görünür) |
 | D-25 | Panel: ürün düzenleme II (görsel seçimi, ilişkiler, set, tadım) | QR-24, QR-09 · REQ-024, REQ-009 · SCR-106 | M | P1 | ⏳ | — | — |
 | D-26 | Panel: seçenek grupları ve uyumluluk kuralları (+ kural benzetimi) | QR-24, QR-07 · REQ-024 · SCR-107 | M | P1 | ⏳ | — | — |
 | D-27 | Panel: hikâyeler (Markdown + önizleme, galeri, durak sırası) | QR-25 · REQ-025 · SCR-110 | M | P1 | ⏳ | — | — |
@@ -258,3 +258,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-11-27 · D-20 · PostgreSQL, `INSERT … ON CONFLICT DO UPDATE`'te eklenecek satırın CHECK kısıtını çakışmaya bakmadan önce denetler: yalnız `remaining`'i değiştiren bir upsert, günlük adeti olan üründe `ck_item_availability_count`'a takıldı. Kısmi değişiklik önce UPDATE, satır yoksa INSERT ile yazılır. `time[]` sütunu saniyeli (`08:00:00`) döner.
 - 2026-11-28 · D-21 · Tema kopyalanırken `sade` → yeni ad dönüşümü kelime içinde yapılmamalı ("sadece"); büyük harften önce yapılmalı (`sadeFontClassName`). Komutlar yazdıkları dosyaya ESLint `--fix` ve Prettier uygular; yoksa içe aktarma sırası ilk `pnpm lint`'te kırılır.
 - 2026-12-09 · D-23 · Sunucu eyleminden `redirect()` önce `revalidatePath` çağrılmazsa yönlendirilen liste istemci yönlendirici önbelleğinden eski hâliyle gelir. Docker Desktop yeniden başlatmada kendiliğinden açılmıyor: yerel testler ECONNREFUSED veriyorsa önce Docker.
+- 2026-12-09 · D-24 · Vercel önizlemesi "Resource provisioning failed" ile düştüyse Neon dal sınırı doludur: kapanmış Dependabot PR'larının önizlemeleri de dal tutar. Kapanan PR'ların önizlemeleri de silinmeli; sonra `vercel redeploy`.

@@ -29,3 +29,17 @@ export function keepValues(formData: FormData, names: readonly string[]): Record
     }),
   );
 }
+
+/** Like formFields, but the named fields (checkbox groups) keep every value as a list. */
+export function formWithLists(
+  formData: FormData,
+  lists: readonly string[],
+): Record<string, string | string[]> {
+  const fields: Record<string, string | string[]> = formFields<Record<string, string>>(formData);
+  for (const name of lists) {
+    fields[name] = formData
+      .getAll(name)
+      .filter((value): value is string => typeof value === "string");
+  }
+  return fields;
+}
