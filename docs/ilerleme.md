@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-27 — Hikâyeler · ⏳
-- **Son yapılan:** D-26: seçenekler (`/panel/{mekan}/secenekler`). Grup listesi (zorunlu / isteğe bağlı, en çok, seçenek ve ürün sayısı); grup sayfasında ad (her dilde), en az / en çok, seçenekler (fiyat farkı eksi olabilir, varsayılan, tükendi, eklediği alerjen ve kaybettirdiği beslenme etiketi; adı boşaltılan seçenek silinir, kimliği ve kuralları korunur), bağlı ürünler (aramalı liste), mekân geneli uyumluluk kuralları (seçilen → şu seçilemez / şu da gerekir, hedef seçenek ya da grubun herhangi biri, ziyaretçiye not) ve kural benzetimi: ziyaretçinin ürün kurucusu aynı motorla (BR-SCN-001…003), kayıtlı kurallarla, ürün ve fiyat satırı seçilerek. D-25 canlıda.
-- **Sıradaki adım:** D-27 — hikâyeler (Markdown + önizleme, galeri, durak sırası).
+- **Etkin dilim:** D-28 — Medya kütüphanesi · ⏳
+- **Son yapılan:** D-27: hikâyeler (`/panel/{mekan}/hikayeler`). Keşfet sırasıyla liste (↑ ↓), tür, dizi ve durak, durum; düzenleyicide her dilde başlık / özet / Markdown metin ve canlı önizleme (Keşfet'in aynı oluşturucusu ve güvenlik kuralları, K-34; önizleme kodu yalnız açılınca iner), dizi ve durak (bir durağı tek hikâye tutar), kapak ve galeri mekânın fotoğraflarından, anlattığı ürünler; sürüm kilidi. D-26 canlıda.
+- **Sıradaki adım:** D-28 — medya kütüphanesi: yükleme (≤ 10 MB, JPEG / PNG / WebP / AVIF, magic byte), türevler, odak noktası, alt metin (BR-MDY-001).
 
 ## Gözetimsiz çalışma notları
 
@@ -83,7 +83,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | D-24 | Panel: ürün düzenleme I (genel, fiyat türleri, ürün bilgisi, bileşen / enerji eksik raporu) | QR-24, QR-05 · REQ-024, REQ-005 · SCR-105, SCR-106 | M | P1 | ✅ | ✅ 390 / 1440 (ürünler, ürün) | 3 entegrasyon (fiyat kuralları, yetki ve başka mekân, sürüm / fiyat / bölüm değişimi ve eksik bilgi) + 1 e2e (ürün eklenir, ziyaretçi menüsünde fiyatıyla görünür) |
 | D-25 | Panel: ürün düzenleme II (görsel seçimi, ilişkiler, set, tadım) | QR-24, QR-09 · REQ-024, REQ-009 · SCR-106 | M | P1 | ✅ | ✅ 390 / 1440 (ürün: görsel ve ilişkiler) | 4 entegrasyon (BR-ILS-001 ve sınırlar, eşleşme kaydı ve başka mekân, set / tadım sırası, yetki) + e2e adımı (eşleşme seçilir, ziyaretçi ürün panelinde "Yanına" görünür) |
 | D-26 | Panel: seçenek grupları ve uyumluluk kuralları (+ kural benzetimi) | QR-24, QR-07 · REQ-024 · SCR-107 | M | P1 | ✅ | ✅ 390 / 1440 (seçenekler, grup, kurallar, benzetim) | 5 entegrasyon (BR-SCN-001 sınırları, grup ekleme ve başka mekânın ürünü, kimlik korunarak kayıt + BR-SCN-003 kuralı + ziyaretçi menüsü, seçenek silme kuralını götürür, yetki ve silme) + 1 e2e (grup ekle, kural kur, benzetimde seçenek kapanır, grubu sil) |
-| D-27 | Panel: hikâyeler (Markdown + önizleme, galeri, durak sırası) | QR-25 · REQ-025 · SCR-110 | M | P1 | ⏳ | — | — |
+| D-27 | Panel: hikâyeler (Markdown + önizleme, galeri, durak sırası) | QR-25 · REQ-025 · SCR-110 | M | P1 | ✅ | ✅ 390 / 1440 (liste, düzenleyici, önizleme, fotoğraflar) | 4 entegrasyon (form kuralları, ürün / fotoğraf başka mekândan yok sayılır, sürüm kilidi ve dizi durağı tekliği, sıra + yetki + silme) + 1 e2e (hikâye yazılır, önizlemede ara başlık, Keşfet'te görünür) |
 | D-28 | Medya kütüphanesi: yükleme (Blob, magic byte, `sharp` türevleri), stok kaydı, odak noktası, alt metin | QR-25 · REQ-025 · SCR-111 | M | P1 | ⏳ | — | — |
 | D-29 | Panel: çeviriler (eksik alanlar, dil ekle / kaldır, RTL önizleme) | QR-26 · REQ-026 · SCR-112 | M | P1 | ⏳ | — | — |
 | D-30 | Toplu fiyat + fiyat geçmişi + geri alma | QR-27 · REQ-027 · SCR-113 | M | P1 | ⏳ | — | — |
@@ -209,6 +209,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-11-27 | D-20 / müsaitlik, günün menüsü 1440, 390 | plan §12 en sık üç iş, 07-mobil | Tükendi düğmesi satırın sağında başparmak erişiminde, adet ± 44 px, arama yapışkan; az kullanılan ayarlar "Ayrıntılar" altında. Telefonda satırlar uzun ama tek dokunuş görünür | ✅ |
 | 2026-12-09 | D-25 / ürün: görsel ve ilişkiler 1440, 390 | 07-mobil, GK-08 | Fotoğraf ızgarası (telefonda 3, masaüstünde 6 sütun), seçili kare çerçeveyle; ürün listeleri aramalı, kaydırmalı kutuda. Bulgu: telefonda ürün formunun sabit "Ürünü kaydet" çubuğu ilişkiler bölümünün üstünde de duruyordu (iki ayrı form, yanlış düğme) → çubuk kendi formunda yapışkan; arayüz metninde iç karar numarası (K-23) → kaldırıldı | ✅ düzeltildi |
 | 2026-12-09 | D-26 / seçenekler, grup 1440, 390 | 13-yonetim-paneli §5, 07-mobil | Liste tek kart içinde satırlar; grup sayfası bölümlü tek form, telefonda kaydet çubuğu formda yapışkan; seçenek satırında alerjen / beslenme `details` altında (az kullanılır). Benzetim ziyaretçinin gördüğü sözcüklerle (zorunlu, en çok, nedenli kapanma, toplam). Bulgu: telefonda üç boş kural satırı bir ekran boyu yer kaplıyordu → kayıtlı + 1 (en az 2) | ✅ düzeltildi |
+| 2026-12-09 | D-27 / hikâyeler, düzenleyici 1440, 390 | 13-yonetim-paneli §5, K-34 | Liste ↑ ↓ ile Keşfet sırası; düzenleyicide önizleme Keşfet'in oluşturucusuyla, panelin nötr yazısında (alt çizgili bağlantı, madde, ara başlık); diğer diller açılır bölümde; kapak / galeri ızgarası ürün sayfasıyla aynı. Bulgu: telefonda nadiren kullanılan dizi ve durak alanları ilk ekranı kaplıyordu → "Dizi ve durak" açılır bölümü (dizideki hikâyede açık gelir) | ✅ düzeltildi |
 | 2026-11-05 | D-15 / 768 px dokunma hedefi (CI) | 07-mobil | "Hızlı" bağlantısı CI'ın yazı tipleriyle 44 px'in biraz altında ölçüldü → en az 44 px genişlik | ✅ düzeltildi |
 
 ## Kalite kapısı raporu
@@ -263,3 +264,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-09 · D-24 · Vercel önizlemesi "Resource provisioning failed" ile düştüyse Neon dal sınırı doludur: kapanmış Dependabot PR'larının önizlemeleri de dal tutar. Kapanan PR'ların önizlemeleri de silinmeli; sonra `vercel redeploy`.
 - 2026-12-09 · D-25 · Aynı sayfada iki form varken telefonda `fixed` kaydet çubuğu ikinci formun üstünde de görünür ve yanlış formu kaydettirir; çubuk `sticky` olmalı ki kendi formuyla kaybolsun. `aria-hidden` başlık (görünen başlık, adı `legend`'den gelen fieldset) rolle bulunmaz; testte `group` adı kullanılır.
 - 2026-12-09 · D-26 · Formdan gelen seçenekleri silip yeniden eklemek, onlara bağlı kuralları (FK cascade) sessizce siler; satır kimliği gizli alanla taşınır ve yerinde güncellenir. Aynı kayıtta iki seçenek anahtar değiştirebileceği için benzersiz anahtar önce geçici değere çekilir. Panelde ziyaretçi davranışını göstermek için ayrı bir taklit yazılmadı: benzetim, temanın kullandığı saf yapılandırıcıyı (`evaluate` / `toggle`) aynen çalıştırır.
+- 2026-12-09 · D-27 · Ziyaretçinin Markdown oluşturucusu (react-markdown) sunucuya özgü değil; panel önizlemesi aynı bileşeni `next/dynamic` ile yalnız "Önizleme"ye basılınca yükler, ayrı bir önizleme uç noktası ya da HTML dizgisi gerekmez. Önizlemede metin alanı DOM'dan kaldırılmaz, `hidden` olur; yoksa form gönderilirken metin kaybolur.

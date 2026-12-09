@@ -39,6 +39,10 @@ const ACTIONS: Record<string, string> = {
   "content.option_group_created": "seçenek grubu ekledi",
   "content.option_group_updated": "seçenek grubunu güncelledi",
   "content.option_group_deleted": "seçenek grubunu sildi",
+  "content.story_created": "hikâye ekledi",
+  "content.story_updated": "hikâyeyi güncelledi",
+  "content.story_deleted": "hikâyeyi sildi",
+  "content.story_moved": "hikâyenin sırasını değiştirdi",
   "content.item_extras": "ürünün görselini ve ilişkilerini güncelledi",
 };
 
