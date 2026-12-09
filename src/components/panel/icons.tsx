@@ -10,6 +10,7 @@ const PATHS = {
   cikis: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
   dis: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   kapat: "M6 6l12 12M18 6 6 18",
+  menuler: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h4",
   musaitlik: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-3.5-9 2.5 2.5 4.5-5",
   gunun: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   ayarlar: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",

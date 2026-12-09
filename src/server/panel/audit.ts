@@ -15,6 +15,7 @@ export const AUDIT_PAGE = 50;
 export const AUDIT_GROUPS = [
   { key: "members", label: "Ekip" },
   { key: "settings", label: "Ayarlar" },
+  { key: "content", label: "İçerik" },
   { key: "availability", label: "Müsaitlik" },
 ] as const;
 export type AuditGroup = (typeof AUDIT_GROUPS)[number]["key"];
@@ -26,6 +27,13 @@ const ACTIONS: Record<string, string> = {
   "members.removed": "ekipten çıkardı",
   "members.invitation_revoked": "daveti geri aldı",
   "settings.updated": "mekân bilgilerini güncelledi",
+  "content.menu_created": "menü ekledi",
+  "content.menu_updated": "menüyü güncelledi",
+  "content.menu_deleted": "menü sildi",
+  "content.menu_moved": "menü sırasını değiştirdi",
+  "content.section_created": "bölüm ekledi",
+  "content.section_updated": "bölümü güncelledi",
+  "content.section_deleted": "bölüm sildi",
 };
 
 const FIELDS: Record<string, string> = {
