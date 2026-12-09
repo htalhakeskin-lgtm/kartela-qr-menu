@@ -6,6 +6,7 @@ import { NoPermission } from "@/components/panel/no-permission";
 import { uiText } from "@/platform/i18n/ui";
 import { ALLERGENS, DIETS } from "@/platform/menu/vocabulary";
 import { getVenue } from "@/platform/tenant/registry";
+import { COMPONENT_ROWS, COURSE_ROWS, itemExtrasView } from "@/server/panel/item-extras";
 import {
   itemEditView,
   KIND_LABELS,
@@ -15,6 +16,7 @@ import {
 } from "@/server/panel/items";
 import { requireVenuePage } from "@/server/panel/session";
 
+import { ExtrasForm } from "../extras-form";
 import { ItemForm, type ItemInitial } from "../item-form";
 
 export const metadata: Metadata = { title: "Ürün" };
@@ -44,6 +46,7 @@ export default async function ItemPage({
   const locales = [...(getVenue(venue.slug)?.locales ?? ["tr"])];
   const ui = uiText("tr");
   const item = view.detail?.item;
+  const extras = item ? await itemExtrasView(venue.id, item.id) : null;
 
   const text: Record<string, string> = {};
   for (const locale of locales) {
@@ -88,7 +91,7 @@ export default async function ItemPage({
       </h1>
       {saved ? (
         <p role="status" className="mt-4 rounded-md bg-surface-muted px-4 py-3 text-sm">
-          Ürün eklendi. Fotoğraf, ilişkiler ve seçenekler sonraki sekmelerde.
+          Ürün eklendi. Fotoğrafı ve ilişkileri aşağıdan ekleyebilirsiniz.
         </p>
       ) : null}
       <div className="mt-6">
@@ -112,6 +115,25 @@ export default async function ItemPage({
           }}
         />
       </div>
+      {item && extras?.extras ? (
+        <section aria-labelledby="gorsel-iliskiler" className="mt-10">
+          <h2 id="gorsel-iliskiler" className="text-xl font-semibold tracking-tight">
+            Görsel ve ilişkiler
+          </h2>
+          <div className="mt-4">
+            <ExtrasForm
+              venueId={venue.id}
+              itemId={item.id}
+              kind={item.kind}
+              media={extras.media}
+              items={extras.items}
+              initial={extras.extras}
+              componentRows={Math.max(COMPONENT_ROWS, extras.extras.components.length + 1)}
+              courseRows={Math.max(COURSE_ROWS, extras.extras.courses.length + 1)}
+            />
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

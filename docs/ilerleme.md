@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-25 — Ürün düzenleme II · ⏳
-- **Son yapılan:** D-24: ürünler. Liste (arama, bölüm, durum, eksik bilgi süzgeci adreste; telefonda sekme çubuğunda "Ürünler"), yeni ürün ve düzenleme: tür, durum, her dilde ad / tanım / bileşen, fiyat satırları (birim, etiket, tutar kuruşlu, menüde gösterilen satır; BR-FYT-001…002), alerjen, eser miktar, beslenme, acılık, enerji, porsiyon, hacim, bölüm üyelikleri; sürüm kilidi; yayındaki üründe bileşen / enerji eksikse kayıtta uyarı (BR-YSL-005). D-23 canlıda.
-- **Sıradaki adım:** D-25 — ürün düzenleme II: görsel seçimi, "Yanına" ilişkileri ve öneriler, set bileşenleri, tadım durakları.
+- **Etkin dilim:** D-26 — Seçenek grupları ve kurallar · ⏳
+- **Son yapılan:** D-25: ürün düzenleme II. Ürün sayfasında ayrı kaydedilen "Görsel ve ilişkiler" bölümü: mekânın medyasından fotoğraf (ya da fotoğrafsız), "Yanına" eşleşmeleri ve öneriler (aramalı liste, en çok 6; ürün kendisiyle ilişkilenemez, BR-ILS-001; başka mekânın ürünü yok sayılır), set bileşenleri (adetli), tadım durakları (sıralı, isteğe bağlı ürün bağlantısı). Telefonda ürün formunun Kaydet çubuğu artık yalnız kendi formu görünürken yapışık. D-24 canlıda.
+- **Sıradaki adım:** D-26 — seçenek grupları ve uyumluluk kuralları (+ kural benzetimi).
 
 ## Gözetimsiz çalışma notları
 
@@ -81,7 +81,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 |---|---|---|---|---|---|---|---|
 | D-23 | Panel: menüler ve bölümler (pencereler, pencere dışı davranışı, sıralama) | QR-24 · REQ-024 · SCR-103, SCR-104 | M | P1 | ✅ | ✅ 390 / 1440 (menüler, menü) | 4 entegrasyon (form, yetki ve başka mekân, sürüm çakışması ve sıralama, bölüm düzeyi / sıralama / silme) + 1 e2e (menü + bölüm ekle, sil) |
 | D-24 | Panel: ürün düzenleme I (genel, fiyat türleri, ürün bilgisi, bileşen / enerji eksik raporu) | QR-24, QR-05 · REQ-024, REQ-005 · SCR-105, SCR-106 | M | P1 | ✅ | ✅ 390 / 1440 (ürünler, ürün) | 3 entegrasyon (fiyat kuralları, yetki ve başka mekân, sürüm / fiyat / bölüm değişimi ve eksik bilgi) + 1 e2e (ürün eklenir, ziyaretçi menüsünde fiyatıyla görünür) |
-| D-25 | Panel: ürün düzenleme II (görsel seçimi, ilişkiler, set, tadım) | QR-24, QR-09 · REQ-024, REQ-009 · SCR-106 | M | P1 | ⏳ | — | — |
+| D-25 | Panel: ürün düzenleme II (görsel seçimi, ilişkiler, set, tadım) | QR-24, QR-09 · REQ-024, REQ-009 · SCR-106 | M | P1 | ✅ | ✅ 390 / 1440 (ürün: görsel ve ilişkiler) | 4 entegrasyon (BR-ILS-001 ve sınırlar, eşleşme kaydı ve başka mekân, set / tadım sırası, yetki) + e2e adımı (eşleşme seçilir, ziyaretçi ürün panelinde "Yanına" görünür) |
 | D-26 | Panel: seçenek grupları ve uyumluluk kuralları (+ kural benzetimi) | QR-24, QR-07 · REQ-024 · SCR-107 | M | P1 | ⏳ | — | — |
 | D-27 | Panel: hikâyeler (Markdown + önizleme, galeri, durak sırası) | QR-25 · REQ-025 · SCR-110 | M | P1 | ⏳ | — | — |
 | D-28 | Medya kütüphanesi: yükleme (Blob, magic byte, `sharp` türevleri), stok kaydı, odak noktası, alt metin | QR-25 · REQ-025 · SCR-111 | M | P1 | ⏳ | — | — |
@@ -207,6 +207,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-11-05 | D-18b / ayarlar, ekip, işlem geçmişi, parola sıfırlama 1440, 390 | plan §11.8, 13-yonetim-paneli §5, §8, §10 | Ayarlar bölümlü tek form, telefonda Kaydet alt çubukta; ekip telefonda kart listesi; işlem geçmişi süzgeç çipleriyle. Bulgular: telefonlar formda E.164 görünüyordu → `0542 311 58 88`; silinmiş kullanıcının işlemi "Sistem" görünüyordu → "Silinmiş kullanıcı"; ilk atama "— → Personel" → "Personel"; tanıtım alanı telefonda metni kesiyordu → 4 satır. Davet testi Rakım'ın demo verisine yazıyordu → fikstür mekâna taşındı | ✅ düzeltildi |
 | 2026-11-27 | D-19 / mekân yönetimi, mekân, kullanıcılar 1440, 390 | 13-yonetim-paneli §3, §5 | Kart listesi telefonda; alan adı durumları metinle (renk kodu yok); demo yöneticide salt okunur notu. Bulgu: yarıda kalan test koşuları fikstür mekâna alan adı bırakıyordu → test kendi alan adını temizler | ✅ düzeltildi |
 | 2026-11-27 | D-20 / müsaitlik, günün menüsü 1440, 390 | plan §12 en sık üç iş, 07-mobil | Tükendi düğmesi satırın sağında başparmak erişiminde, adet ± 44 px, arama yapışkan; az kullanılan ayarlar "Ayrıntılar" altında. Telefonda satırlar uzun ama tek dokunuş görünür | ✅ |
+| 2026-12-09 | D-25 / ürün: görsel ve ilişkiler 1440, 390 | 07-mobil, GK-08 | Fotoğraf ızgarası (telefonda 3, masaüstünde 6 sütun), seçili kare çerçeveyle; ürün listeleri aramalı, kaydırmalı kutuda. Bulgu: telefonda ürün formunun sabit "Ürünü kaydet" çubuğu ilişkiler bölümünün üstünde de duruyordu (iki ayrı form, yanlış düğme) → çubuk kendi formunda yapışkan; arayüz metninde iç karar numarası (K-23) → kaldırıldı | ✅ düzeltildi |
 | 2026-11-05 | D-15 / 768 px dokunma hedefi (CI) | 07-mobil | "Hızlı" bağlantısı CI'ın yazı tipleriyle 44 px'in biraz altında ölçüldü → en az 44 px genişlik | ✅ düzeltildi |
 
 ## Kalite kapısı raporu
@@ -259,3 +260,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-11-28 · D-21 · Tema kopyalanırken `sade` → yeni ad dönüşümü kelime içinde yapılmamalı ("sadece"); büyük harften önce yapılmalı (`sadeFontClassName`). Komutlar yazdıkları dosyaya ESLint `--fix` ve Prettier uygular; yoksa içe aktarma sırası ilk `pnpm lint`'te kırılır.
 - 2026-12-09 · D-23 · Sunucu eyleminden `redirect()` önce `revalidatePath` çağrılmazsa yönlendirilen liste istemci yönlendirici önbelleğinden eski hâliyle gelir. Docker Desktop yeniden başlatmada kendiliğinden açılmıyor: yerel testler ECONNREFUSED veriyorsa önce Docker.
 - 2026-12-09 · D-24 · Vercel önizlemesi "Resource provisioning failed" ile düştüyse Neon dal sınırı doludur: kapanmış Dependabot PR'larının önizlemeleri de dal tutar. Kapanan PR'ların önizlemeleri de silinmeli; sonra `vercel redeploy`.
+- 2026-12-09 · D-25 · Aynı sayfada iki form varken telefonda `fixed` kaydet çubuğu ikinci formun üstünde de görünür ve yanlış formu kaydettirir; çubuk `sticky` olmalı ki kendi formuyla kaybolsun. `aria-hidden` başlık (görünen başlık, adı `legend`'den gelen fieldset) rolle bulunmaz; testte `group` adı kullanılır.

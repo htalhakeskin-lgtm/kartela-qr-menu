@@ -12,6 +12,16 @@ export {
 } from "./availability-panel";
 export { clearExpiredSoldOut } from "./day-end";
 export {
+  type ExtrasValues,
+  type ItemExtras,
+  itemExtras,
+  knownItemIds,
+  knownMediaId,
+  type MediaChoice,
+  mediaChoices,
+  saveItemExtrasRows,
+} from "./item-extras";
+export {
   insertItem,
   itemDetail,
   type ItemListRow,
