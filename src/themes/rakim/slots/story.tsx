@@ -89,6 +89,9 @@ function Cover({
       height={story.cover.height}
       sizes={sizes}
       priority={priority}
+      // Keşfet's covers load together on a phone and the opening one is the LCP: quality 60 keeps
+      // them ~30 % lighter (D-40: Lighthouse 0.84 → 0.91); sharpness is the pixel count (GK-04).
+      quality={60}
       className={`object-cover ${className}`}
       style={{ objectPosition: `${String(story.cover.focalX)}% ${String(story.cover.focalY)}%` }}
     />
