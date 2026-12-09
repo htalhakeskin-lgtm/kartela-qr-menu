@@ -164,7 +164,7 @@ export function ItemForm({
     });
 
   return (
-    <form action={action} className="flex flex-col gap-4 pb-24 md:pb-0">
+    <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="venueId" value={venueId} />
       <input type="hidden" name="mekan" value={slug} />
       {initial.id ? <input type="hidden" name="itemId" value={initial.id} /> : null}
@@ -319,7 +319,7 @@ export function ItemForm({
         )}
       </Section>
 
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-surface px-4 py-3 md:static md:border-0 md:bg-transparent md:p-0">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 -mx-4 border-t border-border bg-surface px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
         <SubmitButton pending="Kaydediliyor…" className="w-full md:w-auto">
           {initial.id ? "Ürünü kaydet" : "Ürünü ekle"}
         </SubmitButton>
