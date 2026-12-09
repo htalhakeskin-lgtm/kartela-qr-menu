@@ -60,6 +60,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           icon: "secenekler",
           permission: "content.edit",
         },
+        {
+          label: "Hikâyeler",
+          path: `${base}/hikayeler`,
+          icon: "hikayeler",
+          permission: "content.edit",
+        },
       ],
     },
     {
