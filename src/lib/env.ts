@@ -27,6 +27,8 @@ const schema = z
     EMAIL_FROM: z.string().min(3).optional(),
     BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
     SENTRY_DSN: z.url().optional(),
+    // Set by Vercel ("1"): uploads then need the Blob store, never the local disk (D-28).
+    VERCEL: z.string().optional(),
     // Set by Vercel: host names of this deployment.
     VERCEL_URL: z.string().optional(),
     VERCEL_BRANCH_URL: z.string().optional(),

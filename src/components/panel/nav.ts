@@ -66,6 +66,7 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           icon: "hikayeler",
           permission: "content.edit",
         },
+        { label: "Medya", path: `${base}/medya`, icon: "medya", permission: "content.edit" },
       ],
     },
     {

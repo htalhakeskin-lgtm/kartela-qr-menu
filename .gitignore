@@ -63,3 +63,6 @@ docs/tasarim/temas-sayfasi.*
 # Personal Claude Code permissions (local only)
 .claude/settings.local.json
 /portfolyo/faz-1/
+
+# Local media store when no Blob token (D-28)
+/.data/
