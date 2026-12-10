@@ -11,6 +11,7 @@ import { ALLERGENS, DIETS, ITEM_KINDS, ITEM_STATUSES } from "@/platform/menu/voc
 import { venueAction, type VenueContext } from "@/server/action";
 import {
   insertItem,
+  insertPriceBatch,
   itemDetail,
   type ItemListRow,
   itemSlugTaken,
@@ -18,6 +19,7 @@ import {
   listItems,
   type PriceRow,
   recordAudit,
+  recordPriceChanges,
   replacePrices,
   type SectionChoice,
   sectionChoices,
@@ -197,7 +199,20 @@ async function saveRest(
   values: { prices: PriceRow[]; sectionIds: string[] },
 ) {
   const known = new Set((await sectionChoices(ctx.tx)).map((section) => section.id));
-  await replacePrices(ctx.tx, ctx.venueId, itemId, values.prices);
+  const changed = await replacePrices(ctx.tx, ctx.venueId, itemId, values.prices);
+  if (changed.length > 0) {
+    // A single edit joins the price history (REQ-027) as its own batch.
+    const batchId = await insertPriceBatch(ctx.tx, ctx.venueId, {
+      kind: "edit",
+      actorId: ctx.session.user.id,
+    });
+    await recordPriceChanges(
+      ctx.tx,
+      ctx.venueId,
+      batchId,
+      changed.map((change) => ({ ...change, itemId })),
+    );
+  }
   await setItemSections(
     ctx.tx,
     ctx.venueId,

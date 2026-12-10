@@ -17,6 +17,7 @@ export const AUDIT_GROUPS = [
   { key: "settings", label: "Ayarlar" },
   { key: "content", label: "İçerik" },
   { key: "availability", label: "Müsaitlik" },
+  { key: "prices", label: "Fiyatlar" },
 ] as const;
 export type AuditGroup = (typeof AUDIT_GROUPS)[number]["key"];
 
@@ -47,6 +48,8 @@ const ACTIONS: Record<string, string> = {
   "content.media_updated": "fotoğrafın alt metnini ya da odağını değiştirdi",
   "content.media_deleted": "fotoğraf sildi",
   "content.translations_saved": "çevirileri güncelledi",
+  "prices.bulk_applied": "toplu fiyat güncellemesi uyguladı",
+  "prices.bulk_reverted": "toplu fiyat güncellemesini geri aldı",
   "content.item_extras": "ürünün görselini ve ilişkilerini güncelledi",
 };
 

@@ -78,6 +78,7 @@ export type MenuBase = {
   groupId: string;
   optionId: string;
   otherOptionId: string;
+  priceBatchId: string;
 };
 
 type FixtureContext = { userId: string; base: MenuBase };
@@ -127,7 +128,12 @@ export async function createMenuBase(tx: TenantTx, venueId: string): Promise<Men
       bodyMd: { tr: "Gövde." },
     })
     .returning({ id: tables.stories.id });
+  const [batch] = await tx
+    .insert(tables.priceBatches)
+    .values({ venueId, kind: "edit" })
+    .returning({ id: tables.priceBatches.id });
   return {
+    priceBatchId: batch!.id,
     storyId: story!.id,
     menuId: menu!.id,
     sectionId: section!.id,
@@ -201,6 +207,15 @@ export const tenantFixtures: Record<string, Fixture> = {
     itemId: base.itemId,
     unit: "half",
     amountMinor: 14000,
+  })),
+  price_batches: fixture(tables.priceBatches, (venueId) => ({ venueId, kind: "bulk", rule: {} })),
+  price_changes: fixture(tables.priceChanges, (venueId, { base }) => ({
+    venueId,
+    batchId: base.priceBatchId,
+    itemId: base.itemId,
+    itemPriceId: base.itemId,
+    oldMinor: 9000,
+    newMinor: 9500,
   })),
   option_groups: fixture(tables.optionGroups, (venueId) => ({
     venueId,

@@ -158,17 +158,49 @@ export async function updateItem(
 }
 
 /** The product's price lines become exactly these, in this order. */
+/** A price line whose amount a save changed: the history records it (D-30, REQ-027). */
+export type PriceLineChange = { itemPriceId: string; oldMinor: number; newMinor: number };
+
+/**
+ * The product's price lines become exactly these. Lines are matched by position and updated in
+ * place, so a line keeps its id (price history and bulk undo find it by id, BR-FYT-004); extra
+ * lines are added, missing ones removed. Returns the lines whose amount changed.
+ */
 export async function replacePrices(
   tx: TenantTx,
   venueId: string,
   itemId: string,
   lines: readonly PriceRow[],
-): Promise<void> {
-  await tx.delete(itemPrices).where(eq(itemPrices.itemId, itemId));
-  if (lines.length === 0) return;
-  await tx
-    .insert(itemPrices)
-    .values(lines.map((line, sort) => ({ venueId, itemId, sort, ...line })));
+): Promise<PriceLineChange[]> {
+  const existing = await tx
+    .select({ id: itemPrices.id, amountMinor: itemPrices.amountMinor })
+    .from(itemPrices)
+    .where(eq(itemPrices.itemId, itemId))
+    .orderBy(asc(itemPrices.sort), asc(itemPrices.id));
+  const extra = existing.slice(lines.length).map((line) => line.id);
+  if (extra.length > 0) await tx.delete(itemPrices).where(inArray(itemPrices.id, extra));
+  // One default per product (unique index): clear it first, set it again below.
+  await tx.update(itemPrices).set({ isDefault: false }).where(eq(itemPrices.itemId, itemId));
+  const changes: PriceLineChange[] = [];
+  for (const [sort, line] of lines.entries()) {
+    const current = existing[sort];
+    if (current) {
+      await tx
+        .update(itemPrices)
+        .set({ ...line, sort })
+        .where(eq(itemPrices.id, current.id));
+      if (current.amountMinor !== line.amountMinor) {
+        changes.push({
+          itemPriceId: current.id,
+          oldMinor: current.amountMinor,
+          newMinor: line.amountMinor,
+        });
+      }
+    } else {
+      await tx.insert(itemPrices).values({ venueId, itemId, sort, ...line });
+    }
+  }
+  return changes;
 }
 
 /** The product is listed in exactly these sections; a new link goes to the section's end. */

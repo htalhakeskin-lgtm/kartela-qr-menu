@@ -12,6 +12,8 @@ const PATHS = {
   kapat: "M6 6l12 12M18 6 6 18",
   menuler: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h4",
   urunler: "M4 7h16l-1.5 12h-13zM9 7V5a3 3 0 0 1 6 0v2",
+  fiyatlar:
+    "M3.5 12.5 11 5h8v8l-7.5 7.5a1.5 1.5 0 0 1-2.1 0l-5.9-5.9a1.5 1.5 0 0 1 0-2.1ZM15.5 8.5h.01",
   secenekler: "M5 5h3v3H5zM5 11h3v3H5zM5 17h3v3H5zM11 6.5h9M11 12.5h9M11 18.5h9",
   hikayeler:
     "M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5V5.5ZM12 6v13.5",
