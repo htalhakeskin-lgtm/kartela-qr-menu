@@ -137,17 +137,24 @@ test.describe("Rakım signatures (D-17, REQ-020)", () => {
     request,
   }) => {
     // Expected from the content file's schedules at this moment, in Istanbul time.
-    const menus = rakimMenu.menus.map((menu) => ({
-      name: menu.name.tr,
-      // The content file's input type: weekdays are plain numbers there.
-      schedule: (menu.schedule ?? null) as MenuSchedule | null,
-      outsideWindow: "dim" as const,
-    }));
+    // A password menu is a locked entry at the end of the list (K-60), outside the serving order.
+    const locked = rakimMenu.menus.filter((menu) => "password" in menu && menu.password);
+    const menus = rakimMenu.menus
+      .filter((menu) => !locked.includes(menu))
+      .map((menu) => ({
+        name: menu.name.tr,
+        // The content file's input type: weekdays are plain numbers there.
+        schedule: (menu.schedule ?? null) as MenuSchedule | null,
+        outsideWindow: "dim" as const,
+      }));
     const order = orderMenus(menus, new Date(), "Europe/Istanbul");
     const html = await (await request.get("/", { headers: { host: venueHost("rakim") } })).text();
     const positions = order.map((entry) => html.indexOf(`>${entry.menu.name}</span></h2>`));
     expect(positions.every((position) => position > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    for (const menu of locked) {
+      expect(html.indexOf(`>${menu.name.tr}</span></h2>`)).toBeGreaterThan(Math.max(...positions));
+    }
 
     await page.goto(venueUrl("rakim"));
     const first = order[0]!;
