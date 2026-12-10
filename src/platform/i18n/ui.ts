@@ -97,9 +97,35 @@ export type UiText = {
   offlineTitle: string;
   offlineBody: string;
   until: string;
+  /** Password menu (SCR-006, BR-GZL-001). */
+  secret: {
+    locked: string;
+    lead: string;
+    enter: string;
+    password: string;
+    open: string;
+    wrong: string;
+    tooMany: (minutes: number) => string;
+    demoHint: string;
+    back: string;
+    failed: string;
+  };
 };
 
 const tr: UiText = {
+  secret: {
+    locked: "Şifreli bölüm",
+    lead: "Bu bölüm mekânın misafirlerine açık. Şifreyi görevliden isteyebilirsiniz.",
+    enter: "Şifreyi girin",
+    password: "Şifre",
+    open: "Aç",
+    wrong: "Şifre doğru değil. Şifreyi mekândaki görevliden isteyebilirsiniz.",
+    tooMany: (minutes) =>
+      `Çok fazla deneme yapıldı. ${String(minutes)} dakika sonra tekrar deneyin.`,
+    demoHint: "Demo şifresi",
+    back: "Menüye dön",
+    failed: "Şifre şu anda denetlenemedi. Biraz sonra tekrar deneyin.",
+  },
   until: "bitiş",
   offline: "Çevrimdışı",
   lastUpdate: "son güncelleme",
@@ -229,6 +255,18 @@ const tr: UiText = {
 };
 
 const en: UiText = {
+  secret: {
+    locked: "Password section",
+    lead: "This section is for the venue's guests. Ask the staff for the password.",
+    enter: "Enter the password",
+    password: "Password",
+    open: "Open",
+    wrong: "That password is not right. Ask the staff for the password.",
+    tooMany: (minutes) => `Too many tries. Try again in ${String(minutes)} min.`,
+    demoHint: "Demo password",
+    back: "Back to the menu",
+    failed: "The password could not be checked just now. Try again shortly.",
+  },
   until: "until",
   offline: "Offline",
   lastUpdate: "last updated",
@@ -357,6 +395,18 @@ const en: UiText = {
 };
 
 const ar: UiText = {
+  secret: {
+    locked: "قسم محمي بكلمة مرور",
+    lead: "هذا القسم لضيوف المكان. اطلب كلمة المرور من الموظفين.",
+    enter: "أدخل كلمة المرور",
+    password: "كلمة المرور",
+    open: "فتح",
+    wrong: "كلمة المرور غير صحيحة. اطلبها من الموظفين.",
+    tooMany: (minutes) => `محاولات كثيرة. حاول مرة أخرى بعد ${String(minutes)} دقيقة.`,
+    demoHint: "كلمة مرور العرض",
+    back: "العودة إلى القائمة",
+    failed: "تعذر التحقق من كلمة المرور الآن. حاول بعد قليل.",
+  },
   until: "حتى",
   offline: "غير متصل",
   lastUpdate: "آخر تحديث",

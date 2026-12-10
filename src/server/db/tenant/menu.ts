@@ -336,3 +336,16 @@ function strip(section: MenuSection & { menuId?: string; parentId?: string | nul
     children: section.children.map(strip),
   };
 }
+
+/** A menu's access by slug (SCR-006, BR-GZL-001): the gate reads the hash, nothing else. */
+export async function menuAccessOf(
+  tx: TenantTx,
+  slug: string,
+): Promise<{ id: string; access: string; passwordHash: string | null } | null> {
+  const [row] = await tx
+    .select({ id: menus.id, access: menus.access, passwordHash: menus.passwordHash })
+    .from(menus)
+    .where(eq(menus.slug, slug))
+    .limit(1);
+  return row ?? null;
+}

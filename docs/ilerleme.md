@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-37 — Özel durumlar · ⏳
-- **Son yapılan:** D-36: ürün formunda "Önizle": kaydedilmemiş değerler kaydetmeyle aynı denetimden geçip mekânın kendi kurucusuyla temanın ürün görünümüne çevrilir; panel temanın önizleme sayfasını kendi kökeninde 390 px telefon çerçevesinde açar ve ürünü `postMessage` ile yollar (satır + açık ürün paneli, dil seçilebilir). Sayfa yalnız aynı kökenden çerçevelenir ve dizinlenmez (K-59). D-35 PR #54.
-- **Sıradaki adım:** D-37 — özel durumlar: şifreli gizli bölüm, bağlama göre menü ve token, gün dilimi token'ları.
+- **Etkin dilim:** D-38 — Platform tanıtım sayfası · ⏳
+- **Son yapılan:** D-37: şifreli menü (Rakım'da "Barista defteri", demo şifresi `defter`): statik sayfa yalnız adını taşır, içerik `/gizli/{menü}` kapısında sunucuda şifre denetiminden sonra istek başına gelir (P-02 hız sınırı, oturumluk imzalı çerez, şifre değişince oturumlar kapanır); panelde menü formuna erişim ve "yalnızca şu QR'larda" seçimi; QR ile gelen misafirin başlığında "Masa 3 · Gün boyu" (K-60). D-36 PR #55.
+- **Sıradaki adım:** D-38 — platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema; telefonda ilk ekranda baskın görsel.
 
 ## Gözetimsiz çalışma notları
 
@@ -93,7 +93,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | D-34 | Çerezsiz istatistik I: olay ucu (`sendBeacon`), toplama tabloları, hız sınırı, 10 haftalık tohum geçmişi | QR-31 · REQ-031 | M | P1 | ✅ | — (ekran yok; menüde görünür değişiklik yok) | 5 entegrasyon (BR-IST-001: tablolarda ziyaretçi / adres / an sütunu yok, kişisel olabilecek terim atılır; yerel saat ve bağlama göre okutma, bilinmeyen kod mekânın QR'ına, dil dışı olay düşer; yalnız mekânın yayındaki ürünü; tohum belirlenimci, bir kez, son masa sıfır) + 2 e2e (sekme başına bir okutma, çerez yok, 204; sonuçsuz arama bir kez) + menü JS bütçesi korunuyor |
 | D-35 | Çerezsiz istatistik II: panel raporları (ısı haritası, en çok bakılanlar, dil, sonuçsuz arama) + pano | QR-31 · REQ-031 · SCR-116, SCR-102 | M | P1 | ✅ | 390 + 1440 (istatistik, pano) | 6 entegrasyon (aralık ve yerel gün, P-04 kesim günü; toplamlar, en yoğun gün / saat, ısı haritası, bağlamlar sıfır dahil, dil payı; bugün ve dün; CSV satırları; budama yalnız eski günleri ve yalnız kendi mekânını siler) + 3 e2e (aralık değişimi ve CSV, personel görmez, taşma / hedef / axe iki genişlikte) |
 | D-36 | Önizleme: kaydetmeden telefon çerçevesinde mekân temasıyla | QR-32 · REQ-032 · SCR-120 | M | P1 | ✅ | 390 + 1440 (Sade, Rakım) | 2 e2e (kaydedilmemiş ad ve fiyat temanın çerçevesinde görünür, hatalı değer uyarı verir, ürün kaydedilmez, axe; önizleme sayfası yalnız aynı kökenden çerçevelenir, dizinlenmez, menü sayfası değişmez) |
-| D-37 | Özel durumlar: şifreli gizli bölüm, bağlama göre menü ve token, gün dilimi token'ları (Rakım'da "Barista defteri" gizli bölümü) | QR-33 · REQ-033 · SCR-006 | M | P1 | ⏳ | — | — |
+| D-37 | Özel durumlar: şifreli gizli bölüm, bağlama göre menü ve token, gün dilimi token'ları (Rakım'da "Barista defteri" gizli bölümü) | QR-33 · REQ-033 · SCR-006 | M | P1 | ✅ | 390 + 1440 (Rakım: kilitli menü, kapı, açık menü, Masa 3 başlığı; panel menü formu 390) | 5 entegrasyon (BR-GZL-001: yanlış şifre, oturumluk açılış ve başka mekânda geçmemesi, şifre değişince kapanma, 10 dk'da 5 deneme ve tuzlu anahtar, kapısız menüler), 2 panel entegrasyonu (şifre kuralı, karma saklama / koruma / temizleme), 5 birim (genel görünüm, basılı liste, açık menü, bağlam görünürlüğü), 3 e2e (statik HTML'de içerik yok, kapı + axe + taşma, Masa başlığı) |
 | D-38 | Platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema (Faz 3 kabuğunun yerini alır) | QR-34 · REQ-034 · SCR-050 | M | P1 | ⏳ | — | — |
 | D-39 | Deneme mekânı Kepçe, 1 iş günü kabul testi: (a) iki konsept + onay, görsel, içerik (CSV içe aktarma); (b) Sade yapılandırması, matris, inceleme, alan adı, yayın. Adım süreleri `docs/yeni-mekan.md`'ye | QR-35 · REQ-035 | L (2 × M) | P0 | ⏳ | — | — |
 | D-40 | Cila: performans ince ayarı, boş durumlar, mikro metinler, hareket | — | M | P1 | ⏳ | — | — |
@@ -220,6 +220,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-10 | D-35 / istatistik 1440, 390 | GK-05, GK-08, GK-13 | Tek ton (birincil), ısı haritası beş basamak; çubuklar ince, değer ucunda, metin veri renginde değil; telefonda ısı haritası taşmadan sığıyor, kartlar alt alta | ✅ |
 | 2026-12-10 | D-35 / pano 390 | GK-13 | Dördüncü kutu telefonda tek başına yarım genişlikte kalıyordu; tam genişliğe alındı. Saatlik şeritte gelmemiş saatler sıfır çizgisiyle "okutma yok" gibi görünüyordu; boş bırakıldı, taban çizgisi eklendi, saat etiketleri sütunlara hizalandı | ✅ |
 | 2026-12-10 | D-36 / önizleme 1440 (Rakım), 390 (Sade) | GK-08, GK-13 | Masaüstünde 390 px telefon çerçevesi, temanın kendi yazı tipi ve renkleriyle satır + açık panel; telefonda çerçevesiz tam ekran. Telefonda başlık çubuğu "Kapat"ı alt satıra itiyordu; başlık kendi satırına alındı, dil / Yenile / Kapat tek satırda | ✅ |
+| 2026-12-10 | D-37 / Rakım menü, kapı, açık menü (390, 1440); panel menü formu 390 | GK-08, GK-13 | Kilitli menü tema yazısıyla başlık + tek çerçeveli düğme; kapı tek sütun, demo ipucu monospace. Kilitli menü servis dışı "Sabah"ın üstünde kalıyordu: listenin sonuna alındı. Panelde QR seçenekleri yalnız "1, 2…" yazıyordu: "Masa 1" biçimine getirildi | ✅ |
 
 ## Kalite kapısı raporu
 
@@ -283,3 +284,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-10 · D-34 · Statik sayfada istatistik: olay `sendBeacon` ile gider, uç her durumda 204 döner (gönderen bir şey öğrenmez, sayfa beklemez); doğrulama ve hız sınırı uçta, istemcide Zod yok (bütçe). Sabit desenli tohumda taban yükü düşük tutmak, yuvarlamayla öğleden sonraları sıfırlıyordu; tohum sonucu SQL'le saat saat okunup gerçekçi bulunana kadar ayarlandı.
 - 2026-12-10 · D-35 · Saatlik şeritte "sıfır" ile "henüz gelmedi" ayrı çizilmezse sabah panosu bütün günü ölü gösteriyor; gelecek saat boş kalır, ekran okuyucuya da "henüz gelmedi" denir. Eşitlik durumu (en yoğun gün) testte bilinçli kırılmalı; aksi hâlde sıralama veritabanı düzenine bağlı kalıp test rastgele düşer.
 - 2026-12-10 · D-36 · Önizlemeyi panelde yeniden çizmek yerine temanın kendi sayfasını aynı kökende çerçevelemek, tema bileşenlerini panel paketine sokmadan gerçek görünümü veriyor; bedeli o tek adres için ayrı bir `frame-ancestors 'self'` kuralı ve genel CSP kuralından dışlanması.
+- 2026-12-10 · D-37 · Statik sayfada "gizli" içerik CSS ya da istemci süzgeciyle saklanamaz: RSC yükü ve arama dizini onu yine taşır. Görünüm modelini sayfaya girmeden önce budamak (genel görünüm) ve tam görünümü yalnız basılı liste, panel ve istek başına kapı sayfasına vermek tek güvenli yol; e2e'de statik HTML'de içeriğin geçmediği metinle denetlenir.

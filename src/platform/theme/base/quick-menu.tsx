@@ -1,16 +1,31 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { flushSync } from "react-dom";
 
 import { uiText } from "../../i18n/ui";
 import { availabilityStatus, businessDate, dailyEntries } from "../../menu/availability";
 import { activeFilterCount, matchFilters } from "../../menu/filters";
-import { useActiveMenus, useMenuFilters, useMenuSearch, useNow, usePicks } from "../../menu/hooks";
+import {
+  useActiveMenus,
+  useMenuFilters,
+  useMenuSearch,
+  useNow,
+  usePicks,
+  useVenueContext,
+} from "../../menu/hooks";
 import type { MenuStatus } from "../../menu/schedule";
 import { useMenuStats } from "../../menu/stats";
 import type { ItemView, MenuView, SectionView, VenueView } from "../../menu/view";
-import { itemIndex } from "../../menu/view";
+import { isLockedMenu, itemIndex, menuVisibleIn } from "../../menu/view";
 import type { ItemCardVariant, QuickLayout } from "../contract";
 import { preloadSlots } from "../lazy-slot";
 import { Sheet } from "./sheet";
@@ -138,9 +153,12 @@ export function QuickMenu({
   slots,
   layout: defaultLayout = "liste",
   photoTransition,
+  lead,
 }: {
   venue: VenueView;
   slots: QuickMenuSlots;
+  /** Above the menus: the password page's way back (SCR-006). */
+  lead?: ReactNode;
   layout?: QuickLayout;
   /**
    * A theme's shared-element name for the product photo (K-28): the tapped row's thumbnail
@@ -152,6 +170,11 @@ export function QuickMenu({
   const base = useVenueBase(venue.slug);
   const now = useNow();
   const active = useActiveMenus(venue.menus, venue.timeZone);
+  const contextCodes = useMemo(() => venue.contexts.map((entry) => entry.code), [venue.contexts]);
+  const contextCode = useVenueContext(contextCodes);
+  // "Masa 12" in the top bar (UC-01): the QR's place, when the venue knows the code.
+  const placeEntry = venue.contexts.find((entry) => entry.code === contextCode);
+  const place = placeEntry ? `${ui.contextKinds[placeEntry.kind]} ${placeEntry.name}` : null;
   const { filters, setFilters } = useMenuFilters();
   const search = useMenuSearch(venue.items);
   const picks = usePicks(venue.slug);
@@ -237,8 +260,17 @@ export function QuickMenu({
     .filter(
       ({ menu, status }) => !(status && status.state !== "open" && menu.outsideWindow === "hide"),
     )
-    .filter(({ menu }) => menu.access === "public");
-  const servingEntry = active?.find((entry) => entry.status.state === "open");
+    // A menu limited to contexts shows only on their QR (BR-BGL-001); before hydration the code is
+    // unknown, so the static page carries such a menu without showing it.
+    .filter(({ menu }) => menuVisibleIn(menu, contextCode))
+    // A locked menu is an invitation, not a course: it closes the list.
+    .sort((a, b) => Number(isLockedMenu(a.menu)) - Number(isLockedMenu(b.menu)));
+  const servingEntry = active?.find(
+    (entry) =>
+      entry.status.state === "open" &&
+      !isLockedMenu(entry.menu) &&
+      menuVisibleIn(entry.menu, contextCode),
+  );
   const serving = servingEntry?.menu;
   // "Sabah · bitiş 12:00" (REQ-020): the menu being served and when its window ends. No Turkish
   // suffix on the time ("12:00'ye" would be one): the label comes before it (KURALLAR C).
@@ -317,6 +349,30 @@ export function QuickMenu({
     status: MenuStatus | null;
   }) => {
     const dimmed = menuStatus !== null && menuStatus.state !== "open";
+    if (isLockedMenu(menu)) {
+      // BR-GZL-001: the static page knows the name only; the content opens behind the password.
+      return (
+        <section key={menu.id} aria-labelledby={`menu-${menu.id}`} className="pt-10 md:pt-16">
+          <h2 id={`menu-${menu.id}`} className="text-2xl font-semibold tracking-tight">
+            <T text={menu.name} page={venue.locale} />
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{ui.secret.locked}</span>
+            {" · "}
+            {ui.secret.lead}
+          </p>
+          <a
+            href={pageHref(
+              localeHome(base, venue.locale, venue.defaultLocale),
+              `gizli/${menu.slug}`,
+            )}
+            className="mt-4 inline-flex min-h-11 items-center rounded-md border border-foreground px-4 text-sm font-semibold"
+          >
+            {ui.secret.enter}
+          </a>
+        </section>
+      );
+    }
     if (menu.kind === "daily") {
       const entries = today ? dailyEntries(menu.daily, today) : [];
       return (
@@ -381,10 +437,16 @@ export function QuickMenu({
       venue={venue}
       view="hizli"
       headerCenter={
-        serving ? (
+        serving || place ? (
           <>
-            <T text={serving.name} page={venue.locale} />
-            {servingUntil ? (
+            {place ? (
+              <>
+                <span className="font-semibold">{place}</span>
+                {serving ? " · " : null}
+              </>
+            ) : null}
+            {serving ? <T text={serving.name} page={venue.locale} /> : null}
+            {serving && servingUntil ? (
               <>
                 {" · "}
                 {ui.until} <span className="kt-saat tabular-nums">{servingUntil}</span>
@@ -402,6 +464,7 @@ export function QuickMenu({
           <h1 className="sr-only">
             {venue.name} · {ui.menu}
           </h1>
+          {lead}
           {anyShown ? (
             menus.map((entry) => menuBlock(entry))
           ) : (

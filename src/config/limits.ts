@@ -57,3 +57,7 @@ export const PRINT_LINK_TTL_MINUTES = 60;
 
 /** P-12 Product import (SCR-115, REQ-030): file size, rows per file, past jobs listed. */
 export const IMPORT_LIMITS = { maxBytes: 1_000_000, maxRows: 500, history: 10 } as const;
+
+/** P-02 Password menu (SCR-006, BR-GZL-001): tries per address and menu in a window. */
+export const SECRET_ATTEMPTS = 5;
+export const SECRET_WINDOW_SECONDS = 600;

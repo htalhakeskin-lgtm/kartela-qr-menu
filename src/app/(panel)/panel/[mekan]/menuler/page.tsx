@@ -4,7 +4,7 @@ import Link from "next/link";
 import { NoPermission } from "@/components/panel/no-permission";
 import { buttonClass, PanelCard } from "@/components/panel/ui";
 import { getVenue } from "@/platform/tenant/registry";
-import { MENU_KIND_LABELS, menusView } from "@/server/panel/menus";
+import { MENU_KIND_LABELS, menuContextChoices, menusView } from "@/server/panel/menus";
 import { requireVenuePage } from "@/server/panel/session";
 
 import { MenuForm, MoveButtons } from "./forms";
@@ -17,7 +17,7 @@ export default async function MenusPage({ params }: { params: Promise<{ mekan: s
   const { mekan } = await params;
   const { venue, allowed } = await requireVenuePage(mekan, "content.edit");
   if (!allowed) return <NoPermission title="Menüler" />;
-  const menus = await menusView(venue.id);
+  const [menus, contexts] = await Promise.all([menusView(venue.id), menuContextChoices(venue.id)]);
   const locales = [...(getVenue(venue.slug)?.locales ?? ["tr"])];
 
   return (
@@ -38,6 +38,9 @@ export default async function MenusPage({ params }: { params: Promise<{ mekan: s
                 {MENU_KIND_LABELS[menu.kind]} · {scheduleSummary(menu.schedule)} ·{" "}
                 {String(menu.sections)} bölüm
                 {menu.access === "password" ? " · şifreli" : ""}
+                {menu.contexts.length > 0
+                  ? ` · yalnızca ${String(menu.contexts.length)} QR'da`
+                  : ""}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -60,7 +63,17 @@ export default async function MenusPage({ params }: { params: Promise<{ mekan: s
             slug={venue.slug}
             locales={locales}
             kinds={Object.entries(MENU_KIND_LABELS)}
-            initial={{ name: {}, kind: "all_day", days: [], windows: [], outside: "dim" }}
+            contexts={contexts}
+            initial={{
+              name: {},
+              kind: "all_day",
+              days: [],
+              windows: [],
+              outside: "dim",
+              access: "public",
+              hasPassword: false,
+              contexts: [],
+            }}
           />
         </PanelCard>
       </div>

@@ -67,7 +67,7 @@ export {
   type UploadRow,
 } from "./media-panel";
 export { addMember, type PanelVenue, panelVenue, panelVenues } from "./members";
-export { loadVenueMenu } from "./menu";
+export { loadVenueMenu, menuAccessOf } from "./menu";
 export {
   deleteMenu,
   deleteSection,

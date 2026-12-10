@@ -47,6 +47,8 @@ export function venueRobots(theme: ThemeId, slug: string): Response {
           "Disallow: /api/",
           "Disallow: /yazdir/",
           "Disallow: /*/yazdir/",
+          "Disallow: /gizli/",
+          "Disallow: /*/gizli/",
           "Disallow: /onizleme",
           "Disallow: /*/onizleme",
           "",

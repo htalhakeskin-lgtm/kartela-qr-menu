@@ -1,17 +1,19 @@
 import "server-only";
 
+import { hashPassword } from "better-auth/crypto";
 import { z } from "zod";
 
 import { fail, type FieldErrors, ok } from "@/lib/result";
 import { slugify } from "@/lib/text";
 import type { MenuSchedule } from "@/platform/menu/schedule";
-import { MENU_KINDS } from "@/platform/menu/vocabulary";
+import { type ContextKind, MENU_KINDS } from "@/platform/menu/vocabulary";
 import { venueAction, type VenueContext } from "@/server/action";
 import {
   deleteMenu,
   deleteSection,
   insertMenu,
   insertSection,
+  listContexts,
   listMenus,
   menuSectionsOf,
   menuSlugTaken,
@@ -28,6 +30,7 @@ import {
 } from "@/server/db/tenant";
 import { hashIp } from "@/server/request";
 
+import { CONTEXT_KIND_LABELS } from "./contexts";
 import { translatedField } from "./form-text";
 
 /**
@@ -54,20 +57,49 @@ export async function menusView(venueId: string): Promise<PanelMenu[]> {
 export async function menuView(
   venueId: string,
   menuId: string,
-): Promise<{ menu: PanelMenu; sections: PanelSection[] } | null> {
+): Promise<{ menu: PanelMenu; sections: PanelSection[]; contexts: MenuContextChoice[] } | null> {
   if (!z.uuid().safeParse(menuId).success) return null;
   return withVenue(venueId, async (tx) => {
     const menu = (await listMenus(tx)).find((entry) => entry.id === menuId);
     if (!menu) return null;
-    return { menu, sections: await menuSectionsOf(tx, menuId) };
+    return {
+      menu,
+      sections: await menuSectionsOf(tx, menuId),
+      contexts: await contextChoices(tx),
+    };
   });
+}
+
+/** The venue's QR codes a menu can be limited to (REQ-033, BR-BGL-001). */
+export type MenuContextChoice = { code: string; name: string };
+
+async function contextChoices(tx: Parameters<typeof listContexts>[0]) {
+  return (await listContexts(tx)).map((row) => ({
+    code: row.code,
+    name: `${CONTEXT_KIND_LABELS[row.kind as ContextKind]} ${row.name}`,
+  }));
+}
+
+export async function menuContextChoices(venueId: string): Promise<MenuContextChoice[]> {
+  return withVenue(venueId, (tx) => contextChoices(tx));
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-/** The menu form's fields into stored values; errors name the form's inputs. */
-export function parseMenuForm(fields: Record<string, unknown>): {
+/** What the form's access part is checked against: the venue's QR codes, a stored password. */
+export type MenuFormContext = { contextCodes: readonly string[]; hasPassword: boolean };
+
+/**
+ * The menu form's fields into stored values; errors name the form's inputs. A password menu
+ * (BR-GZL-001) needs a password of 4–64 characters unless one is already stored (an empty
+ * field keeps it); `password` is the new one to hash, never stored as typed.
+ */
+export function parseMenuForm(
+  fields: Record<string, unknown>,
+  context: MenuFormContext = { contextCodes: [], hasPassword: false },
+): {
   values: MenuValues | null;
+  password: string | null;
   errors: FieldErrors;
 } {
   const errors: FieldErrors = {};
@@ -99,14 +131,29 @@ export function parseMenuForm(fields: Record<string, unknown>): {
     ...(days.length > 0 && days.length < 7 ? { days: days } : {}),
     ...(windows.length > 0 ? { windows } : {}),
   };
-  if (!name || Object.keys(errors).length > 0) return { values: null, errors };
+  const access = fields.erisim === "password" ? "password" : "public";
+  const typed = typeof fields.sifre === "string" ? fields.sifre.trim() : "";
+  if (access === "password") {
+    if (typed && (typed.length < 4 || typed.length > 64)) {
+      errors.sifre = ["Şifre 4 ile 64 karakter arasında olmalı."];
+    } else if (!typed && !context.hasPassword) {
+      errors.sifre = ["Şifreli menü için bir şifre girin (en az 4 karakter)."];
+    }
+  }
+  // BR-BGL-001: only the venue's own codes; a removed code simply drops out.
+  const contexts = context.contextCodes.filter((code) => fields[`baglam_${code}`] === "on");
+  if (!name || Object.keys(errors).length > 0) return { values: null, password: null, errors };
   return {
     values: {
       name,
       kind,
       schedule: Object.keys(schedule).length > 0 ? schedule : null,
       outsideWindow: fields.disarida === "hide" ? "hide" : "dim",
+      access,
+      contexts,
+      ...(access === "public" ? { passwordHash: null } : {}),
     },
+    password: access === "password" && typed ? typed : null,
     errors,
   };
 }
@@ -136,8 +183,13 @@ export const createMenu = venueAction({
   ...write,
   schema: formSchema,
   handler: async (input, ctx) => {
-    const { values, errors } = parseMenuForm(input);
+    const codes = (await listContexts(ctx.tx)).map((row) => row.code);
+    const { values, password, errors } = parseMenuForm(input, {
+      contextCodes: codes,
+      hasPassword: false,
+    });
     if (!values) return fail("validation", { fieldErrors: errors });
+    if (password) values.passwordHash = await hashPassword(password);
     const base = slugify(values.name.tr) || "menu";
     let slug = base;
     for (let n = 2; await menuSlugTaken(ctx.tx, slug); n += 1) slug = `${base}-${String(n)}`;
@@ -153,17 +205,31 @@ export const saveMenu = venueAction({
   ...write,
   schema: z.object({ venueId: z.uuid(), menuId: z.uuid(), surum: z.coerce.number().int() }).loose(),
   handler: async (input, ctx) => {
-    const { values, errors } = parseMenuForm(input);
-    if (!values) return fail("validation", { fieldErrors: errors });
     const before = (await listMenus(ctx.tx)).find((menu) => menu.id === input.menuId);
     if (!before) return fail("notFound");
+    const codes = (await listContexts(ctx.tx)).map((row) => row.code);
+    const { values, password, errors } = parseMenuForm(input, {
+      contextCodes: codes,
+      hasPassword: before.hasPassword,
+    });
+    if (!values) return fail("validation", { fieldErrors: errors });
+    if (password) values.passwordHash = await hashPassword(password);
     if (!(await updateMenu(ctx.tx, input.menuId, input.surum, values))) return fail("conflict");
     const changes: Record<string, { from: unknown; to: unknown }> = {};
-    for (const key of ["name", "kind", "schedule", "outsideWindow"] as const) {
+    for (const key of [
+      "name",
+      "kind",
+      "schedule",
+      "outsideWindow",
+      "access",
+      "contexts",
+    ] as const) {
       if (JSON.stringify(before[key]) !== JSON.stringify(values[key])) {
         changes[key] = { from: before[key], to: values[key] };
       }
     }
+    // The audit says the password changed, never what it is.
+    if (password) changes.password = { from: null, to: "changed" };
     await audit(ctx, "content.menu_updated", "menu", input.menuId, changes);
     return ok(null);
   },

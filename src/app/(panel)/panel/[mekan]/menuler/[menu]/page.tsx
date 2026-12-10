@@ -24,7 +24,7 @@ export default async function MenuPage({
   if (!allowed) return <NoPermission title="Menü" />;
   const view = await menuView(venue.id, menuId);
   if (!view) notFound();
-  const { menu, sections } = view;
+  const { menu, sections, contexts } = view;
   const locales = [...(getVenue(venue.slug)?.locales ?? ["tr"])];
   const top = sections.filter((section) => !section.parentId);
   const children = (id: string) => sections.filter((section) => section.parentId === id);
@@ -104,6 +104,7 @@ export default async function MenuPage({
             slug={venue.slug}
             locales={locales}
             kinds={Object.entries(MENU_KIND_LABELS)}
+            contexts={contexts}
             initial={{
               id: menu.id,
               version: menu.version,
@@ -112,6 +113,9 @@ export default async function MenuPage({
               days: menu.schedule?.days ?? [],
               windows: menu.schedule?.windows ?? [],
               outside: menu.outsideWindow,
+              access: menu.access,
+              hasPassword: menu.hasPassword,
+              contexts: menu.contexts,
             }}
           />
         </PanelCard>

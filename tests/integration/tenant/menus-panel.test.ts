@@ -1,7 +1,15 @@
+import { verifyPassword } from "better-auth/crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getSession, type Session } from "@/server/auth";
-import { addMember, listMenus, menuSectionsOf, withVenue } from "@/server/db/tenant";
+import {
+  addMember,
+  deleteMenu,
+  listMenus,
+  menuAccessOf,
+  menuSectionsOf,
+  withVenue,
+} from "@/server/db/tenant";
 import {
   createMenu,
   createSection,
@@ -76,11 +84,81 @@ describe("REQ-024: menus and sections in the panel", () => {
       kind: "breakfast",
       schedule: { days: [6, 7], windows: [{ start: "08:00", end: "12:00" }] },
       outsideWindow: "hide",
+      access: "public",
+      contexts: [],
+      passwordHash: null,
     });
     expect(parseMenuForm({ ad_tr: "Gece", pencere1Baslangic: "8" }).errors).toHaveProperty(
       "pencere1Baslangic",
     );
     expect(parseMenuForm({ ad_en: "Only English" }).errors).toHaveProperty("ad_tr");
+  });
+
+  it("BR-GZL-001: a password menu needs a password unless one is stored; QR codes are the venue's", () => {
+    const context = { contextCodes: ["M1", "B2"], hasPassword: false };
+    expect(parseMenuForm({ ad_tr: "Defter", erisim: "password" }, context).errors).toHaveProperty(
+      "sifre",
+    );
+    expect(
+      parseMenuForm({ ad_tr: "Defter", erisim: "password", sifre: "abc" }, context).errors,
+    ).toHaveProperty("sifre");
+    const kept = parseMenuForm(
+      { ad_tr: "Defter", erisim: "password" },
+      { ...context, hasPassword: true },
+    );
+    expect(kept.errors).toEqual({});
+    expect(kept.password).toBeNull();
+    expect(kept.values).not.toHaveProperty("passwordHash");
+    const limited = parseMenuForm(
+      { ad_tr: "Bahçe", erisim: "public", sifre: "yok", baglam_B2: "on", baglam_X9: "on" },
+      context,
+    );
+    expect(limited.values).toMatchObject({
+      access: "public",
+      contexts: ["B2"],
+      passwordHash: null,
+    });
+    expect(limited.password).toBeNull();
+  });
+
+  it("BR-GZL-001: the password is stored as a hash, replaced, and cleared when the menu opens", async () => {
+    const created = await createMenu({
+      venueId: venue.id,
+      ad_tr: "Defter",
+      erisim: "password",
+      sifre: "kavurma",
+    });
+    if (!created.ok) throw new Error("menu not created");
+    const stored = async () =>
+      withVenue(venue.id, (tx) => menuAccessOf(tx, "defter")).then((row) => row!);
+    const first = await stored();
+    expect(first.access).toBe("password");
+    expect(first.passwordHash).not.toContain("kavurma");
+    expect(await verifyPassword({ hash: first.passwordHash!, password: "kavurma" })).toBe(true);
+
+    const menu = (await menusOf(venue.id)).find((entry) => entry.id === created.data.id)!;
+    expect(menu).toMatchObject({ access: "password", hasPassword: true });
+    expect(menu).not.toHaveProperty("passwordHash");
+    // An empty field keeps the password.
+    await saveMenu({
+      venueId: venue.id,
+      menuId: menu.id,
+      surum: menu.version,
+      ad_tr: "Defter",
+      erisim: "password",
+    });
+    expect((await stored()).passwordHash).toBe(first.passwordHash);
+
+    await saveMenu({
+      venueId: venue.id,
+      menuId: menu.id,
+      surum: menu.version + 1,
+      ad_tr: "Defter",
+      erisim: "public",
+    });
+    expect(await stored()).toMatchObject({ access: "public", passwordHash: null });
+    // The venue's only menu cannot be removed from the panel; the test clears its own row.
+    await withVenue(venue.id, (tx) => deleteMenu(tx, menu.id));
   });
 
   it("a manager creates menus with distinct slugs; staff and another venue are refused", async () => {

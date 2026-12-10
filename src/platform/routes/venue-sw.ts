@@ -12,7 +12,7 @@ import { SW_IMAGE_HOSTS, SW_STORED_AT_HEADER, SW_WARM_MESSAGE } from "./sw-proto
  * - /_next/static: cache first (hashed file names never change).
  * - Stock photos on the image CDNs: cache first, fetched with CORS (opaque responses would count
  *   megabytes against the storage quota each), at most SW_IMAGE_CACHE_LIMIT per venue (P-05).
- * - /api, the panel and the worker itself pass through untouched.
+ * - /api, the panel, password menus (/gizli/) and the worker itself pass through untouched.
  *
  * The first visit loads before the worker exists; the page then sends a "warm" message with its
  * address and the files it loaded, and the worker stores them. A new deploy changes `version`,
@@ -92,6 +92,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin === self.location.origin) {
     const path = url.pathname;
     if (path.startsWith("/api/") || path.startsWith("/panel") || path === "/sw.js") return;
+    // A password menu (BR-GZL-001) is never stored: the next person on the device must ask again.
+    if (path.includes("/gizli/")) return;
     if (path.startsWith("/_next/static/")) {
       event.respondWith(cacheFirst(C.names.assets, request));
       return;
@@ -211,7 +213,7 @@ async function warm(urls) {
             const response = await fetch(url.href);
             if (response.ok) await cache.put(url.href, response);
           }
-        } else if (!url.pathname.startsWith("/api/")) {
+        } else if (!url.pathname.startsWith("/api/") && !url.pathname.includes("/gizli/")) {
           await storePage(await caches.open(C.names.pages), url.pathname + url.search);
         }
       } else if (C.imageHosts.includes(url.hostname)) {
