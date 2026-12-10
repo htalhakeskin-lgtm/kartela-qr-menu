@@ -208,6 +208,12 @@ export const tenantFixtures: Record<string, Fixture> = {
     unit: "half",
     amountMinor: 14000,
   })),
+  contexts: fixture(tables.contexts, (venueId) => ({
+    venueId,
+    code: `M${newId().slice(-6)}`,
+    kind: "table",
+    name: "12",
+  })),
   price_batches: fixture(tables.priceBatches, (venueId) => ({ venueId, kind: "bulk", rule: {} })),
   price_changes: fixture(tables.priceChanges, (venueId, { base }) => ({
     venueId,

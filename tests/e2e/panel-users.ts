@@ -190,6 +190,20 @@ export async function removeMediaNamed(prefix: string): Promise<void> {
   }
 }
 
+/** Removes QR contexts a test created, by their zone (the test's own tag). */
+export async function removeContextsInZone(zone: string): Promise<void> {
+  const db = client();
+  await db.connect();
+  try {
+    await db.query("begin");
+    await db.query("select set_config('app.platform', 'on', true)");
+    await db.query("delete from contexts where zone = $1", [zone]);
+    await db.query("commit");
+  } finally {
+    await db.end();
+  }
+}
+
 /** RFC 6238 TOTP (SHA-1, 30 s, 6 digits) from the base32 key the setup page shows. */
 export function totp(base32Key: string, now = Date.now()): string {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";

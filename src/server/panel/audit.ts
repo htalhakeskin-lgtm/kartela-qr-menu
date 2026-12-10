@@ -18,6 +18,7 @@ export const AUDIT_GROUPS = [
   { key: "content", label: "İçerik" },
   { key: "availability", label: "Müsaitlik" },
   { key: "prices", label: "Fiyatlar" },
+  { key: "contexts", label: "QR" },
 ] as const;
 export type AuditGroup = (typeof AUDIT_GROUPS)[number]["key"];
 
@@ -50,10 +51,17 @@ const ACTIONS: Record<string, string> = {
   "content.translations_saved": "çevirileri güncelledi",
   "prices.bulk_applied": "toplu fiyat güncellemesi uyguladı",
   "prices.bulk_reverted": "toplu fiyat güncellemesini geri aldı",
+  "contexts.created": "QR bağlamı ekledi",
+  "contexts.updated": "QR bağlamının kodunu değiştirdi",
+  "contexts.deleted": "QR bağlamı sildi",
   "content.item_extras": "ürünün görselini ve ilişkilerini güncelledi",
 };
 
 const FIELDS: Record<string, string> = {
+  code: "Kod",
+  rule: "Kural",
+  count: "Fiyat sayısı",
+  skipped: "Atlanan",
   role: "Rol",
   email: "E-posta",
   contact: "İletişim",

@@ -182,7 +182,19 @@ export function buildTenantRewrites(
   return rules;
 }
 
-/** Path-prefixed previews are never indexed (ADR-0002); venue pages carry their own canonical. */
+/**
+ * Path-prefixed previews are never indexed (ADR-0002); venue pages carry their own canonical. The
+ * signed QR card page (SCR-012) is never indexed, cached or leaked through a referrer.
+ */
 export function buildTenantHeaders(): TenantHeader[] {
-  return [{ source: "/m/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  const signed = [
+    { key: "X-Robots-Tag", value: "noindex, nofollow" },
+    { key: "Referrer-Policy", value: "no-referrer" },
+    { key: "Cache-Control", value: "private, no-store" },
+  ];
+  return [
+    { source: "/m/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    { source: "/yazdir/qr", headers: signed },
+    { source: "/:prefix*/yazdir/qr", headers: signed },
+  ];
 }

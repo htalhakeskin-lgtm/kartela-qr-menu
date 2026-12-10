@@ -1,4 +1,4 @@
-import type { Allergen, Diet } from "../menu/vocabulary";
+import type { Allergen, ContextKind, Diet } from "../menu/vocabulary";
 import type { Locale } from "../tenant/registry-schema";
 
 /**
@@ -56,6 +56,9 @@ export type UiText = {
   printedList: string;
   allergenStatement: string;
   demoNote: string;
+  /** QR contexts (REQ-028): "Masa" + "12" on the card and in the page header. */
+  contextKinds: Record<ContextKind, string>;
+  scanForMenu: string;
   stories: string;
   goToItem: string;
   showWaiter: string;
@@ -162,6 +165,8 @@ const tr: UiText = {
   allergenStatement:
     "Ürünlerimiz alerjen içeren malzemelerle aynı mutfakta hazırlanır. Alerjiniz varsa sipariş vermeden önce personele bildirin.",
   demoNote: "Gösterim amaçlı kurgusal mekân.",
+  contextKinds: { table: "Masa", room: "Oda", sunbed: "Şezlong", zone: "Bölge" },
+  scanForMenu: "Menü için okutun",
   stories: "Hikâyeler",
   goToItem: "Menüde gör",
   showWaiter: "Garsona göster",
@@ -285,6 +290,8 @@ const en: UiText = {
   allergenStatement:
     "Our dishes are prepared in a kitchen that handles allergens. Please tell our staff about any allergy before you order.",
   demoNote: "A fictional venue for demonstration.",
+  contextKinds: { table: "Table", room: "Room", sunbed: "Sunbed", zone: "Area" },
+  scanForMenu: "Scan for the menu",
   stories: "Stories",
   goToItem: "See on the menu",
   showWaiter: "Show the waiter",
@@ -407,6 +414,8 @@ const ar: UiText = {
   allergenStatement:
     "تُحضَّر أطباقنا في مطبخ يتعامل مع مسببات الحساسية. يرجى إبلاغ الموظفين بأي حساسية قبل الطلب.",
   demoNote: "مكان خيالي لأغراض العرض.",
+  contextKinds: { table: "طاولة", room: "غرفة", sunbed: "كرسي شاطئ", zone: "منطقة" },
+  scanForMenu: "امسح الرمز لعرض القائمة",
   stories: "قصص",
   goToItem: "اعرضه في القائمة",
   showWaiter: "أظهِر للنادل",

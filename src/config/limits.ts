@@ -51,3 +51,6 @@ export const DEFAULT_PRICE_ROUNDING = "up5" as const;
 
 /** Price history entries shown on the prices page (SCR-113). */
 export const PRICE_HISTORY_PAGE = 30;
+
+/** P-11 How long a signed QR card print link opened from the panel stays valid (SCR-012). */
+export const PRINT_LINK_TTL_MINUTES = 60;

@@ -24,10 +24,12 @@ type FieldProps = {
   name: string;
   error?: string[] | undefined;
   hint?: ReactNode;
+  /** Only when one page repeats a field name (one form per row); default `alan-{name}`. */
+  id?: string;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "id" | "className">;
 
-export function Field({ label, name, error, hint, ...input }: FieldProps) {
-  const id = `alan-${name}`;
+export function Field({ label, name, error, hint, id: givenId, ...input }: FieldProps) {
+  const id = givenId ?? `alan-${name}`;
   const describedBy = [hint ? `${id}-ipucu` : null, error?.length ? `${id}-hata` : null]
     .filter(Boolean)
     .join(" ");

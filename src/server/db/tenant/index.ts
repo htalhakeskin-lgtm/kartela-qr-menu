@@ -10,6 +10,16 @@ export {
   replaceDailyItems,
   saveAvailability,
 } from "./availability-panel";
+export {
+  contextById,
+  type ContextRow,
+  type ContextValues,
+  deleteContext,
+  insertContexts,
+  listContexts,
+  takenContextCodes,
+  updateContext,
+} from "./contexts-panel";
 export { clearExpiredSoldOut } from "./day-end";
 export {
   type ExtrasValues,
