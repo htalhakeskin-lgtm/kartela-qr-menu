@@ -121,3 +121,60 @@
     text-decoration: none;
   }
 }
+
+/*
+ * QR cards (SCR-012, REQ-028): A6 cards (105 × 148 mm). On screen a wrapping grid; on paper four
+ * to an A4 sheet with no page margin and a thin cutting line, the toolbar hidden.
+ */
+@layer components {
+  .kt-qr-sheet {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .kt-qr-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    aspect-ratio: 105 / 148;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .kt-qr-code {
+    width: 70%;
+    max-width: 62mm;
+    height: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  .kt-qr-screen {
+    display: none !important;
+  }
+  main:has(> .kt-qr-sheet) {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .kt-qr-sheet {
+    max-width: none;
+    gap: 0;
+    grid-template-columns: repeat(2, 105mm);
+    grid-auto-rows: 148.5mm;
+  }
+  .kt-qr-card {
+    aspect-ratio: auto;
+    padding: 9mm;
+    border: 0;
+    border-radius: 0;
+    outline: 0.2mm dashed #bbbbbb;
+    outline-offset: -0.1mm;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+}
