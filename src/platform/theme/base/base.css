@@ -149,12 +149,16 @@
   }
 }
 
+/*
+ * Each printout names its own page (CSS named pages), so the QR sheet's borderless A4 does not
+ * leak into the menu's or the lists' printing.
+ */
 @media print {
-  @page {
+  @page kt-qr {
     size: A4 portrait;
     margin: 0;
   }
-  .kt-qr-screen {
+  .kt-screen-only {
     display: none !important;
   }
   main:has(> .kt-qr-sheet) {
@@ -162,6 +166,7 @@
     background: #ffffff !important;
   }
   .kt-qr-sheet {
+    page: kt-qr;
     max-width: none;
     gap: 0;
     grid-template-columns: repeat(2, 105mm);
@@ -176,5 +181,58 @@
     outline-offset: -0.1mm;
     break-inside: avoid;
     background: #ffffff;
+  }
+}
+
+/*
+ * Printed lists (SCR-010, SCR-011, REQ-029): the door list on A4 in two columns, the table list
+ * on A5 in one; a product never splits across a column or a page.
+ */
+@layer components {
+  @media (min-width: 48rem) {
+    .kt-list-door .kt-list-body {
+      columns: 2;
+      column-gap: 2.5rem;
+    }
+  }
+  .kt-list-section {
+    break-inside: avoid-column;
+  }
+  .kt-list-row {
+    break-inside: avoid;
+  }
+}
+
+@media print {
+  @page kt-door {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  @page kt-table {
+    size: A5 portrait;
+    margin: 10mm;
+  }
+  .kt-list {
+    max-width: none;
+    min-height: 0;
+    padding: 0 !important;
+    font-size: 10pt;
+  }
+  .kt-list-door {
+    page: kt-door;
+  }
+  .kt-list-door .kt-list-body {
+    columns: 2;
+    column-gap: 10mm;
+  }
+  .kt-list-table {
+    page: kt-table;
+    font-size: 9pt;
+  }
+  .kt-list-section {
+    break-inside: auto;
+  }
+  .kt-list-notes {
+    break-inside: avoid;
   }
 }

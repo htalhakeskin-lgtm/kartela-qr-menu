@@ -53,18 +53,62 @@ export default async function QrPage({ params }: { params: Promise<{ mekan: stri
         </PanelCard>
         <PanelCard
           id="yazdir"
-          title="Kartları yazdır"
-          description={`Mekânın QR'ı ve her bağlam için bir kart; A4'e dört kart. Bağlantı ${String(PRINT_LINK_TTL_MINUTES)} dakika geçerli.`}
+          title="Baskılar"
+          description="Mekânın kendi görünümünde; tarayıcının yazdır penceresinden kâğıda ya da PDF'e."
         >
-          <a
-            href={view.printUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClass("primary", "w-full sm:w-auto")}
-          >
-            Kartları aç ({formatNumber(view.contexts.length + 1)} kart)
-            <span className="sr-only">(yeni sekmede açılır)</span>
-          </a>
+          <ul className="divide-y divide-border">
+            <li className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-medium">QR kartları</p>
+                <p className="text-sm text-muted-foreground">
+                  Mekânın QR&apos;ı ve her bağlam için bir kart; A4&apos;e dört A6. Bağlantı{" "}
+                  {formatNumber(PRINT_LINK_TTL_MINUTES)} dakika geçerli.
+                </p>
+              </div>
+              <a
+                href={view.printUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass("primary", "w-full shrink-0 sm:w-auto")}
+              >
+                Kartları aç ({formatNumber(view.contexts.length + 1)} kart)
+                <span className="sr-only">(yeni sekmede açılır)</span>
+              </a>
+            </li>
+            {[
+              {
+                url: view.doorListUrl,
+                title: "Kapı önü fiyat listesi",
+                note: "A4, iki sütun; bütün ürünler ve fiyatlar, KDV ve servis ücreti notu.",
+                cta: "Kapı listesini aç",
+              },
+              {
+                url: view.tableListUrl,
+                title: "Masa listesi",
+                note: "A5; isteyen misafire verilir. Fiyatların yanında alerjen ve enerji.",
+                cta: "Masa listesini aç",
+              },
+            ].map((print) => (
+              <li
+                key={print.url}
+                className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <p className="font-medium">{print.title}</p>
+                  <p className="text-sm text-muted-foreground">{print.note}</p>
+                </div>
+                <a
+                  href={print.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass("secondary", "w-full shrink-0 sm:w-auto")}
+                >
+                  {print.cta}
+                  <span className="sr-only">(yeni sekmede açılır)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </PanelCard>
       </div>
 
