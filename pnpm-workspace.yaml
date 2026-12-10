@@ -24,3 +24,4 @@ allowBuilds:
 # Security pins for transitive dev dependencies (15-git-ve-ci §6), with the reason and date.
 overrides:
   cross-spawn: ">=7.1.2" # GHSA-w3gc-668g-rf8f / GHSA-m6qr-m48x-3xhh via eslint (dev only), 2026-12-09
+  "@vercel/cli-config>zod": ">=4.6.6 <5" # zod memory exhaustion advisory via @vercel/blob > @vercel/oidc (server), 2026-12-10
