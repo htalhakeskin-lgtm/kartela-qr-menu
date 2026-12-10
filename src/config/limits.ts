@@ -29,7 +29,7 @@ export const rateLimits = {
 /** P-03 How long the "Seçtiklerim" list is kept in the browser (BR-SEC-001). */
 export const PICKS_TTL_HOURS = 24;
 
-/** P-04 Statistics retention in months; older rows are rolled up monthly. */
+/** P-04 Statistics retention in months; the nightly job deletes older counters (K-58). */
 export const STATS_RETENTION_MONTHS = 13;
 
 /** P-05 Service worker image cache per venue. */

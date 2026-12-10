@@ -4,6 +4,7 @@ import { type ReactNode, useActionState } from "react";
 
 import { SubmitButton } from "@/components/panel/submit-button";
 import { Field, FormAlert, TextArea } from "@/components/panel/ui";
+import { LOCALE_NAMES } from "@/config/locale-names";
 
 import { saveSettingsAction } from "./actions";
 
@@ -12,14 +13,6 @@ import { saveSettingsAction } from "./actions";
  * submitted values come back from the action, so nothing typed is lost. The save button sits in
  * a bar at the bottom of the screen on a phone (thumb zone).
  */
-const LOCALE_NAMES: Record<string, string> = {
-  tr: "Türkçe",
-  en: "İngilizce",
-  ar: "Arapça",
-  ru: "Rusça",
-  de: "Almanca",
-};
-
 function Section({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
   return (
     <fieldset className="rounded-lg border border-border bg-surface p-4 md:p-6">

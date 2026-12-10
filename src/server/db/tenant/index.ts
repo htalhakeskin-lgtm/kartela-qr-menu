@@ -144,6 +144,18 @@ export {
 export { tenantIsolationHolds, type TenantTx, withPlatform, withVenue } from "./scope";
 export { loadVenueInfo } from "./settings";
 export { countItemView, countScan, countSearchMiss, type StatScan } from "./stats";
+export {
+  type DayRange,
+  localeShares,
+  pruneStats,
+  scanRows,
+  scansByContext,
+  scansByDay,
+  scansByHour,
+  scansByWeekdayHour,
+  topItems,
+  topMisses,
+} from "./stats-panel";
 export { loadVenueMedia, loadVenueStories } from "./stories";
 export {
   deleteStory,
