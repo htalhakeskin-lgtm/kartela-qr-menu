@@ -143,6 +143,7 @@ export {
 } from "./records";
 export { tenantIsolationHolds, type TenantTx, withPlatform, withVenue } from "./scope";
 export { loadVenueInfo } from "./settings";
+export { countItemView, countScan, countSearchMiss, type StatScan } from "./stats";
 export { loadVenueMedia, loadVenueStories } from "./stories";
 export {
   deleteStory,

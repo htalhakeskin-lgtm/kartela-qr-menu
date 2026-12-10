@@ -8,5 +8,6 @@ export * from "./menu";
 export * from "./options";
 export * from "./prices";
 export * from "./records";
+export * from "./stats";
 export * from "./stories";
 export * from "./venue";

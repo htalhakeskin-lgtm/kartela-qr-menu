@@ -26,6 +26,8 @@ async function main() {
   const { addMember } = await import("@/server/db/tenant");
   const { DEMO_PLATFORM_ACCOUNT, DEMO_VENUE_ACCOUNTS } = await import("@/config/demo-accounts");
   const { loadVenueContent } = await import("@/server/content/venue-content");
+  const { seedStatHistory } = await import("@/server/db/tenant/seed-stats");
+  const { venues: venueRows } = await import("@/server/db/schema");
 
   async function seedPlatform() {
     await db
@@ -96,6 +98,22 @@ async function main() {
         ? `✓ ${slug}: ${String(result.menus)} menü, ${String(result.items)} ürün, ${String(result.optionGroups)} seçenek grubu, ${String(result.stories)} hikâye, ${String(result.images)} görsel`
         : `· ${slug}: menüsü var, içerik yazılmadı (yenilemek için: pnpm db:seed --icerik-yenile)`,
     );
+  }
+  // Demo venues open their statistics full: 10 weeks of fixed-pattern history (D-34), only into
+  // a venue without statistics, after its content (product views need the products).
+  for (const record of registry) {
+    const venueId = venueIds.get(record.slug);
+    if (!venueId || record.mode !== "demo") continue;
+    const [row] = await db
+      .select({ timezone: venueRows.timezone })
+      .from(venueRows)
+      .where(eq(venueRows.id, venueId));
+    const result = await seedStatHistory(venueId, {
+      slug: record.slug,
+      timeZone: row?.timezone ?? "Europe/Istanbul",
+      locales: record.locales,
+    });
+    if (result.written) console.log(`✓ ${record.slug}: ${String(result.days)} günlük istatistik`);
   }
   console.log("✓ Seed tamamlandı");
 }

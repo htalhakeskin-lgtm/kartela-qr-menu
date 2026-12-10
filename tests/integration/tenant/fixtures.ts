@@ -219,6 +219,30 @@ export const tenantFixtures: Record<string, Fixture> = {
     fileName: "menu.csv",
     rows: [{ ad: "Çay" }],
   })),
+  stat_scans_hourly: fixture(tables.statScansHourly, (venueId) => ({
+    venueId,
+    day: "2026-12-01",
+    hour: 9,
+    count: 3,
+  })),
+  stat_item_views_daily: fixture(tables.statItemViewsDaily, (venueId, { base }) => ({
+    venueId,
+    day: "2026-12-01",
+    itemId: base.itemId,
+    count: 2,
+  })),
+  stat_locales_daily: fixture(tables.statLocalesDaily, (venueId) => ({
+    venueId,
+    day: "2026-12-01",
+    locale: "tr",
+    count: 3,
+  })),
+  stat_search_misses_daily: fixture(tables.statSearchMissesDaily, (venueId) => ({
+    venueId,
+    day: "2026-12-01",
+    term: `ısırgan ${newId().slice(-4)}`,
+    count: 1,
+  })),
   price_batches: fixture(tables.priceBatches, (venueId) => ({ venueId, kind: "bulk", rule: {} })),
   price_changes: fixture(tables.priceChanges, (venueId, { base }) => ({
     venueId,

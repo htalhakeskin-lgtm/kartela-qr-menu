@@ -8,6 +8,7 @@ import { availabilityStatus, businessDate, dailyEntries } from "../../menu/avail
 import { activeFilterCount, matchFilters } from "../../menu/filters";
 import { useActiveMenus, useMenuFilters, useMenuSearch, useNow, usePicks } from "../../menu/hooks";
 import type { MenuStatus } from "../../menu/schedule";
+import { useMenuStats } from "../../menu/stats";
 import type { ItemView, MenuView, SectionView, VenueView } from "../../menu/view";
 import { itemIndex } from "../../menu/view";
 import type { ItemCardVariant, QuickLayout } from "../contract";
@@ -368,6 +369,12 @@ export function QuickMenu({
   );
   const openItemView = openSlug ? bySlug.get(openSlug) : undefined;
   const filterCount = activeFilterCount(filters);
+  useMenuStats({
+    slug: venue.slug,
+    locale: venue.locale,
+    openItemId: openItemView?.id ?? null,
+    missQuery: search.results !== null && search.results.length === 0 ? search.query : null,
+  });
 
   return (
     <slots.Shell
