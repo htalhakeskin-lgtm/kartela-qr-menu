@@ -162,6 +162,20 @@
       "when": 1796878440476,
       "tag": "0022_import_jobs_access",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796879484575,
+      "tag": "0023_stats",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796879485758,
+      "tag": "0024_stats_access",
+      "breakpoints": true
     }
   ]
 }
