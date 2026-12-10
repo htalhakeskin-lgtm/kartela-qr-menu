@@ -55,6 +55,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           tab: true,
         },
         {
+          label: "Fiyatlar",
+          path: `${base}/fiyatlar`,
+          icon: "fiyatlar",
+          permission: "prices.edit",
+        },
+        {
           label: "Seçenekler",
           path: `${base}/secenekler`,
           icon: "secenekler",

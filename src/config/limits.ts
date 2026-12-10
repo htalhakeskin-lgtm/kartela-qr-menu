@@ -45,3 +45,9 @@ export const MAX_IMAGE_EDGE_PX = 2560;
 /** P-10 Panel links sent by e-mail: password reset 30 minutes, invitation 7 days. */
 export const PASSWORD_RESET_MINUTES = 30;
 export const INVITATION_DAYS = 7;
+
+/** P-06 Bulk price wizard's preselected rounding: up to the next 5 ₺ (BR-FYT-003). */
+export const DEFAULT_PRICE_ROUNDING = "up5" as const;
+
+/** Price history entries shown on the prices page (SCR-113). */
+export const PRICE_HISTORY_PAGE = 30;
