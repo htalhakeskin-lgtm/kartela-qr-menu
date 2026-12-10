@@ -67,6 +67,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           permission: "content.edit",
         },
         { label: "Medya", path: `${base}/medya`, icon: "medya", permission: "content.edit" },
+        {
+          label: "Çeviriler",
+          path: `${base}/ceviriler`,
+          icon: "ceviriler",
+          permission: "content.edit",
+        },
       ],
     },
     {

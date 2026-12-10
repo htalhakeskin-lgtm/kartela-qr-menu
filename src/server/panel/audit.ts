@@ -46,6 +46,7 @@ const ACTIONS: Record<string, string> = {
   "content.media_uploaded": "fotoğraf yükledi",
   "content.media_updated": "fotoğrafın alt metnini ya da odağını değiştirdi",
   "content.media_deleted": "fotoğraf sildi",
+  "content.translations_saved": "çevirileri güncelledi",
   "content.item_extras": "ürünün görselini ve ilişkilerini güncelledi",
 };
 
