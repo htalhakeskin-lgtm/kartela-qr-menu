@@ -125,6 +125,14 @@ const nextConfig: NextConfig = {
           { key: "Service-Worker-Allowed", value: "/" },
         ],
       },
+      // Self-hosted faces of the ready-made theme (K-62): names carry no hash, so a week, not
+      // immutable; a changed subset gets a new file name.
+      {
+        source: "/fonts/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
       ...buildTenantHeaders(),
     ]);
   },

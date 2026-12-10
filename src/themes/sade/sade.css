@@ -4,7 +4,7 @@
 /*
  * Sade — the reference ready-made theme (plan §11.8). Loaded only by the tema-sade root layout
  * (ADR-0003). D-09: Inter and the base slots (src/platform/theme/base); D-10 the dark set; D-39 the
- * per-venue token configuration and type pairings.
+ * per-venue looks and self-hosted faces (K-62).
  * Contrast: ink #18181b on #ffffff 17.7:1; muted #5b5b63 6.7:1; accent #1f5f4a 7.5:1.
  */
 :root {
@@ -65,12 +65,50 @@
  * paper, navy ink, one tomato accent, IBM Plex Sans (+ Plex Sans Arabic), square corners. Declared
  * after the default sets so that, at equal specificity, the look wins and its dark set wins last.
  */
+/*
+ * Faces (K-62): self-hosted Turkish subsets in public/fonts/sade; the root layout preloads only the
+ * look's files. One family name per look; Plex Sans Arabic joins "Sade Plex" by unicode-range.
+ */
+@font-face {
+  font-family: "Sade Inter";
+  src: url("/fonts/sade/inter-tr.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-tr.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-arabic-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FD3E-FD3F, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-arabic-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FD3E-FD3F, U+FE70-FEFF;
+}
+
 :root {
-  --sade-font: var(--font-sade-sans);
+  --sade-font: "Sade Inter";
 }
 
 :root[data-gorunum="tezgah"] {
-  --sade-font: var(--font-sade-plex), var(--font-sade-plex-ar);
+  --sade-font: "Sade Plex";
   --radius-sm: 0;
   --radius-md: 2px;
   --radius-lg: 2px;

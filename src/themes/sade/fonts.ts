@@ -1,38 +1,28 @@
-import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
-
 import type { SadeLook } from "./looks";
 
 /**
- * Sade's type pairings (plan §11.8, D-39). Every face is declared here so the build knows them;
- * none is preloaded, because one Sade root layout serves every Sade venue and a preload would
- * reach venues that never use the face (K-35). A browser fetches only the files the page's CSS
- * uses: Inter for the default look, Plex Sans (+ Plex Sans Arabic on Arabic pages) for "tezgah".
- * Only this theme's root layout imports this module (ADR-0003).
+ * Sade's type pairings (plan §11.8, D-39, K-62). One Sade root layout serves every Sade venue, so
+ * next/font cannot preload per venue: its preload follows the module, and every venue would fetch
+ * every look's faces (K-35), or none and paint late (Lighthouse: FCP 0.93 s → 1.68 s without the
+ * preload). The faces are self-hosted Turkish subsets in public/fonts/sade (README there), declared
+ * in sade.css, and the root layout writes a preload link for only the files of the venue's look
+ * and language. (react-dom's preload() from the static layout reached only the RSC payload, not
+ * the prerendered HTML head.)
  */
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sade-sans",
-  display: "swap",
-  preload: false,
-});
+const FONT_DIR = "/fonts/sade";
 
-const plex = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sade-plex",
-  display: "swap",
-  preload: false,
-});
+const FILES: Record<SadeLook["type"], { latin: string[]; arabic: string[] }> = {
+  inter: { latin: ["inter-tr.woff2"], arabic: [] },
+  plex: {
+    latin: ["plex-sans-tr.woff2"],
+    arabic: ["plex-sans-arabic-regular.woff2", "plex-sans-arabic-semibold.woff2"],
+  },
+};
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sade-plex-ar",
-  display: "swap",
-  preload: false,
-});
-
-/** The class list for <html>: the variables of the look's faces only. */
-export function sadeFontClassName(type: SadeLook["type"]): string {
-  return type === "plex" ? `${plex.variable} ${plexArabic.variable}` : inter.variable;
+/** The look's files for a page: the Arabic faces only on Arabic pages. */
+export function sadeFontFiles(type: SadeLook["type"], locale: string): string[] {
+  const files = FILES[type];
+  return [...files.latin, ...(locale === "ar" ? files.arabic : [])].map(
+    (file) => `${FONT_DIR}/${file}`,
+  );
 }

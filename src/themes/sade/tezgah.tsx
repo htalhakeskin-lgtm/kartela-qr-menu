@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { uiText } from "@/platform/i18n/ui";
-import type { ItemView, VenueView } from "@/platform/menu/view";
+import type { ImageView, ItemView, VenueView } from "@/platform/menu/view";
 import { AvailabilityNote, BaseItemCard, DataLine } from "@/platform/theme/base/item-card";
 import { localeHome, pageHref, useVenueBase } from "@/platform/theme/base/shell";
 import { baseSlots, type QuickMenuSlots } from "@/platform/theme/base/slots";
@@ -18,6 +18,24 @@ import type { ItemCardProps, ListCaptionProps } from "@/platform/theme/contract"
  * it in its first Keşfet story, so the look opens the menu with that cover as a link to the story.
  */
 
+/**
+ * The opening picture is shown 4:3 (16:9 from md): a stock photo is cut to 4:3 at its focal point
+ * by the CDN, so a portrait original does not travel whole (LCP; K-16 loader keeps ar / fp-*).
+ */
+function cropped(image: ImageView): { src: string; width: number; height: number } {
+  if (!image.src.startsWith("https://images.unsplash.com/")) {
+    return { src: image.src, width: image.width, height: image.height };
+  }
+  const url = new URL(image.src);
+  url.searchParams.set("fit", "crop");
+  url.searchParams.set("crop", "focalpoint");
+  url.searchParams.set("ar", "4:3");
+  url.searchParams.set("fp-x", String(image.focalX / 100));
+  url.searchParams.set("fp-y", String(image.focalY / 100));
+  const width = Math.min(image.width, Math.round((image.height * 4) / 3));
+  return { src: url.toString(), width, height: Math.round((width * 3) / 4) };
+}
+
 export function TezgahShowcase({ venue }: { venue: VenueView }) {
   const base = useVenueBase(venue.slug);
   const ui = uiText(venue.locale);
@@ -27,12 +45,11 @@ export function TezgahShowcase({ venue }: { venue: VenueView }) {
   return (
     <a href={href} className="group mt-4 block">
       <Image
-        src={story.cover.src}
+        {...cropped(story.cover)}
         alt={story.cover.alt.text}
-        width={story.cover.width}
-        height={story.cover.height}
         sizes="(min-width: 1024px) 720px, (min-width: 768px) 688px, 100vw"
         priority
+        quality={60}
         className="aspect-[4/3] w-full rounded-md object-cover md:aspect-[16/9]"
         style={{
           objectPosition: `${String(story.cover.focalX)}% ${String(story.cover.focalY)}%`,
