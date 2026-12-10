@@ -51,6 +51,9 @@ const publicCsp = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+// The preview page (D-36, K-59) is framed by the panel on the same origin, nothing else.
+const previewCsp = publicCsp.replace(`frame-ancestors ${frameAncestors}`, "frame-ancestors 'self'");
+
 const workerCsp = [
   "default-src 'none'",
   "connect-src 'self' https://images.unsplash.com https://images.pexels.com",
@@ -103,8 +106,13 @@ const nextConfig: NextConfig = {
     return Promise.resolve([
       { source: "/:path*", headers: securityHeaders },
       {
-        source: "/((?!panel|api|sw\\.js).*)",
+        source: "/((?!panel|api|sw\\.js|(?:.*/)?onizleme$).*)",
         headers: [{ key: "Content-Security-Policy", value: publicCsp }],
+      },
+      { source: "/onizleme", headers: [{ key: "Content-Security-Policy", value: previewCsp }] },
+      {
+        source: "/:prefix*/onizleme",
+        headers: [{ key: "Content-Security-Policy", value: previewCsp }],
       },
       // The venue service worker (D-13) is bound by its own response's CSP: it may fetch the
       // venue's own files and the stock photo CDNs (K-16), nothing else. no-cache keeps a new

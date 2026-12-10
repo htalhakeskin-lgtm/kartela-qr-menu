@@ -4,7 +4,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { formWithLists } from "@/lib/form-data";
+import type { ItemView } from "@/platform/menu/view";
 import { saveItemExtras } from "@/server/panel/item-extras";
+import { previewItem } from "@/server/panel/item-preview";
 import { createItem, saveItem } from "@/server/panel/items";
 
 /** SCR-106 form actions; src/server/panel/items.ts validates, authorizes, audits. */
@@ -60,4 +62,22 @@ export async function saveExtrasAction(
   }
   revalidatePath("/panel/[mekan]/urunler", "layout");
   return { message: null, done: "Görsel ve ilişkiler kaydedildi." };
+}
+
+export type PreviewState =
+  { ok: true; item: ItemView; path: string } | { ok: false; message: string; fields: string[] };
+
+/** SCR-120: the form's current values as the visitor would see them; nothing is saved. */
+export async function previewItemAction(formData: FormData): Promise<PreviewState> {
+  const fields = formWithLists(formData, LISTS);
+  const result = await previewItem(fields as never);
+  if (result.ok) return { ok: true, ...result.data };
+  return {
+    ok: false,
+    message:
+      result.code === "validation"
+        ? "Önizleme için önce işaretli alanları düzeltin."
+        : result.message,
+    fields: Object.keys(result.fieldErrors ?? {}),
+  };
 }
