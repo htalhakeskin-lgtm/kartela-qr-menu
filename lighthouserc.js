@@ -14,7 +14,7 @@ const base = `http://localhost:${port}`;
 // Platform home + legal text template + the venue matrix (D-22): every venue's quick menu and
 // Keşfet on its own host (ADR-0002 v2; Chrome resolves *.localhost). The fixture venue runs Sade
 // (the e2e job seeds it). A venue added with `pnpm mekan:yeni` is added to this list.
-const venueSlugs = ["rakim", "ornek"];
+const venueSlugs = ["rakim", "ornek", "kepce"];
 const urls = [
   `${base}/`,
   `${base}/kvkk`,

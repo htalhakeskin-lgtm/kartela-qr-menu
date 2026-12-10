@@ -79,6 +79,14 @@ export const venueRecordSchema = z
     mode: z.enum(["demo", "live"]),
     /** Test fixture: never in the production build's host map. */
     fixture: z.boolean().default(false),
+    /**
+     * The theme's per-venue look (D-39): a preset name the theme defines (Sade: "tezgah"). The
+     * theme validates it; the core only carries it. Absent = the theme's default look.
+     */
+    look: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]{1,30}$/)
+      .optional(),
   })
   .refine((venue) => venue.locales.includes(venue.defaultLocale), {
     message: "defaultLocale, locales listesinde olmalı",

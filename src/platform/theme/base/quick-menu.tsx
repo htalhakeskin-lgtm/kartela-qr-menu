@@ -308,11 +308,16 @@ export function QuickMenu({
         ))}
         {rest.length > 0 ? (
           layout === "liste" ? (
-            <ul className="divide-y divide-border">
-              {rest.map(({ item }) => (
-                <li key={item.id}>{card(item, "satir")}</li>
-              ))}
-            </ul>
+            <>
+              {slots.ListCaption ? (
+                <slots.ListCaption items={rest.map(({ item }) => item)} venue={venue} />
+              ) : null}
+              <ul className="divide-y divide-border">
+                {rest.map(({ item }) => (
+                  <li key={item.id}>{card(item, "satir")}</li>
+                ))}
+              </ul>
+            </>
           ) : (
             <ul
               className={`mt-4 grid gap-3 ${layout === "kart" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`}
@@ -379,6 +384,7 @@ export function QuickMenu({
         <section
           key={menu.id}
           aria-labelledby={`menu-${menu.id}`}
+          data-menu-kind="daily"
           className={dimmed ? DIMMED : undefined}
         >
           <h2

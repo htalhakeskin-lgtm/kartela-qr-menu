@@ -49,4 +49,12 @@ export const DEMO_VENUE_ACCOUNTS: readonly DemoVenueAccount[] = [
     venue: "rakim",
     role: "staff",
   },
+  {
+    key: "kepce-sahip",
+    label: "Kepçe · sahip",
+    name: "Hasan Usta",
+    email: "sahip@kepce.example.com",
+    venue: "kepce",
+    role: "owner",
+  },
 ];

@@ -66,6 +66,22 @@ pnpm check && pnpm test:e2e
 4. Mekân sahibini davet edin: **Panel → mekân → Ekip → Ekibe davet**, rol "Sahip".
 5. Canlıya almak için: **Mekân yönetimi → Kip: Canlıya al**, ardından yeniden yayın. Robots.txt ve dizine eklenme bir sonraki yayınla açılır (K-50).
 
+## Ölçüm: Kepçe (D-39, REQ-035)
+
+Kabul ölçütü: hazır temayla yeni bir mekân bir iş gününde yayında. Kepçe Esnaf Lokantası, 2026-12-10, saatler yaklaşıktır (oturum kaydından).
+
+| Adım | Süre | Not |
+|---|---|---|
+| `pnpm mekan:yeni` (kayıt, içerik iskeleti, listeler) | < 1 dk | Şemadan geçti, ilk denemede |
+| Görünüm (Sade `tezgah`: renkler, yazı tipi, iki fiyat sütunu, tepsi hareketi) | ~25 dk | **Bir kerelik tema işi**; sonraki mekân `look: "tezgah"` ya da `varsayilan` yazarak kodsuz kullanır |
+| Görsel arama ve seçim (Unsplash, temas sayfası) | ~10 dk | 10 aday, 3 seçildi |
+| İçerik: 45 ürün × 3 dil, günün menüsü, bilgi, 2 hikâye | ~15 dk | Dosyadan; panelin CSV içe aktarması (D-33) da kullanılabilirdi |
+| Tohum, derleme, 390 / 1440 px inceleme | ~10 dk | |
+| Testler (matris kendiliğinden genişledi; mekâna özel e2e) | ~15 dk | Sade'nin tek mekânlı olduğunu varsayan üç birim testi güncellendi |
+| PR, CI, birleştirme, alan adının bağlanması | (yayında doldurulur) | Alan adı 2026-11-04'ten beri projeye bağlı |
+
+Kodsuz yol (yalnızca içerik, var olan görünüm): iskelet + içerik + görsel + tohum + inceleme ≈ 40 dk.
+
 ## Özel tema
 
 ```bash

@@ -34,18 +34,25 @@ describe("venue registry (ADR-0002 v2)", () => {
       { mekan: "rakim", dil: "tr" },
       { mekan: "rakim", dil: "en" },
     ]);
-    expect(themeLocaleParams("sade").map((p) => p.dil)).toEqual(["tr", "en", "ar"]);
+    for (const slug of ["ornek", "kepce"]) {
+      expect(
+        themeLocaleParams("sade")
+          .filter((p) => p.mekan === slug)
+          .map((p) => p.dil),
+      ).toEqual(["tr", "en", "ar"]);
+    }
   });
 
   it("every theme tree keeps at least one static param when fixtures are left out (production)", () => {
-    // Regression: Sade has only the fixture venue; in the production build its
-    // generateStaticParams returned [] and Cache Components stopped the deploy.
+    // Regression: when a theme had only the fixture venue (Sade before Kepçe, D-39), the
+    // production build's generateStaticParams returned [] and Cache Components stopped the deploy.
     const production = venues.filter((venue) => !venue.fixture);
     for (const theme of THEMES) {
       expect(localeParamsOf(production, theme).length, theme).toBeGreaterThan(0);
       expect(venueParamsOf(production, theme).length, theme).toBeGreaterThan(0);
     }
-    expect(localeParamsOf(production, "sade")).toEqual([{ mekan: EMPTY_THEME_SLUG, dil: "tr" }]);
+    // A theme with no production venue keeps one placeholder param, which 404s.
+    expect(localeParamsOf([], "sade")).toEqual([{ mekan: EMPTY_THEME_SLUG, dil: "tr" }]);
     expect(isVenueRoute("sade", EMPTY_THEME_SLUG, "tr")).toBe(false); // the placeholder 404s
   });
 

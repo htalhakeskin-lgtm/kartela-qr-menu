@@ -32,7 +32,7 @@ export default async function SadeQuickMenuPage({ params }: Params) {
   return (
     <>
       <JsonLd json={jsonLd(venueJsonLd(view, venue, "menu"))} />
-      <SadeQuickMenu venue={view} />
+      <SadeQuickMenu venue={view} look={venue.look} />
     </>
   );
 }

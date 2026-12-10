@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-39 — Deneme mekânı Kepçe · ⏳ (konsept onayı bekleniyor)
-- **Son yapılan:** D-38: platform tanıtım sayfası: telefonda başlığın hemen ardından Rakım'ın telefon ekranı (baskın görsel), vitrin (Rakım akşam, Rakım Keşfet, Sade), vaka çalışması ve bir isteğin yolu şeması; vitrin görselleri `portfolyo/araclar/vitrin.mjs` ile sabit saatte üretilir (K-61). D-37 PR #56.
-- **Sıradaki adım:** D-39a — Kepçe için iki konsept; kullanıcı onayı beklenir.
+- **Etkin dilim:** D-40 — Cila
+- **Son yapılan:** D-39: deneme mekânı Kepçe (konsept A "Tezgâh camı", K-62): Sade'nin adlı görünümleri (`look: "tezgah"`: krem / lacivert / domates, IBM Plex Sans + Arabic, iki fiyat sütunu, tepsi hareketi), 45 ürün × TR / EN / AR, iki haftalık günün tenceresi (pazar kapalı), iki hikâye, Kepçe sahibi demo hesabı; platform vitrini Kepçe'nin görüntüsüyle (K-61/3). Adım süreleri `docs/yeni-mekan.md`.
+- **Sıradaki adım:** D-40 — performans (Keşfet LCP), demo içeriğinin canlıya taşınması (Rakım "Barista defteri"), boş durumlar, mikro metinler.
 
 ## Gözetimsiz çalışma notları
 
@@ -97,7 +97,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | D-36 | Önizleme: kaydetmeden telefon çerçevesinde mekân temasıyla | QR-32 · REQ-032 · SCR-120 | M | P1 | ✅ | 390 + 1440 (Sade, Rakım) | 2 e2e (kaydedilmemiş ad ve fiyat temanın çerçevesinde görünür, hatalı değer uyarı verir, ürün kaydedilmez, axe; önizleme sayfası yalnız aynı kökenden çerçevelenir, dizinlenmez, menü sayfası değişmez) |
 | D-37 | Özel durumlar: şifreli gizli bölüm, bağlama göre menü ve token, gün dilimi token'ları (Rakım'da "Barista defteri" gizli bölümü) | QR-33 · REQ-033 · SCR-006 | M | P1 | ✅ | 390 + 1440 (Rakım: kilitli menü, kapı, açık menü, Masa 3 başlığı; panel menü formu 390) | 5 entegrasyon (BR-GZL-001: yanlış şifre, oturumluk açılış ve başka mekânda geçmemesi, şifre değişince kapanma, 10 dk'da 5 deneme ve tuzlu anahtar, kapısız menüler), 2 panel entegrasyonu (şifre kuralı, karma saklama / koruma / temizleme), 5 birim (genel görünüm, basılı liste, açık menü, bağlam görünürlüğü), 3 e2e (statik HTML'de içerik yok, kapı + axe + taşma, Masa başlığı) |
 | D-38 | Platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema (Faz 3 kabuğunun yerini alır) | QR-34 · REQ-034 · SCR-050 | M | P1 | ✅ | 390 + 1440 | 2 e2e (telefonda ilk ekranın yarısından fazlası görsel; vitrin, vaka çalışması, isteğin yolu ve bağlantılar), yükleyici birim testi; ortak matris (taşma, axe, görsel keskinliği, SEO) |
-| D-39 | Deneme mekânı Kepçe, 1 iş günü kabul testi: (a) iki konsept + onay, görsel, içerik (CSV içe aktarma); (b) Sade yapılandırması, matris, inceleme, alan adı, yayın. Adım süreleri `docs/yeni-mekan.md`'ye | QR-35 · REQ-035 | L (2 × M) | P0 | ⏳ | — | — |
+| D-39 | Deneme mekânı Kepçe, 1 iş günü kabul testi: (a) iki konsept + onay, görsel, içerik (CSV içe aktarma); (b) Sade yapılandırması, matris, inceleme, alan adı, yayın. Adım süreleri `docs/yeni-mekan.md`'ye | QR-35 · REQ-035 | L (2 × M) | P0 | ✅ | 390 + 1440 (TR, AR, Keşfet, Bilgi) | 5 e2e (görünüm statik HTML'de; hafta içi tencereler tam / yarım sütunda ve sesli adlarıyla; pazar boş günün menüsü; yarımsız liste tek fiyat; AR sağdan sola) + görünüm uyum ve kontrast birim testleri; matris Kepçe'yi kendiliğinden kapsar (taşma, axe, görsel keskinliği, SEO, Lighthouse listesi) |
 | D-40 | Cila: performans ince ayarı, boş durumlar, mikro metinler, hareket | — | M | P1 | ⏳ | — | — |
 
 **Kapsam izlenebilirliği:** Plan §5'teki her P0 / P1 özellik ve §6'daki her P0 ekran aşağıdaki dilimlerden birine bağlıdır. Faz 2 sonunda ve Faz 5 başında denetlenir; dilimsiz satır varsa yeni dilim açılır.
@@ -224,6 +224,9 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-10 | D-36 / önizleme 1440 (Rakım), 390 (Sade) | GK-08, GK-13 | Masaüstünde 390 px telefon çerçevesi, temanın kendi yazı tipi ve renkleriyle satır + açık panel; telefonda çerçevesiz tam ekran. Telefonda başlık çubuğu "Kapat"ı alt satıra itiyordu; başlık kendi satırına alındı, dil / Yenile / Kapat tek satırda | ✅ |
 | 2026-12-10 | D-37 / Rakım menü, kapı, açık menü (390, 1440); panel menü formu 390 | GK-08, GK-13 | Kilitli menü tema yazısıyla başlık + tek çerçeveli düğme; kapı tek sütun, demo ipucu monospace. Kilitli menü servis dışı "Sabah"ın üstünde kalıyordu: listenin sonuna alındı. Panelde QR seçenekleri yalnız "1, 2…" yazıyordu: "Masa 1" biçimine getirildi | ✅ |
 | 2026-12-10 | D-38 / platform `/` (390, 1440) | GK-01, GK-11, GK-13 | Telefonda başlıktan hemen sonra Rakım'ın telefon ekranı, ilk ekranın yarısından fazlası; masaüstünde metin solda, telefon sağda. Akşam vitrini hero ile aynı kareyi (V60 fotoğrafı) tekrar ediyordu: Espresso bölümüne kaydırılarak yeniden çekildi. Dört bölüm dört ayrı düzende (iki sütun, üçlü ızgara, tanım listesi + olgular, akış şeması) | ✅ |
+| 2026-12-10 | D-39 / Kepçe hızlı menü 390 | GK-01, GK-05 | İlk ekranda baskın görsel: ilk Keşfet hikâyesinin kapağı (buharlı tencere), altında hikâyeye bağlantı; krem zemin, lacivert mürekkep, domates yalnızca "Keşfet" etiketinde ve sekme çizgisinde | ✅ |
+| 2026-12-10 | D-39 / Kepçe hızlı menü 390 + 1280 | GK-11, GK-13 | Tam / Yarım sütunları satırdan satıra hizalı; yarımsız bölümde (Çorbalar, İçecekler) başlık yok, fiyat kenarda; fotoğraflı satırda küçük görsel başta, fiyat sütunları kaymıyor | ✅ |
+| 2026-12-10 | D-39 / Kepçe AR 390 | GK-08 | Sağdan sola: sütun başlıkları ve fiyatlar solda, ok ters; Plex Sans Arabic; mekân adı Latin harfli kalıyor (kayıttaki ad) | ✅ |
 
 ## Kalite kapısı raporu
 
@@ -231,7 +234,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 
 ## Bilinen sorunlar
 
-- `kepce-lokanta.vercel.app` projeye bağlı ama mekân kaydında yok (Kepçe D-39'da kaydedilir); o zamana kadar `*.vercel.app` kuralıyla platform ana sayfasını gösterir.
+- ~~`kepce-lokanta.vercel.app` projeye bağlı ama mekân kaydında yok~~ → D-39 ile kayıtta; yayından sonra Kepçe menüsünü açar.
 - Mekânın 404'ü istemcide çiziliyor: Next.js 16.4 Cache Components'ta ön oluşturma sırasındaki `notFound()` için gövdesi boş bir "kurtarma kabuğu" üretir, 404 içeriği aynı HTML'deki Flight verisinden tarayıcıda çizilir (ek istek yok, durum kodu 404). JavaScript kapalıyken sayfa boş kalır. Next.js düzeltirse yeniden denenir.
 - Önizlemede panel oturumu otomasyonla doğrulanamadı: Vercel önizlemeleri SSO korumasının arkasında. Kod yolu üretimdekiyle aynı (izinli host listesi `VERCEL_URL` / `VERCEL_BRANCH_URL`); üretimde demo girişi doğrulandı. Önizlemeyi otomasyonla açmak için korumayı atlatma anahtarı (Protection Bypass for Automation) gerekir.
 - Ayarlar SSS ve ek ücretleri düzenlemiyor (K-49): SSS içerik yönetiminde (D-23…), ek ücretler (BR-YSL-001) yasal blokta gösterildiği dilimde.
@@ -289,3 +292,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-10 · D-36 · Önizlemeyi panelde yeniden çizmek yerine temanın kendi sayfasını aynı kökende çerçevelemek, tema bileşenlerini panel paketine sokmadan gerçek görünümü veriyor; bedeli o tek adres için ayrı bir `frame-ancestors 'self'` kuralı ve genel CSP kuralından dışlanması.
 - 2026-12-10 · D-37 · Statik sayfada "gizli" içerik CSS ya da istemci süzgeciyle saklanamaz: RSC yükü ve arama dizini onu yine taşır. Görünüm modelini sayfaya girmeden önce budamak (genel görünüm) ve tam görünümü yalnız basılı liste, panel ve istek başına kapı sayfasına vermek tek güvenli yol; e2e'de statik HTML'de içeriğin geçmediği metinle denetlenir.
 - 2026-12-10 · D-38 · Vitrinde aynı mekânın iki görüntüsü aynı açılış karesinden çekilirse sayfada tekrar gibi okunuyor; gündüz / akşam karşılaştırması bile olsa ikinci kare farklı bir bölüme kaydırılmalı. Ekran görüntüsünü üreten betik saati sabitlediği için görüntüler her çalıştırmada aynı.
+- 2026-12-10 · D-39 · Hazır temada "mekâna özel ayar"ı serbest renk ve yazı tipi seçimi yerine temanın tanımladığı adlı görünümler olarak kurmak, kontrast ve uyum testini görünüm başına bir kez yazılan bir kayda bağlıyor; yeni mekân yine kodsuz. Tek kök düzen bütün mekânlara hizmet ettiği için yazı tipi ön yüklemesi kapatılmalı, yoksa her mekân ötekinin yazı tipini indirir. Tek mekânlı temayı varsayan testler ("Sade = fikstür") ikinci mekânda kırıldı: testler kayıttan türetilmeli. **Sisteme taşı:** 20-gorsel-kalite (hazır temada görünüm kataloğu), iskelet tema notu.

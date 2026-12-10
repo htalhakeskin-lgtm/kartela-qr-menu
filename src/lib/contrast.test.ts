@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { themeMeta } from "@/themes/meta";
+import { SADE_LOOKS } from "@/themes/sade/looks";
 
 import { contrastRatio } from "./contrast";
 
@@ -17,7 +18,13 @@ describe("WCAG contrast ratio", () => {
   it.each(Object.values(themeMeta).map((meta) => [meta.id, meta] as const))(
     "08-erisilebilirlik: %s text tokens reach AA on their backgrounds, day and dark",
     (_id, meta) => {
-      for (const colors of [meta.tokens.color, meta.tokenVariants?.dark].filter(Boolean)) {
+      const looks = meta.id === "sade" ? Object.values(SADE_LOOKS) : [];
+      const lookColors = looks.flatMap((look) =>
+        "colors" in look ? [look.colors.light, look.colors.dark] : [],
+      );
+      for (const colors of [meta.tokens.color, meta.tokenVariants?.dark, ...lookColors].filter(
+        Boolean,
+      )) {
         const c = colors!;
         for (const surface of [c.background, c.surface]) {
           expect(contrastRatio(c.foreground, surface)).toBeGreaterThanOrEqual(4.5);

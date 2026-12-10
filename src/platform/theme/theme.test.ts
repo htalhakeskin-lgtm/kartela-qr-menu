@@ -5,6 +5,7 @@ import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 
 import { themeMeta } from "@/themes/meta";
+import { SADE_LOOKS, sadeLookName } from "@/themes/sade/looks";
 
 import { THEMES } from "../tenant/registry-schema";
 import type { ThemeTokens } from "./contract";
@@ -60,6 +61,33 @@ describe("BR-TMA-002: theme conformance (contract ↔ CSS)", () => {
       }
     },
   );
+
+  it.each(Object.entries(SADE_LOOKS).filter(([, look]) => "colors" in look))(
+    "BR-TMA-002: Sade look %s declares its colours in sade.css, light and dark",
+    (name, look) => {
+      const css = readFileSync(
+        path.join(process.cwd(), "src", "themes", "sade", "sade.css"),
+        "utf8",
+      );
+      if (!("colors" in look)) return;
+      expectSame(
+        look.colors.light,
+        cssBlock(css, new RegExp(`:root\\[data-gorunum="${name}"\\] `)),
+        `${name} light`,
+      );
+      expectSame(
+        look.colors.dark,
+        cssBlock(css, new RegExp(`:root\\[data-gorunum="${name}"\\]\\[data-renk="koyu"\\]`)),
+        `${name} koyu`,
+      );
+    },
+  );
+
+  it("a venue without a look gets Sade's default; an unknown look stops the build", () => {
+    expect(sadeLookName(undefined)).toBe("varsayilan");
+    expect(sadeLookName("tezgah")).toBe("tezgah");
+    expect(() => sadeLookName("yok-boyle")).toThrow(/görünüm yok/);
+  });
 
   it("the ready-made theme supports right-to-left and all three quick layouts", () => {
     expect(themeMeta.sade.supports).toEqual({
