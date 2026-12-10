@@ -4,11 +4,13 @@
 
 ## Şu an
 
-- **Etkin dilim:** D-38 — Platform tanıtım sayfası · ⏳
-- **Son yapılan:** D-37: şifreli menü (Rakım'da "Barista defteri", demo şifresi `defter`): statik sayfa yalnız adını taşır, içerik `/gizli/{menü}` kapısında sunucuda şifre denetiminden sonra istek başına gelir (P-02 hız sınırı, oturumluk imzalı çerez, şifre değişince oturumlar kapanır); panelde menü formuna erişim ve "yalnızca şu QR'larda" seçimi; QR ile gelen misafirin başlığında "Masa 3 · Gün boyu" (K-60). D-36 PR #55.
-- **Sıradaki adım:** D-38 — platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema; telefonda ilk ekranda baskın görsel.
+- **Etkin dilim:** D-39 — Deneme mekânı Kepçe · ⏳ (konsept onayı bekleniyor)
+- **Son yapılan:** D-38: platform tanıtım sayfası: telefonda başlığın hemen ardından Rakım'ın telefon ekranı (baskın görsel), vitrin (Rakım akşam, Rakım Keşfet, Sade), vaka çalışması ve bir isteğin yolu şeması; vitrin görselleri `portfolyo/araclar/vitrin.mjs` ile sabit saatte üretilir (K-61). D-37 PR #56.
+- **Sıradaki adım:** D-39a — Kepçe için iki konsept; kullanıcı onayı beklenir.
 
 ## Gözetimsiz çalışma notları
+
+- 2026-12-10 · Canlı veritabanında Rakım'ın menüsü olduğu için tohum yeni "Barista defteri" menüsünü yazmaz (D-04: panel düzenlemeleri korunur). Demo içerik güncellemesinin canlıya taşınması (içerik sürümüyle demo mekânı yenileme) D-40'ta ele alınır.
 
 - 2026-11-04 — Faz 0–2'de soru sorulmadı; brif sabit kararları verdi. Belirsizlikler Q-01…Q-05 olarak onaya taşındı ve kapandı (K-21…K-26).
 - 2026-11-04 — Faz 3: `kartela.vercel.app` başkasına ait çıktı; K-26 kalıbı platformun kendisine uymadığı için `kartela-platform.vercel.app` seçildi (K-38). Port 3000'de başka bir projenin sunucusu çalıştığı için yerel port 3020 (K-30).
@@ -94,7 +96,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | D-35 | Çerezsiz istatistik II: panel raporları (ısı haritası, en çok bakılanlar, dil, sonuçsuz arama) + pano | QR-31 · REQ-031 · SCR-116, SCR-102 | M | P1 | ✅ | 390 + 1440 (istatistik, pano) | 6 entegrasyon (aralık ve yerel gün, P-04 kesim günü; toplamlar, en yoğun gün / saat, ısı haritası, bağlamlar sıfır dahil, dil payı; bugün ve dün; CSV satırları; budama yalnız eski günleri ve yalnız kendi mekânını siler) + 3 e2e (aralık değişimi ve CSV, personel görmez, taşma / hedef / axe iki genişlikte) |
 | D-36 | Önizleme: kaydetmeden telefon çerçevesinde mekân temasıyla | QR-32 · REQ-032 · SCR-120 | M | P1 | ✅ | 390 + 1440 (Sade, Rakım) | 2 e2e (kaydedilmemiş ad ve fiyat temanın çerçevesinde görünür, hatalı değer uyarı verir, ürün kaydedilmez, axe; önizleme sayfası yalnız aynı kökenden çerçevelenir, dizinlenmez, menü sayfası değişmez) |
 | D-37 | Özel durumlar: şifreli gizli bölüm, bağlama göre menü ve token, gün dilimi token'ları (Rakım'da "Barista defteri" gizli bölümü) | QR-33 · REQ-033 · SCR-006 | M | P1 | ✅ | 390 + 1440 (Rakım: kilitli menü, kapı, açık menü, Masa 3 başlığı; panel menü formu 390) | 5 entegrasyon (BR-GZL-001: yanlış şifre, oturumluk açılış ve başka mekânda geçmemesi, şifre değişince kapanma, 10 dk'da 5 deneme ve tuzlu anahtar, kapısız menüler), 2 panel entegrasyonu (şifre kuralı, karma saklama / koruma / temizleme), 5 birim (genel görünüm, basılı liste, açık menü, bağlam görünürlüğü), 3 e2e (statik HTML'de içerik yok, kapı + axe + taşma, Masa başlığı) |
-| D-38 | Platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema (Faz 3 kabuğunun yerini alır) | QR-34 · REQ-034 · SCR-050 | M | P1 | ⏳ | — | — |
+| D-38 | Platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema (Faz 3 kabuğunun yerini alır) | QR-34 · REQ-034 · SCR-050 | M | P1 | ✅ | 390 + 1440 | 2 e2e (telefonda ilk ekranın yarısından fazlası görsel; vitrin, vaka çalışması, isteğin yolu ve bağlantılar), yükleyici birim testi; ortak matris (taşma, axe, görsel keskinliği, SEO) |
 | D-39 | Deneme mekânı Kepçe, 1 iş günü kabul testi: (a) iki konsept + onay, görsel, içerik (CSV içe aktarma); (b) Sade yapılandırması, matris, inceleme, alan adı, yayın. Adım süreleri `docs/yeni-mekan.md`'ye | QR-35 · REQ-035 | L (2 × M) | P0 | ⏳ | — | — |
 | D-40 | Cila: performans ince ayarı, boş durumlar, mikro metinler, hareket | — | M | P1 | ⏳ | — | — |
 
@@ -168,7 +170,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 |---|---|---|---|---|
 | 2026-11-04 | Faz 3 / `/stil` (1440, 390) | GK-05, GK-08 | Platform token'ları: tek hâkim renk (derin yeşil), nötrler; ölçek 12…60 px; Türkçe karakterler doğru | ✅ |
 | 2026-11-04 | Faz 3 / platform `/` 1440 | GK-01, GK-11, GK-17 | Tipografik başlık + üç tema kartı (aynı menü, üç görünüm); iki bölüm farklı düzende; ikonlu "neden biz" kartı yok | ✅ |
-| 2026-11-04 | Faz 3 / platform `/` 390 | GK-01 | Telefonda ilk ekranda görsel yok: tema kartları kaydırınca geliyor. Kabuk sayfası; D-38'de tanıtım sayfası baskın görselle yeniden kurulur | ❌ D-38'e |
+| 2026-11-04 | Faz 3 / platform `/` 390 | GK-01 | Telefonda ilk ekranda görsel yok: tema kartları kaydırınca geliyor. Kabuk sayfası; D-38'de tanıtım sayfası baskın görselle yeniden kurulur | ✅ D-38 |
 | 2026-11-04 | Faz 3 / Rakım ölçüm sayfası 390 | GK-01, GK-05, GK-08 | Konsepte uygun: kâğıt zemin, mürekkep, monospace veri satırı; vurgu yalnızca etkin saatte; öne çıkan ürün tam genişlik (K-05) | ✅ |
 | 2026-11-04 | Faz 3 / Rakım ölçüm sayfası 390 | GK-11, GK-13 | Küçük görselli satırda fiyat, görselsiz satırdaki fiyatla aynı hizada değil (görsel sütunu fiyatı içeri itiyor). D-15'te fiyat ve küçük görsel düzeni tek ızgaraya bağlanır; görselsiz satırlarda veri kartı yedeği (K-23) | ❌ D-15'e |
 | 2026-11-04 | Faz 3 / Rakım ölçüm sayfası 1440 | GK-12, GK-13 | Masaüstünde tek 720 px sütun, kenarlar boş; §11.4'teki sol yapışkan kategori dizini (240 px) D-15'te | ❌ D-15'e |
@@ -221,6 +223,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-10 | D-35 / pano 390 | GK-13 | Dördüncü kutu telefonda tek başına yarım genişlikte kalıyordu; tam genişliğe alındı. Saatlik şeritte gelmemiş saatler sıfır çizgisiyle "okutma yok" gibi görünüyordu; boş bırakıldı, taban çizgisi eklendi, saat etiketleri sütunlara hizalandı | ✅ |
 | 2026-12-10 | D-36 / önizleme 1440 (Rakım), 390 (Sade) | GK-08, GK-13 | Masaüstünde 390 px telefon çerçevesi, temanın kendi yazı tipi ve renkleriyle satır + açık panel; telefonda çerçevesiz tam ekran. Telefonda başlık çubuğu "Kapat"ı alt satıra itiyordu; başlık kendi satırına alındı, dil / Yenile / Kapat tek satırda | ✅ |
 | 2026-12-10 | D-37 / Rakım menü, kapı, açık menü (390, 1440); panel menü formu 390 | GK-08, GK-13 | Kilitli menü tema yazısıyla başlık + tek çerçeveli düğme; kapı tek sütun, demo ipucu monospace. Kilitli menü servis dışı "Sabah"ın üstünde kalıyordu: listenin sonuna alındı. Panelde QR seçenekleri yalnız "1, 2…" yazıyordu: "Masa 1" biçimine getirildi | ✅ |
+| 2026-12-10 | D-38 / platform `/` (390, 1440) | GK-01, GK-11, GK-13 | Telefonda başlıktan hemen sonra Rakım'ın telefon ekranı, ilk ekranın yarısından fazlası; masaüstünde metin solda, telefon sağda. Akşam vitrini hero ile aynı kareyi (V60 fotoğrafı) tekrar ediyordu: Espresso bölümüne kaydırılarak yeniden çekildi. Dört bölüm dört ayrı düzende (iki sütun, üçlü ızgara, tanım listesi + olgular, akış şeması) | ✅ |
 
 ## Kalite kapısı raporu
 
@@ -285,3 +288,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-10 · D-35 · Saatlik şeritte "sıfır" ile "henüz gelmedi" ayrı çizilmezse sabah panosu bütün günü ölü gösteriyor; gelecek saat boş kalır, ekran okuyucuya da "henüz gelmedi" denir. Eşitlik durumu (en yoğun gün) testte bilinçli kırılmalı; aksi hâlde sıralama veritabanı düzenine bağlı kalıp test rastgele düşer.
 - 2026-12-10 · D-36 · Önizlemeyi panelde yeniden çizmek yerine temanın kendi sayfasını aynı kökende çerçevelemek, tema bileşenlerini panel paketine sokmadan gerçek görünümü veriyor; bedeli o tek adres için ayrı bir `frame-ancestors 'self'` kuralı ve genel CSP kuralından dışlanması.
 - 2026-12-10 · D-37 · Statik sayfada "gizli" içerik CSS ya da istemci süzgeciyle saklanamaz: RSC yükü ve arama dizini onu yine taşır. Görünüm modelini sayfaya girmeden önce budamak (genel görünüm) ve tam görünümü yalnız basılı liste, panel ve istek başına kapı sayfasına vermek tek güvenli yol; e2e'de statik HTML'de içeriğin geçmediği metinle denetlenir.
+- 2026-12-10 · D-38 · Vitrinde aynı mekânın iki görüntüsü aynı açılış karesinden çekilirse sayfada tekrar gibi okunuyor; gündüz / akşam karşılaştırması bile olsa ikinci kare farklı bir bölüme kaydırılmalı. Ekran görüntüsünü üreten betik saati sabitlediği için görüntüler her çalıştırmada aynı.

@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+/**
+ * Platform showcase images (D-38, REQ-034): the venues' own pages photographed on a phone and
+ * stored as WebP variants under public/vitrin/{name}/{width}.webp, the same ladder as panel
+ * uploads (640, 960; src/lib/image-loader.ts picks the narrowest that fits).
+ *
+ *   pnpm db:reset && pnpm build && pnpm start   # the local server on :3020
+ *   node portfolyo/araclar/vitrin.mjs
+ *
+ * The clock is fixed per shot (Istanbul time), so the day set, the evening set and the menu being
+ * served are the same on every run. Reduced motion: every animation in its final frame.
+ */
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+import { chromium } from "@playwright/test";
+import sharp from "sharp";
+
+const PORT = process.env.PORT ?? "3020";
+const WIDTHS = [640, 960];
+const SHOTS = [
+  // 10:30 in Istanbul: the morning menu is open, Rakım's day set.
+  { name: "rakim-gunduz", url: `http://rakim.localhost:${PORT}/`, at: "2026-12-08T07:30:00Z" },
+  // 21:30: Rakım's evening set ("Gece defteri"), scrolled to the espresso bar so it does not
+  // repeat the day shot's opening frame.
+  {
+    name: "rakim-aksam",
+    url: `http://rakim.localhost:${PORT}/`,
+    at: "2026-12-08T18:30:00Z",
+    scrollTo: "Espresso",
+  },
+  {
+    name: "rakim-kesfet",
+    url: `http://rakim.localhost:${PORT}/kesfet`,
+    at: "2026-12-08T11:00:00Z",
+  },
+  { name: "ornek-sade", url: `http://ornek.localhost:${PORT}/`, at: "2026-12-08T09:30:00Z" },
+];
+
+const browser = await chromium.launch();
+try {
+  for (const shot of SHOTS) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 3,
+      isMobile: true,
+      hasTouch: true,
+      colorScheme: "light",
+      reducedMotion: "reduce",
+      locale: "tr-TR",
+      timezoneId: "Europe/Istanbul",
+    });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(shot.at));
+    await page.goto(shot.url, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    if (shot.scrollTo) {
+      await page
+        .getByRole("heading", { level: 3, name: shot.scrollTo, exact: true })
+        .first()
+        .evaluate((heading) => {
+          window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - 150);
+        });
+      await page.waitForTimeout(300);
+    }
+    const png = await page.screenshot({ type: "png" });
+    const dir = path.resolve("public/vitrin", shot.name);
+    await mkdir(dir, { recursive: true });
+    for (const width of WIDTHS) {
+      const file = path.join(dir, `${String(width)}.webp`);
+      await writeFile(file, await sharp(png).resize({ width }).webp({ quality: 82 }).toBuffer());
+    }
+    console.log(`✓ ${shot.name}`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}

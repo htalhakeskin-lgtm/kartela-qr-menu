@@ -58,3 +58,14 @@ Yalnızca yerel ve CI testlerinde; üretim derlemesine girmez (`fixture: true`).
 |---|---|---|---|---|---|
 | `cortado-cam-bardak` | `1485808191679-5f86510681a2` | ürün: Cortado | [Unsplash](https://unsplash.com/photos/selective-focus-photography-of-latte-in-teacup-jn-HaGWe4yw) | Jeremy Yap | 3696 × 5544 |
 | `fincan-sade-kahve` | `1462917882517-e150004895fa` | Keşfet kapağı: Ustanın notu | [Unsplash](https://unsplash.com/photos/coffee-in-white-ceramic-container-GJogrGZxKJE) | Taylor Franz | 6000 × 4000 |
+
+## Platform vitrini (D-38, K-61)
+
+Platformun kendi mekân sayfalarının telefon ekran görüntüleri; stok görsel değildir, depoda durur (`public/vitrin/{ad}/{640,960}.webp`). Üreten: `node portfolyo/araclar/vitrin.mjs` (yerel sunucu, sabit saat, 390 × 844 @3x). İçlerindeki ürün fotoğrafları yukarıdaki Unsplash kayıtlarıdır.
+
+| Ad | Rol | Sayfa ve saat | Alt metin (TR) |
+|---|---|---|---|
+| `rakim-gunduz` | hero · platform `/` | Rakım hızlı menü, 10:30 | Rakım'ın telefonda açılan menüsü: öne çıkan V60 fotoğrafı, ürün adları ve fiyatlar |
+| `rakim-aksam` | vitrin | Rakım hızlı menü, 21:30, Espresso bölümü | Rakım'ın menüsü akşam takımında: koyu zeminde espresso bölümü, ürün adları, fiyatlar ve küçük fotoğraflar |
+| `rakim-kesfet` | vitrin | Rakım Keşfet, 14:00 | Rakım'ın Keşfet sayfası: kahve ağacı fotoğrafı ve "Deniz seviyesinden 2.100 metreye" başlıklı yazı |
+| `ornek-sade` | vitrin | Örnek mekân (Sade), 12:30 | Hazır tema Sade'de bir esnaf lokantası menüsü: çorbalar ve sulu yemekler, fotoğrafsız ürün kartı |

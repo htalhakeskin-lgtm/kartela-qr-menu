@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 import { platformDefaults } from "@/config/platform-defaults";
-import { formatMoney } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { getVenue, venueOrigin } from "@/platform/tenant/registry";
 
 /**
- * Platform home (Faz 3 shell). The full introduction / case study page arrives in D-38; this
- * version states what Kartela is and shows the idea — one menu engine, different looks — as a
- * typographic "colour card" of themes instead of a stock photo.
+ * Platform introduction and case study (SCR-050; REQ-034, D-38): what Kartela is, the venues it
+ * runs (phone shots of their own pages, public/vitrin, made by portfolyo/araclar/vitrin.mjs),
+ * a short case study and the request's path from a venue's domain to its rows. Static.
  */
 export const metadata: Metadata = pageMetadata({
   title: "Kartela · Çok mekânlı QR menü",
@@ -15,149 +17,233 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-type Swatch = {
-  name: string;
-  note: string;
-  background: string;
-  foreground: string;
-  muted: string;
-  accent: string;
-  rule: string;
-  font: string;
-  rows: readonly (readonly [string, number])[];
-};
+/** A phone shot (390 × 844 @3x, stored at 640 and 960 px wide). */
+const shot = (name: string) => `/vitrin/${name}/960.webp`;
+const PHONE = { width: 960, height: 2077 } as const;
 
-// The same three rows rendered in three themes: Rakım by day, Rakım's evening set and Sade.
-const SWATCHES: readonly Swatch[] = [
-  {
-    name: "Rakım · gündüz",
-    note: "Demleme Defteri",
-    background: "#f3f1ec",
-    foreground: "#1f1d1a",
-    muted: "#5e5a54",
-    accent: "#b4441b",
-    rule: "#dad5cc",
-    font: "ui-monospace, Menlo, Consolas, monospace",
-    rows: [
-      ["V60 · Etiyopya Guji", 24000],
-      ["Cortado", 19000],
-      ["Tereyağlı kruvasan", 17500],
-    ],
-  },
-  {
-    name: "Rakım · akşam",
-    note: "Gece defteri",
-    background: "#161a1d",
-    foreground: "#ece6da",
-    muted: "#b3ac9f",
-    accent: "#e8955f",
-    rule: "#2c3236",
-    font: "ui-monospace, Menlo, Consolas, monospace",
-    rows: [
-      ["Kafeinsiz V60", 23000],
-      ["Espresso tonik", 21000],
-      ["Fıstıklı kurabiye", 9500],
-    ],
-  },
-  {
-    name: "Sade · hazır tema",
-    note: "Token'larla her mekâna",
-    background: "#ffffff",
-    foreground: "#18181b",
-    muted: "#5b5b63",
-    accent: "#1f5f4a",
-    rule: "#e4e4df",
-    font: "inherit",
-    rows: [
-      ["Günün çorbası", 12000],
-      ["Kuru fasulye · yarım", 14000],
-      ["Sütlaç", 11000],
-    ],
-  },
-];
+const rakim = getVenue("rakim");
+const rakimUrl = rakim ? venueOrigin(rakim) : null;
 
-const STEPS = [
+const SHOWCASE = [
   {
-    title: "Alan adı mekânı bulur",
-    text: "Her mekân kendi adresinde açılır. Gelen alan adı derleme anında üretilen bir haritadan çözülür; menünün açılması veritabanını beklemez.",
+    image: "rakim-aksam",
+    alt: "Rakım'ın menüsü akşam takımında: koyu zeminde espresso bölümü, ürün adları, fiyatlar ve küçük fotoğraflar",
+    title: "Rakım · akşam",
+    text: 'Saat 19:00\'dan sonra aynı menü "Gece defteri" takımına geçer. Renkler sayfa boyanmadan önce seçilir; ekran yanıp sönmez.',
+    href: rakimUrl,
   },
   {
-    title: "Tema kendi rota ağacında",
-    text: "Her temanın yazı tipi, renkleri ve etkileşimleri yalnızca kendi sayfalarına yüklenir. Bir mekânın teması başka mekânın paketine girmez.",
+    image: "rakim-kesfet",
+    alt: 'Rakım\'ın Keşfet sayfası: kahve ağacı fotoğrafı ve "Deniz seviyesinden 2.100 metreye" başlıklı yazı',
+    title: "Rakım · Keşfet",
+    text: "Menünün yanında mekânın kendi anlattıkları: çekirdeğin yolu, demleme rehberleri. Hikâyeler ürünlere bağlanır.",
+    href: rakimUrl ? `${rakimUrl}/kesfet` : null,
   },
   {
-    title: "Veri mekâna kapalı",
-    text: "Sorgu kapsamı, veritabanındaki bileşik anahtarlar ve satır düzeyi güvenlik birlikte çalışır; mekânlar arası sızıntı testlerle kanıtlanır.",
+    image: "ornek-sade",
+    alt: "Hazır tema Sade'de bir esnaf lokantası menüsü: çorbalar ve sulu yemekler, fotoğrafsız ürün kartı",
+    title: "Sade · hazır tema",
+    text: "Özel tasarımı olmayan mekân için: tek hâkim renk, yazı çifti ve yerleşim seçilir. Fotoğrafsız ürün eksik görünmez.",
+    href: null,
+  },
+] as const;
+
+const CASE = [
+  {
+    term: "Sorun",
+    text: "Mekânlar ya PDF menü asıyor ya da her mekânın birbirine benzediği hazır bir servisi kullanıyor. Fiyat değişince basılı liste ile dijital menü ayrışıyor; alerjen ve enerji bilgisi eksik kalıyor.",
+  },
+  {
+    term: "Yaklaşım",
+    text: "Tek menü motoru, tema sözleşmesi ve kiracı yalıtımı. Her mekân kendi alan adında, kendi yazı tipi ve renkleriyle açılır; menü verisi, fiyat listeleri ve istatistik aynı kaynaktan gelir.",
+  },
+  {
+    term: "Sonuç",
+    text: "Menü sayfaları statik ve önbellekte; ziyaretçi veritabanını beklemez. Bir mekânın teması başka mekânın paketine girmez; mekânlar arası veri sızıntısı her değişiklikte testle denetlenir.",
+  },
+] as const;
+
+const FACTS = [
+  ["227 KB", "mekân sayfası başına ilk yük JS bütçesi"],
+  ["0 bayt", "başka temanın yazı tipi ya da kodu"],
+  ["3 dil", "Türkçe, İngilizce, Arapça (sağdan sola)"],
+  ["Çerezsiz", "istatistik: okutma, aranan ama bulunamayan"],
+] as const;
+
+const FLOW = [
+  {
+    label: "Alan adı",
+    value: "rakim-kahve.vercel.app",
+    text: "Gelen adres, derleme anında mekân kaydından üretilen yönlendirme kurallarıyla çözülür.",
+  },
+  {
+    label: "Tema ağacı",
+    value: "/tema-rakim/…",
+    text: "Her temanın kendi kök düzeni, yazı tipi ve bileşenleri; menü statik üretilir.",
+  },
+  {
+    label: "Kiracı kapsamı",
+    value: "withVenue()",
+    text: "Her sorgu kısıtlı veritabanı rolüyle, mekânın kimliği işleme yazılarak çalışır.",
+  },
+  {
+    label: "Veritabanı",
+    value: "PostgreSQL · RLS",
+    text: "Satır düzeyi güvenlik ve mekânlı bileşik anahtarlar başka mekânın satırını göstermez.",
   },
 ] as const;
 
 export default function PlatformHome() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 pb-16 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:pt-20">
-        <div>
-          <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">
-            kafe · restoran · bar
-          </p>
-          <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
-            Her mekâna kendi menüsü, tek altyapıdan.
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
-            {platformDefaults.description}
-          </p>
-        </div>
-
-        <figure>
-          <div aria-hidden="true" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {SWATCHES.map((swatch) => (
-              <div
-                key={swatch.name}
-                className="rounded-[1.75rem] p-5 shadow-[0_1px_0_rgb(0_0_0/0.04)] ring-1 ring-black/10"
-                style={{ background: swatch.background, color: swatch.foreground }}
-              >
-                <p className="text-sm font-semibold">{swatch.name}</p>
-                <p className="mt-1 text-xs" style={{ color: swatch.muted }}>
-                  {swatch.note}
-                </p>
-                <ul className="mt-6">
-                  {swatch.rows.map(([label, price]) => (
-                    <li
-                      key={label}
-                      className="flex items-baseline justify-between gap-3 py-2.5 text-sm"
-                      style={{ borderTop: `1px solid ${swatch.rule}` }}
-                    >
-                      <span>{label}</span>
-                      <span style={{ fontFamily: swatch.font, color: swatch.accent }}>
-                        {formatMoney(price, { decimals: "auto" })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      {/* Phone: title, then the dominant image in the first screen, then the text (GK-01). */}
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-16 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:pt-16">
+        <div className="contents lg:block">
+          <div>
+            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">
+              kafe · restoran · bar
+            </p>
+            <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
+              Her mekâna kendi menüsü, tek altyapıdan.
+            </h1>
           </div>
-          <figcaption className="mt-4 text-sm text-muted-foreground">
-            Aynı menü motoru, üç ayrı görünüm: Rakım&apos;ın gündüz ve akşam takımları ile hazır
-            tema Sade.
+          <div className="order-last lg:mt-6">
+            <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
+              {platformDefaults.description}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {rakimUrl ? (
+                <a
+                  href={rakimUrl}
+                  className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground"
+                >
+                  Rakım&apos;ın menüsünü açın
+                </a>
+              ) : null}
+              <Link
+                href="/panel/giris"
+                className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+              >
+                Panel demosuna girin
+              </Link>
+            </div>
+          </div>
+        </div>
+        <figure className="mx-auto w-full max-w-[17rem] sm:max-w-[19rem] lg:max-w-[21rem]">
+          <div className="overflow-hidden rounded-[2rem] border-[6px] border-foreground bg-foreground">
+            <Image
+              src={shot("rakim-gunduz")}
+              width={PHONE.width}
+              height={PHONE.height}
+              priority
+              sizes="(min-width: 1024px) 324px, (min-width: 640px) 292px, 260px"
+              alt="Rakım'ın telefonda açılan menüsü: öne çıkan V60 fotoğrafı, ürün adları ve fiyatlar"
+              className="aspect-[390/700] w-full object-cover object-top"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            Rakım, gündüz: masadaki QR&apos;dan açılan menü
           </figcaption>
         </figure>
       </section>
 
-      <section className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Nasıl çalışır</h2>
-          <ol className="divide-y divide-border">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="grid gap-2 py-6 first:pt-0 sm:grid-cols-[3rem_1fr]">
-                <span className="font-mono text-sm text-muted-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 max-w-[42rem] leading-relaxed text-muted-foreground">
-                    {step.text}
-                  </p>
+      <section aria-labelledby="vitrin" className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+          <h2 id="vitrin" className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Aynı motor, ayrı mekânlar
+          </h2>
+          <p className="mt-3 max-w-[40rem] leading-relaxed text-muted-foreground">
+            Menü, fiyat, seçenek ve müsaitlik kuralları ortak; görünüm her mekânın kendisine ait.
+          </p>
+          <ul className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+            {SHOWCASE.map((entry) => (
+              <li key={entry.image} className="flex flex-col">
+                <div className="mx-auto w-full max-w-[17rem] overflow-hidden rounded-[1.75rem] border-[5px] border-foreground bg-foreground">
+                  <Image
+                    src={shot(entry.image)}
+                    width={PHONE.width}
+                    height={PHONE.height}
+                    sizes="(min-width: 640px) 272px, 260px"
+                    alt={entry.alt}
+                    className="aspect-[390/640] w-full object-cover object-top"
+                  />
                 </div>
+                <h3 className="mt-5 text-lg font-semibold">{entry.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{entry.text}</p>
+                {entry.href ? (
+                  <a
+                    href={entry.href}
+                    className="mt-3 inline-flex min-h-11 items-center self-start font-medium underline underline-offset-4"
+                  >
+                    Canlı sayfayı açın
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="vaka" className="border-t border-border bg-surface">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <h2 id="vaka" className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Vaka çalışması
+          </h2>
+          <div>
+            <dl className="divide-y divide-border">
+              {CASE.map((entry) => (
+                <div
+                  key={entry.term}
+                  className="grid gap-2 py-6 first:pt-0 sm:grid-cols-[8rem_1fr]"
+                >
+                  <dt className="font-semibold">{entry.term}</dt>
+                  <dd className="max-w-[42rem] leading-relaxed text-muted-foreground">
+                    {entry.text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 md:grid-cols-4">
+              {FACTS.map(([value, label]) => (
+                <li key={label}>
+                  <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{label}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="mimari" className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+          <h2 id="mimari" className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Bir isteğin yolu
+          </h2>
+          <p className="mt-3 max-w-[40rem] leading-relaxed text-muted-foreground">
+            Misafir QR&apos;ı okuttuğunda adres mekânı, mekân temasını, tema da yalnızca o mekânın
+            verisini bulur.
+          </p>
+          <ol className="mt-10 grid gap-3 lg:grid-cols-4 lg:gap-0">
+            {FLOW.map((step, index) => (
+              <li
+                key={step.label}
+                className="relative rounded-lg border border-border bg-background p-5 lg:rounded-none lg:border-e-0 lg:first:rounded-s-lg lg:last:rounded-e-lg lg:last:border-e"
+              >
+                <p className="font-mono text-xs text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")} · {step.label}
+                </p>
+                <p className="mt-2 font-mono text-sm font-semibold break-words">{step.value}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                {index < FLOW.length - 1 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-3 left-8 z-10 grid size-6 place-items-center rounded-full border border-border bg-background text-xs text-muted-foreground lg:top-1/2 lg:right-0 lg:bottom-auto lg:left-auto lg:translate-x-1/2 lg:-translate-y-1/2"
+                  >
+                    <span className="lg:hidden">↓</span>
+                    <span className="hidden lg:inline">→</span>
+                  </span>
+                ) : null}
               </li>
             ))}
           </ol>
