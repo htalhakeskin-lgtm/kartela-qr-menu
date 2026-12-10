@@ -6,9 +6,9 @@
  */
 export const VENUE_PERMISSIONS = [
   "availability.edit", // sold out, daily count, bake times, menu of the day
-  "content.edit", // menus, sections, items, options, stories, media, translations
+  "content.edit", // menus, sections, items, options, stories, media, translations, import
   "prices.edit", // single prices, bulk update, revert
-  "contexts.edit", // tables / rooms / zones, QR codes, print-outs, import
+  "contexts.edit", // tables / rooms / zones, QR codes, print-outs
   "stats.view",
   "settings.edit", // venue info, hours, languages, legal notes
   "members.manage",

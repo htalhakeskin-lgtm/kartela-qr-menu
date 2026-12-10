@@ -54,3 +54,6 @@ export const PRICE_HISTORY_PAGE = 30;
 
 /** P-11 How long a signed QR card print link opened from the panel stays valid (SCR-012). */
 export const PRINT_LINK_TTL_MINUTES = 60;
+
+/** P-12 Product import (SCR-115, REQ-030): file size, rows per file, past jobs listed. */
+export const IMPORT_LIMITS = { maxBytes: 1_000_000, maxRows: 500, history: 10 } as const;

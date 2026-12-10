@@ -79,6 +79,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
           icon: "ceviriler",
           permission: "content.edit",
         },
+        {
+          label: "İçe aktar",
+          path: `${base}/ice-aktar`,
+          icon: "iceaktar",
+          permission: "content.edit",
+        },
       ],
     },
     {
