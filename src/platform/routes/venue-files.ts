@@ -45,7 +45,8 @@ export function venueRobots(theme: ThemeId, slug: string): Response {
           "User-Agent: *",
           "Allow: /",
           "Disallow: /api/",
-          "Disallow: /yazdir/qr",
+          "Disallow: /yazdir/",
+          "Disallow: /*/yazdir/",
           "",
           `Sitemap: ${venueOrigin(venue)}/sitemap.xml`,
         ];

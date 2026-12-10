@@ -207,10 +207,14 @@ export const removeContext = venueAction({
   },
 });
 
+function venueUrlBase(slug: string): string {
+  const record = getVenue(slug);
+  return record ? venueOrigin(record) : "";
+}
+
 /** The address a context's QR carries: the venue's own domain, `?b={code}` (ADR-0005). */
 export function contextUrl(slug: string, code: string | null): string {
-  const record = getVenue(slug);
-  const origin = record ? venueOrigin(record) : "";
+  const origin = venueUrlBase(slug);
   return code ? `${origin}/?b=${encodeURIComponent(code)}` : `${origin}/`;
 }
 
@@ -221,5 +225,8 @@ export async function contextsView(venueId: string, slug: string) {
     venueUrl: contextUrl(slug, null),
     /** The cards, in the venue's theme on the platform host (`/m/{slug}/…`), signed (SCR-012). */
     printUrl: `/m/${slug}/yazdir/qr?imza=${signPrintToken(slug)}`,
+    /** The printed lists, public on the venue's own domain (SCR-010, SCR-011). */
+    doorListUrl: `${venueUrlBase(slug)}/yazdir/kapi`,
+    tableListUrl: `${venueUrlBase(slug)}/yazdir/masa`,
   };
 }

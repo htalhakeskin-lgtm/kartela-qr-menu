@@ -33,7 +33,7 @@ export function QrCards({
 }) {
   return (
     <main className="min-h-dvh bg-surface px-4 py-6 text-foreground">
-      <div className="kt-qr-screen mx-auto mb-6 flex max-w-5xl flex-wrap items-center justify-between gap-3">
+      <div className="kt-screen-only mx-auto mb-6 flex max-w-5xl flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-semibold tracking-tight">{venueName} · QR</h1>
         {toolbar}
       </div>

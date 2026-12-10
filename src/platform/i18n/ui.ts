@@ -59,6 +59,11 @@ export type UiText = {
   /** QR contexts (REQ-028): "Masa" + "12" on the card and in the page header. */
   contextKinds: Record<ContextKind, string>;
   scanForMenu: string;
+  /** Printed lists (SCR-010, SCR-011). */
+  priceList: string;
+  tableList: string;
+  print: string;
+  listDate: string;
   stories: string;
   goToItem: string;
   showWaiter: string;
@@ -167,6 +172,10 @@ const tr: UiText = {
   demoNote: "Gösterim amaçlı kurgusal mekân.",
   contextKinds: { table: "Masa", room: "Oda", sunbed: "Şezlong", zone: "Bölge" },
   scanForMenu: "Menü için okutun",
+  priceList: "Fiyat listesi",
+  tableList: "Menü ve fiyatlar",
+  print: "Yazdır",
+  listDate: "Tarih",
   stories: "Hikâyeler",
   goToItem: "Menüde gör",
   showWaiter: "Garsona göster",
@@ -292,6 +301,10 @@ const en: UiText = {
   demoNote: "A fictional venue for demonstration.",
   contextKinds: { table: "Table", room: "Room", sunbed: "Sunbed", zone: "Area" },
   scanForMenu: "Scan for the menu",
+  priceList: "Price list",
+  tableList: "Menu and prices",
+  print: "Print",
+  listDate: "Date",
   stories: "Stories",
   goToItem: "See on the menu",
   showWaiter: "Show the waiter",
@@ -416,6 +429,10 @@ const ar: UiText = {
   demoNote: "مكان خيالي لأغراض العرض.",
   contextKinds: { table: "طاولة", room: "غرفة", sunbed: "كرسي شاطئ", zone: "منطقة" },
   scanForMenu: "امسح الرمز لعرض القائمة",
+  priceList: "قائمة الأسعار",
+  tableList: "القائمة والأسعار",
+  print: "طباعة",
+  listDate: "التاريخ",
   stories: "قصص",
   goToItem: "اعرضه في القائمة",
   showWaiter: "أظهِر للنادل",

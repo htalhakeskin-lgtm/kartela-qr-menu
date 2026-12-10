@@ -47,6 +47,8 @@ export const venueRoutes: readonly string[] = venues.flatMap((venue) => [
     ];
   }),
   venueUrl(venue.slug, "/stil"),
+  venueUrl(venue.slug, "/yazdir/kapi"), // printed lists (D-32)
+  venueUrl(venue.slug, "/yazdir/masa"),
   venueUrl(venue.slug, "/yok-boyle"), // the venue's own 404 (D-11)
   venueUrl(venue.slug, "/cevrimdisi"), // the offline page (D-13)
 ]);
