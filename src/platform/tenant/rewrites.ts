@@ -125,7 +125,8 @@ export function buildTenantRewrites(
     },
   ];
 
-  // 2. Venue hosts (production domains + {slug}.localhost).
+  // 2. Venue hosts (production domains + {slug}.localhost). /fonts/ is served from public/: a
+  //    ready-made theme self-hosts its faces there so each look preloads only its own (K-62).
   for (const venue of venues) {
     const has: HasCondition[] = [{ type: "host", value: anyHost(venueHosts(venue)) }];
     for (const [file, folder] of Object.entries(VENUE_FILES)) {
@@ -135,7 +136,7 @@ export function buildTenantRewrites(
         has,
       });
     }
-    rules.push(...venuePathRules(venue, { has }, { excluded: "_next/|api/|tema-" }));
+    rules.push(...venuePathRules(venue, { has }, { excluded: "_next/|api/|tema-|fonts/" }));
   }
 
   // 3. Path-prefixed preview (/m/rakim/…), any host that is not a venue host.
@@ -158,7 +159,7 @@ export function buildTenantRewrites(
       ...venuePathRules(
         venue,
         { has: [{ type: "cookie", key: PREVIEW_COOKIE, value: escapeRegex(venue.slug) }] },
-        { excluded: "_next/|api/|tema-|panel|m/" },
+        { excluded: "_next/|api/|tema-|fonts/|panel|m/" },
       ),
     );
   }

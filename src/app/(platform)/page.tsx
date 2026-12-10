@@ -23,6 +23,8 @@ const PHONE = { width: 960, height: 2077 } as const;
 
 const rakim = getVenue("rakim");
 const rakimUrl = rakim ? venueOrigin(rakim) : null;
+const kepce = getVenue("kepce");
+const kepceUrl = kepce ? venueOrigin(kepce) : null;
 
 const SHOWCASE = [
   {
@@ -40,11 +42,11 @@ const SHOWCASE = [
     href: rakimUrl ? `${rakimUrl}/kesfet` : null,
   },
   {
-    image: "ornek-sade",
-    alt: "Hazır tema Sade'de bir esnaf lokantası menüsü: çorbalar ve sulu yemekler, fotoğrafsız ürün kartı",
-    title: "Sade · hazır tema",
-    text: "Özel tasarımı olmayan mekân için: tek hâkim renk, yazı çifti ve yerleşim seçilir. Fotoğrafsız ürün eksik görünmez.",
-    href: null,
+    image: "kepce-tezgah",
+    alt: "Kepçe Esnaf Lokantası'nın menüsü hazır tema Sade'nin tezgâh görünümünde: krem zeminde günün tencereleri, tam ve yarım porsiyon fiyatı iki sütunda",
+    title: "Kepçe · hazır tema Sade",
+    text: "Özel tasarımı olmayan mekân hazır temadan bir görünüm seçer: renkler, yazı tipi, yerleşim. Kepçe'de günün tencereleri ve yarım porsiyon iki fiyat sütununda.",
+    href: kepceUrl,
   },
 ] as const;
 

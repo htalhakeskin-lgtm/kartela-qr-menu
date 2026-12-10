@@ -74,6 +74,10 @@ describe("tenant routing by host (ADR-0002 v2)", () => {
 
   it("assets and API calls are never rewritten on a venue host", async () => {
     expect(await route("https://rakim-kahve.vercel.app/_next/static/chunks/a.js")).toBeNull();
+    // K-62: a ready-made theme's self-hosted faces come from public/fonts on every venue host.
+    expect(
+      await route("https://kepce-lokanta.vercel.app/fonts/sade/plex-sans-tr.woff2"),
+    ).toBeNull();
     expect(await route("https://rakim-kahve.vercel.app/api/health")).toBeNull();
   });
 

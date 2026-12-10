@@ -2,6 +2,9 @@ import type { MenuContentInput, StoryInput, VenueInfoInput } from "../../src/pla
 import ornekInfo from "./_ornek/bilgi";
 import ornekStories from "./_ornek/hikayeler";
 import ornekMenu from "./_ornek/menu";
+import kepceInfo from "./kepce/bilgi";
+import kepceStories from "./kepce/hikayeler";
+import kepceMenu from "./kepce/menu";
 import rakimInfo from "./rakim/bilgi";
 import rakimStories from "./rakim/hikayeler";
 import rakimMenu from "./rakim/menu";
@@ -22,4 +25,5 @@ export type VenueContentEntry = {
 export const venueContents: Readonly<Record<string, VenueContentEntry>> = {
   rakim: { folder: "rakim", menu: rakimMenu, stories: rakimStories, info: rakimInfo },
   ornek: { folder: "_ornek", menu: ornekMenu, stories: ornekStories, info: ornekInfo },
+  kepce: { folder: "kepce", menu: kepceMenu, stories: kepceStories, info: kepceInfo },
 };

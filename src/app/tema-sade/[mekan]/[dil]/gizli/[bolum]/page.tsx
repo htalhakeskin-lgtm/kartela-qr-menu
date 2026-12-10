@@ -39,7 +39,9 @@ async function SecretMenu({ params }: Params) {
   if (state === "open") {
     const view = secretMenuView(full, bolum);
     if (!view) notFound();
-    return <SadeQuickMenu venue={view} lead={<BackToMenu venue={view} />} />;
+    return (
+      <SadeQuickMenu venue={view} look={getVenue(mekan)?.look} lead={<BackToMenu venue={view} />} />
+    );
   }
 
   const view = publicVenueView(full);

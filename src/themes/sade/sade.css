@@ -4,7 +4,7 @@
 /*
  * Sade — the reference ready-made theme (plan §11.8). Loaded only by the tema-sade root layout
  * (ADR-0003). D-09: Inter and the base slots (src/platform/theme/base); D-10 the dark set; D-39 the
- * per-venue token configuration and type pairings.
+ * per-venue looks and self-hosted faces (K-62).
  * Contrast: ink #18181b on #ffffff 17.7:1; muted #5b5b63 6.7:1; accent #1f5f4a 7.5:1.
  */
 :root {
@@ -60,6 +60,149 @@
   }
 }
 
+/*
+ * Look "tezgah" (D-39, K-62; values in looks.ts, conformance test): Kepçe's "Tezgâh camı" — cream
+ * paper, navy ink, one tomato accent, IBM Plex Sans (+ Plex Sans Arabic), square corners. Declared
+ * after the default sets so that, at equal specificity, the look wins and its dark set wins last.
+ */
+/*
+ * Faces (K-62): self-hosted Turkish subsets in public/fonts/sade; the root layout preloads only the
+ * look's files. One family name per look; Plex Sans Arabic joins "Sade Plex" by unicode-range.
+ */
+@font-face {
+  font-family: "Sade Inter";
+  src: url("/fonts/sade/inter-tr.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-tr.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-arabic-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FD3E-FD3F, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Sade Plex";
+  src: url("/fonts/sade/plex-sans-arabic-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FD3E-FD3F, U+FE70-FEFF;
+}
+
+:root {
+  --sade-font: "Sade Inter";
+}
+
+:root[data-gorunum="tezgah"] {
+  --sade-font: "Sade Plex";
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --background: #f6f1e7;
+  --surface: #ede6d8;
+  --surface-muted: #e3dac8;
+  --foreground: #1d2433;
+  --muted-foreground: #555b69;
+  --border: #d9cfbc;
+  --primary: #1d2433;
+  --primary-foreground: #f6f1e7;
+  --accent: #b23a2b;
+  --accent-foreground: #ffffff;
+  --sold-out: #555b69;
+  --focus: #1d2433;
+}
+
+:root[data-gorunum="tezgah"][data-renk="koyu"] {
+  --background: #151a26;
+  --surface: #1e2433;
+  --surface-muted: #272e3f;
+  --foreground: #efe8da;
+  --muted-foreground: #a7adbb;
+  --border: #2f3748;
+  --primary: #efe8da;
+  --primary-foreground: #151a26;
+  --accent: #ee8a78;
+  --accent-foreground: #2a0e09;
+  --sold-out: #a7adbb;
+  --focus: #efe8da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-gorunum="tezgah"]:not([data-renk="acik"]) {
+    --background: #151a26;
+    --surface: #1e2433;
+    --surface-muted: #272e3f;
+    --foreground: #efe8da;
+    --muted-foreground: #a7adbb;
+    --border: #2f3748;
+    --primary: #efe8da;
+    --primary-foreground: #151a26;
+    --accent: #ee8a78;
+    --accent-foreground: #2a0e09;
+    --sold-out: #a7adbb;
+    --focus: #efe8da;
+  }
+}
+
+/* Tezgah rows: the empty half column shows only under a "Tam / Yarım" caption (tezgah.tsx). */
+.sade-yarim-bos {
+  display: none;
+}
+[data-fiyat-sutunlari] + ul .sade-yarim-bos {
+  display: block;
+}
+
+/*
+ * Tezgah's signature motion (K-28): the menu of the day slides in from the counter side like a
+ * tray, one dish after another. Transform and opacity only; off under reduced motion.
+ */
+@keyframes sade-tepsi {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1.5rem * var(--tepsi-yon, 1)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-gorunum="tezgah"] [data-menu-kind="daily"] li {
+    animation: sade-tepsi 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :root[data-gorunum="tezgah"][dir="rtl"] [data-menu-kind="daily"] li {
+    --tepsi-yon: -1;
+  }
+  :root[data-gorunum="tezgah"] [data-menu-kind="daily"] li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  :root[data-gorunum="tezgah"] [data-menu-kind="daily"] li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  :root[data-gorunum="tezgah"] [data-menu-kind="daily"] li:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  :root[data-gorunum="tezgah"] [data-menu-kind="daily"] li:nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -73,7 +216,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-sold-out: var(--sold-out);
   --font-sans:
-    var(--font-sade-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    var(--sade-font), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Noto Sans Arabic", "Noto Sans", sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
 }

@@ -46,6 +46,8 @@ export type UiText = {
   contains: string;
   courses: string;
   featured: string;
+  /** Price column captions (Sade tezgah, D-39): full and half portion. */
+  portionColumns: { full: string; half: string };
   required: string;
   chooseUpTo: (max: number) => string;
   chooseExactly: (count: number) => string;
@@ -185,6 +187,7 @@ const tr: UiText = {
   contains: "İçinde",
   courses: "Tabaklar",
   featured: "Öne çıkan",
+  portionColumns: { full: "Tam", half: "Yarım" },
   required: "Zorunlu",
   chooseUpTo: (max) => `En çok ${String(max)} seçim`,
   chooseExactly: (count) => `${String(count)} seçim`,
@@ -326,6 +329,7 @@ const en: UiText = {
   contains: "Includes",
   courses: "Courses",
   featured: "Featured",
+  portionColumns: { full: "Full", half: "Half" },
   required: "Required",
   chooseUpTo: (max) => `Up to ${String(max)}`,
   chooseExactly: (count) => `Choose ${String(count)}`,
@@ -466,6 +470,7 @@ const ar: UiText = {
   contains: "يتضمن",
   courses: "الأطباق",
   featured: "مميز",
+  portionColumns: { full: "كاملة", half: "نصف" },
   required: "إلزامي",
   chooseUpTo: (max) => `حتى ${String(max)}`,
   chooseExactly: (count) => `اختر ${String(count)}`,

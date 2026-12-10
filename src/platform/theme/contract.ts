@@ -130,6 +130,8 @@ export type EmptyStateProps = {
   venue: VenueView;
 };
 export type ImageFallbackProps = { item: ItemView; venue: VenueView };
+/** The products of one list layout block, in order (a caption over price columns, D-39). */
+export type ListCaptionProps = { items: ItemView[]; venue: VenueView };
 
 /** View slots: Sade provides the base implementation of each; a theme overrides some. */
 export interface ThemeSlots {
@@ -149,6 +151,8 @@ export interface ThemeSlots {
   LegalNote: ComponentType<LegalNoteProps>;
   EmptyState: ComponentType<EmptyStateProps>;
   ImageFallback: ComponentType<ImageFallbackProps>;
+  /** Optional: a caption over each list block of the "liste" layout (Sade tezgah: Tam / Yarım). */
+  ListCaption?: ComponentType<ListCaptionProps>;
 }
 
 /** The light half of a theme module: no components, safe to import anywhere (venue files, tests). */

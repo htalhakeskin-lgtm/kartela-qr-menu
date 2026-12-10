@@ -39,7 +39,7 @@ describe("REQ-023: a new venue in one command", () => {
   it("adds the venue to the registry list and the content list, once", () => {
     const index = addToIndex(read("../content/mekanlar/index.ts"), venue.slug);
     expect(index).toContain('import kepceYeni from "./kepce-yeni/mekan";');
-    expect(index).toMatch(/\[rakim, ornek, kepceYeni\]/);
+    expect(index).toMatch(/\[rakim, ornek, kepce, kepceYeni\]/);
     expect(addToIndex(index, venue.slug)).toBe(index);
 
     const contents = addToContents(read("../content/mekanlar/icerik.ts"), venue.slug);

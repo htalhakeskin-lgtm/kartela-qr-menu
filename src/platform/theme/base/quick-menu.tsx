@@ -308,11 +308,16 @@ export function QuickMenu({
         ))}
         {rest.length > 0 ? (
           layout === "liste" ? (
-            <ul className="divide-y divide-border">
-              {rest.map(({ item }) => (
-                <li key={item.id}>{card(item, "satir")}</li>
-              ))}
-            </ul>
+            <>
+              {slots.ListCaption ? (
+                <slots.ListCaption items={rest.map(({ item }) => item)} venue={venue} />
+              ) : null}
+              <ul className="divide-y divide-border">
+                {rest.map(({ item }) => (
+                  <li key={item.id}>{card(item, "satir")}</li>
+                ))}
+              </ul>
+            </>
           ) : (
             <ul
               className={`mt-4 grid gap-3 ${layout === "kart" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`}
@@ -340,6 +345,31 @@ export function QuickMenu({
       {section.children.map((child) => sectionBlock(child, 3))}
     </section>
   );
+
+  /**
+   * The day is known only in the browser (ADR-0005): until then the menu of the day keeps the room
+   * of its busiest day, so the dishes do not push the rest of the page down (CLS, D-39).
+   */
+  const dailyPlaceholder = (menu: MenuView) => {
+    const perDay = new Map<string, number>();
+    for (const entry of menu.daily) perDay.set(entry.onDate, (perDay.get(entry.onDate) ?? 0) + 1);
+    const rows = Math.max(0, ...perDay.values());
+    if (rows === 0 || layout !== "liste") return null;
+    const dishes = [...new Set(menu.daily.map((entry) => entry.itemId))].flatMap((id) => {
+      const item = items.get(id);
+      return item ? [item] : [];
+    });
+    return (
+      <div aria-hidden="true">
+        {slots.ListCaption ? <slots.ListCaption items={dishes} venue={venue} /> : null}
+        <ul className="divide-y divide-border">
+          {Array.from({ length: rows }, (_, index) => (
+            <li key={index} className="h-26 md:h-22" />
+          ))}
+        </ul>
+      </div>
+    );
+  };
 
   const menuBlock = ({
     menu,
@@ -379,6 +409,7 @@ export function QuickMenu({
         <section
           key={menu.id}
           aria-labelledby={`menu-${menu.id}`}
+          data-menu-kind="daily"
           className={dimmed ? DIMMED : undefined}
         >
           <h2
@@ -388,7 +419,9 @@ export function QuickMenu({
             <T text={menu.name} page={venue.locale} />
           </h2>
           {menuStatus ? <slots.MenuNotice menu={menu} status={menuStatus} venue={venue} /> : null}
-          {today === null ? null : entries.length === 0 ? (
+          {today === null ? (
+            dailyPlaceholder(menu)
+          ) : entries.length === 0 ? (
             <slots.EmptyState reason="daily" venue={venue} />
           ) : (
             list(

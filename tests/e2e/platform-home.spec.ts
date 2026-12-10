@@ -26,7 +26,7 @@ test("REQ-034: showcase, case study and the request's path are on the page", asy
   await expect(page.getByRole("heading", { level: 3 })).toHaveText([
     "Rakım · akşam",
     "Rakım · Keşfet",
-    "Sade · hazır tema",
+    "Kepçe · hazır tema Sade",
   ]);
   await expect(page.getByRole("link", { name: "Rakım'ın menüsünü açın" })).toHaveAttribute(
     "href",

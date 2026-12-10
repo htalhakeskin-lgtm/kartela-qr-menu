@@ -1,14 +1,28 @@
-import { Inter } from "next/font/google";
+import type { SadeLook } from "./looks";
 
 /**
- * Sade's default type (plan §11.8, pairing 1): Inter, variable, latin + latin-ext. Arabic falls
- * back to the system's Arabic face (Noto Sans Arabic in the stack). The per-venue pairing
- * catalogue arrives with D-39. Only this theme's root layout imports this module (ADR-0003).
+ * Sade's type pairings (plan §11.8, D-39, K-62). One Sade root layout serves every Sade venue, so
+ * next/font cannot preload per venue: its preload follows the module, and every venue would fetch
+ * every look's faces (K-35), or none and paint late (Lighthouse: FCP 0.93 s → 1.68 s without the
+ * preload). The faces are self-hosted Turkish subsets in public/fonts/sade (README there), declared
+ * in sade.css, and the root layout writes a preload link for only the files of the venue's look
+ * and language. (react-dom's preload() from the static layout reached only the RSC payload, not
+ * the prerendered HTML head.)
  */
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sade-sans",
-  display: "swap",
-});
+const FONT_DIR = "/fonts/sade";
 
-export const sadeFontClassName = inter.variable;
+const FILES: Record<SadeLook["type"], { latin: string[]; arabic: string[] }> = {
+  inter: { latin: ["inter-tr.woff2"], arabic: [] },
+  plex: {
+    latin: ["plex-sans-tr.woff2"],
+    arabic: ["plex-sans-arabic-regular.woff2", "plex-sans-arabic-semibold.woff2"],
+  },
+};
+
+/** The look's files for a page: the Arabic faces only on Arabic pages. */
+export function sadeFontFiles(type: SadeLook["type"], locale: string): string[] {
+  const files = FILES[type];
+  return [...files.latin, ...(locale === "ar" ? files.arabic : [])].map(
+    (file) => `${FONT_DIR}/${file}`,
+  );
+}

@@ -59,6 +59,20 @@ Yalnızca yerel ve CI testlerinde; üretim derlemesine girmez (`fixture: true`).
 | `cortado-cam-bardak` | `1485808191679-5f86510681a2` | ürün: Cortado | [Unsplash](https://unsplash.com/photos/selective-focus-photography-of-latte-in-teacup-jn-HaGWe4yw) | Jeremy Yap | 3696 × 5544 |
 | `fincan-sade-kahve` | `1462917882517-e150004895fa` | Keşfet kapağı: Ustanın notu | [Unsplash](https://unsplash.com/photos/coffee-in-white-ceramic-container-GJogrGZxKJE) | Taylor Franz | 6000 × 4000 |
 
+## Kepçe (konsept A "Tezgâh camı", D-39)
+
+Kurgu "az fotoğraflı" (K-23): 45 üründen ikisi fotoğraflı, geri kalanı tezgâh satırı; telefonun ilk ekranındaki baskın görsel ilk Keşfet hikâyesinin kapağıdır (K-62). Kaynak: `content/mekanlar/kepce/menu.ts`.
+
+**Seçim süreci (20 §5):** Unsplash'te beş sorgu (lentil soup, turkish food, bean stew, rice pudding, turkish restaurant); Unsplash+ ve sponsorlu sonuçlar elendi. Aday on görselin asıl boyutu CDN'in `fm=json` meta verisinden okundu, temas sayfasında yan yana incelendi (yerel, depoda değil). Tezgâh / buharlı tencere çekimi aranıp bulunamadı; ocakta buharı tüten fasulye tenceresi hem lokantanın sabahını anlatıyor hem tek başına ilk ekranı taşıyor. Elenenler: kara zeminde baklava tepsileri (sert ışık, tezgâh camına benzemiyor), kâse içinde fasulye-et (yakın kadraj, aynı konu ikinci kez), süslü çiçek çelenkli sütlaç, Gürcü sofrası, logolu tabela. Seri tek ortak tonda değil: üçü de sıcak kırmızı / turuncu yemek, sade zemin; ahşap ve beyaz zemin karışık. Sütlaç ve diğer tatlılar fotoğrafsız kaldı.
+
+| Anahtar | Kimlik (`images.unsplash.com/photo-…`) | Rol ve kullanım | Kaynak sayfa | Fotoğrafçı | Asıl boyut | Odak | Alt metin (TR) |
+|---|---|---|---|---|---|---|---|
+| `tencere-fasulye` | `1602873520153-ec56ca3c205b` | hero · Keşfet kapağı ve menünün açılış görseli: Sabah altıda ocaklar yanar | [Unsplash](https://unsplash.com/photos/cooked-food-in-black-cooking-pot-6mCyvI55hTY) | P.O.sitive Negative | 4000 × 6000 | 50 / 62 | Ocakta buharı tüten siyah tencerede salçalı fasulye |
+| `mercimek-corbasi` | `1605909388460-74ec8b204127` | kart · ürün: Mercimek çorbası | [Unsplash](https://unsplash.com/photos/soup-in-white-ceramic-bowl-KGw62KtHzxA) | Jezebel Rose | 3024 × 3780 | 50 / 45 | Ahşap masada beyaz kâsede maydanozlu mercimek çorbası, yukarıdan |
+| `kuru-fasulye` | `1779119867390-c64f66cd02b8` | kart · ürün: Kuru fasulye | [Unsplash](https://unsplash.com/photos/white-beans-in-tomato-sauce-served-in-a-white-bowl-IcSyeAnOj6k) | tommao wang | 3984 × 5976 | 45 / 60 | Beyaz kâsede salçalı suyunda kuru fasulye |
+
+Kapak görseli menüde ve Keşfet'te aynı rolde (hikâye kapağı) iki sayfada görünür; menüdeki, hikâyeye giden bağlantının görselidir.
+
 ## Platform vitrini (D-38, K-61)
 
 Platformun kendi mekân sayfalarının telefon ekran görüntüleri; stok görsel değildir, depoda durur (`public/vitrin/{ad}/{640,960}.webp`). Üreten: `node portfolyo/araclar/vitrin.mjs` (yerel sunucu, sabit saat, 390 × 844 @3x). İçlerindeki ürün fotoğrafları yukarıdaki Unsplash kayıtlarıdır.
@@ -68,4 +82,6 @@ Platformun kendi mekân sayfalarının telefon ekran görüntüleri; stok görse
 | `rakim-gunduz` | hero · platform `/` | Rakım hızlı menü, 10:30 | Rakım'ın telefonda açılan menüsü: öne çıkan V60 fotoğrafı, ürün adları ve fiyatlar |
 | `rakim-aksam` | vitrin | Rakım hızlı menü, 21:30, Espresso bölümü | Rakım'ın menüsü akşam takımında: koyu zeminde espresso bölümü, ürün adları, fiyatlar ve küçük fotoğraflar |
 | `rakim-kesfet` | vitrin | Rakım Keşfet, 14:00 | Rakım'ın Keşfet sayfası: kahve ağacı fotoğrafı ve "Deniz seviyesinden 2.100 metreye" başlıklı yazı |
-| `ornek-sade` | vitrin | Örnek mekân (Sade), 12:30 | Hazır tema Sade'de bir esnaf lokantası menüsü: çorbalar ve sulu yemekler, fotoğrafsız ürün kartı |
+| `kepce-tezgah` | vitrin | Kepçe hızlı menü (Sade · tezgâh), salı 12:30, Günün tenceresi | Kepçe Esnaf Lokantası'nın menüsü hazır tema Sade'nin tezgâh görünümünde: krem zeminde günün tencereleri, tam ve yarım porsiyon fiyatı iki sütunda |
+
+D-39'da `ornek-sade` (fikstür mekânın görüntüsü) yerini `kepce-tezgah`'a bıraktı (K-61 madde 3).

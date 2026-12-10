@@ -34,7 +34,16 @@ const SHOTS = [
     url: `http://rakim.localhost:${PORT}/kesfet`,
     at: "2026-12-08T11:00:00Z",
   },
-  { name: "ornek-sade", url: `http://ornek.localhost:${PORT}/`, at: "2026-12-08T09:30:00Z" },
+  // Kepçe on Sade's "tezgah" look (D-39): a Tuesday 12:30, scrolled to today's pots. The menu of
+  // the day holds the 14 business days after the seed: the day must fall inside that window.
+  {
+    name: "kepce-tezgah",
+    url: `http://kepce.localhost:${PORT}/`,
+    at: "2026-12-15T09:30:00Z",
+    scrollTo: "Günün tenceresi",
+    scrollLevel: 2,
+    offset: 96,
+  },
 ];
 
 const browser = await chromium.launch();
@@ -56,12 +65,12 @@ try {
     await page.evaluate(() => document.fonts.ready);
     if (shot.scrollTo) {
       await page
-        .getByRole("heading", { level: 3, name: shot.scrollTo, exact: true })
+        .getByRole("heading", { level: shot.scrollLevel ?? 3, name: shot.scrollTo, exact: true })
         .first()
-        .evaluate((heading) => {
-          window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - 150);
-        });
-      await page.waitForTimeout(300);
+        .evaluate((heading, offset) => {
+          window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - offset);
+        }, shot.offset ?? 150);
+      await page.waitForTimeout(600);
     }
     const png = await page.screenshot({ type: "png" });
     const dir = path.resolve("public/vitrin", shot.name);
