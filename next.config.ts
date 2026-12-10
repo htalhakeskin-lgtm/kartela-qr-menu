@@ -75,6 +75,9 @@ const nextConfig: NextConfig = {
     // Multiple root layouts (platform + one per theme, ADR-0003) leave no single layout for a
     // global 404; this is the documented convention for that case (plan K-32).
     globalNotFound: true,
+    // Panel photo uploads (D-28, plan K-51): under Vercel's 4.5 MB request body limit; the
+    // browser scales a larger file to 2560 px before it sends it.
+    serverActions: { bodySizeLimit: "4mb" },
   },
   typedRoutes: true,
   // Pages read content/ (legal texts now; venue content from D-04) with "use cache"; a

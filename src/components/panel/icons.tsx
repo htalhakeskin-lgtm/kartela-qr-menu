@@ -15,6 +15,7 @@ const PATHS = {
   secenekler: "M5 5h3v3H5zM5 11h3v3H5zM5 17h3v3H5zM11 6.5h9M11 12.5h9M11 18.5h9",
   hikayeler:
     "M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5V5.5ZM12 6v13.5",
+  medya: "M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9.5h.01",
   musaitlik: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-3.5-9 2.5 2.5 4.5-5",
   gunun: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   ayarlar: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",

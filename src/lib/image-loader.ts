@@ -1,5 +1,11 @@
 import type { ImageLoaderProps } from "next/image";
 
+import { variantFor } from "./image-variants";
+
+/** A panel upload (D-28): …/{asset id}/{widest stored width}.webp on Vercel Blob or the local store. */
+const UPLOAD =
+  /^(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/|\/api\/medya\/)(.+\/)(\d+)\.webp$/;
+
 /**
  * next/image loader (20-gorsel-kalite §6, SY-06; next.config.ts images.loaderFile). Stock photos
  * are served by their own CDN at the exact width the browser asks for: no copies in the repo and
@@ -23,6 +29,11 @@ export default function imageLoader({ src, width, quality }: ImageLoaderProps): 
     url.searchParams.set("cs", "tinysrgb");
     url.searchParams.set("w", String(width));
     return url.toString();
+  }
+  const upload = UPLOAD.exec(src);
+  if (upload) {
+    const [, origin, folder, largest] = upload;
+    return `${origin ?? ""}${folder ?? ""}${String(variantFor(width, Number.parseInt(largest ?? "0", 10)))}.webp`;
   }
   return src;
 }

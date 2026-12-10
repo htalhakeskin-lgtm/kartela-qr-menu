@@ -43,6 +43,9 @@ const ACTIONS: Record<string, string> = {
   "content.story_updated": "hikâyeyi güncelledi",
   "content.story_deleted": "hikâyeyi sildi",
   "content.story_moved": "hikâyenin sırasını değiştirdi",
+  "content.media_uploaded": "fotoğraf yükledi",
+  "content.media_updated": "fotoğrafın alt metnini ya da odağını değiştirdi",
+  "content.media_deleted": "fotoğraf sildi",
   "content.item_extras": "ürünün görselini ve ilişkilerini güncelledi",
 };
 
