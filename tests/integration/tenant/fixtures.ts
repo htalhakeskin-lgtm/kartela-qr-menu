@@ -214,6 +214,11 @@ export const tenantFixtures: Record<string, Fixture> = {
     kind: "table",
     name: "12",
   })),
+  import_jobs: fixture(tables.importJobs, (venueId) => ({
+    venueId,
+    fileName: "menu.csv",
+    rows: [{ ad: "Çay" }],
+  })),
   price_batches: fixture(tables.priceBatches, (venueId) => ({ venueId, kind: "bulk", rule: {} })),
   price_changes: fixture(tables.priceChanges, (venueId, { base }) => ({
     venueId,

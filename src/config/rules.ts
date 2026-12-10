@@ -5,6 +5,8 @@
  * messages of the rules it implements.
  */
 export const ruleMessages = {
+  "BR-AKT-001":
+    "Dosyada hatalı satır var; hiçbir satır uygulanmadı. Hataları düzeltip yeniden yükleyin ya da yalnızca geçerli satırları uygulayın.",
   "BR-KRC-002": "Bu kayıt başka bir mekâna ait olduğu için bağlanamaz.",
   "BR-KRC-003": "Bu mekânda bu işlem için yetkiniz yok.",
   "BR-YSL-001":

@@ -2,6 +2,7 @@
 // ../../schema/index.ts; the app imports it only inside src/server/db/tenant/ (ESLint).
 export * from "./availability";
 export * from "./contexts";
+export * from "./imports";
 export * from "./media";
 export * from "./menu";
 export * from "./options";
