@@ -21,7 +21,10 @@ export type PanelMenu = {
   kind: MenuKind;
   schedule: MenuSchedule | null;
   outsideWindow: OutsideWindow;
-  access: string;
+  access: "public" | "password";
+  /** Whether a password is set; the hash itself never leaves the server module. */
+  hasPassword: boolean;
+  contexts: string[];
   version: number;
   sections: number;
 };
@@ -36,6 +39,8 @@ export async function listMenus(tx: TenantTx): Promise<PanelMenu[]> {
       schedule: menus.schedule,
       outsideWindow: menus.outsideWindow,
       access: menus.access,
+      passwordHash: menus.passwordHash,
+      contexts: menus.contexts,
       version: menus.version,
     })
     .from(menus)
@@ -44,8 +49,10 @@ export async function listMenus(tx: TenantTx): Promise<PanelMenu[]> {
     .select({ menuId: menuSections.menuId, n: count() })
     .from(menuSections)
     .groupBy(menuSections.menuId);
-  return rows.map((row) => ({
+  return rows.map(({ passwordHash, ...row }) => ({
     ...row,
+    access: row.access === "password" ? "password" : "public",
+    hasPassword: passwordHash !== null,
     kind: row.kind as MenuKind,
     outsideWindow: row.outsideWindow === "hide" ? "hide" : "dim",
     sections: counts.find((entry) => entry.menuId === row.id)?.n ?? 0,
@@ -91,6 +98,10 @@ export type MenuValues = {
   kind: MenuKind;
   schedule: MenuSchedule | null;
   outsideWindow: OutsideWindow;
+  access: "public" | "password";
+  contexts: string[];
+  /** A new hash; null clears it (public menu); undefined keeps the stored one. */
+  passwordHash?: string | null;
 };
 
 export async function insertMenu(

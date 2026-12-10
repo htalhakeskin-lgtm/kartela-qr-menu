@@ -5,13 +5,15 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { businessDate } from "@/platform/menu/availability";
 import { orderMenus, secondsToNextBoundary } from "@/platform/menu/schedule";
-import { buildVenueView, type VenueView } from "@/platform/menu/view";
+import { buildVenueView, publicVenueView, type VenueView } from "@/platform/menu/view";
+import type { ContextKind } from "@/platform/menu/vocabulary";
 import { venueTag } from "@/platform/tenant/cache-tags";
 import { getVenue, isRtl, venueHostNames } from "@/platform/tenant/registry";
 import type { Locale, VenueKind } from "@/platform/tenant/registry-schema";
 import { db } from "@/server/db/client";
 import { venues } from "@/server/db/schema";
 import {
+  listContexts,
   loadVenueInfo,
   loadVenueMedia,
   loadVenueMenu,
@@ -30,6 +32,15 @@ import {
  * the browser picks today's (BR-MST-005).
  */
 export async function getVenueView(slug: string, locale: Locale): Promise<VenueView | null> {
+  const view = await getFullVenueView(slug, locale);
+  return view ? publicVenueView(view) : null;
+}
+
+/**
+ * The same view with the content of password menus (BR-GZL-001): only for the printed lists
+ * (K-25), the panel and the page behind the password. Never pass it to a static page.
+ */
+export async function getFullVenueView(slug: string, locale: Locale): Promise<VenueView | null> {
   "use cache";
   cacheTag(venueTag("menu", slug), venueTag("stories", slug));
 
@@ -44,6 +55,11 @@ export async function getVenueView(slug: string, locale: Locale): Promise<VenueV
     stories: await loadVenueStories(tx, venue.id),
     media: await loadVenueMedia(tx, venue.id),
     info: await loadVenueInfo(tx, venue.id),
+    contexts: (await listContexts(tx)).map((row) => ({
+      code: row.code,
+      kind: row.kind as ContextKind,
+      name: row.name,
+    })),
   }));
 
   const view = buildVenueView(

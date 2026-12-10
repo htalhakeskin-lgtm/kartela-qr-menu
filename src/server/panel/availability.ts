@@ -22,7 +22,7 @@ import {
   saveAvailability,
   withVenue,
 } from "@/server/db/tenant";
-import { getVenueView } from "@/server/menu/venue-view";
+import { getFullVenueView } from "@/server/menu/venue-view";
 import { hashIp } from "@/server/request";
 
 /**
@@ -45,7 +45,7 @@ export async function availabilityView(
   slug: string,
   now: Date,
 ): Promise<AvailabilityGroup[] | null> {
-  const view = await getVenueView(slug, "tr");
+  const view = await getFullVenueView(slug, "tr");
   if (!view) return null;
   const byId = new Map(view.items.map((item) => [item.id, item]));
   const seen = new Set<string>();
@@ -228,7 +228,7 @@ export async function dailyView(
   const today = businessDate(options.now, options.timeZone);
   const onDate =
     options.onDate && /^\d{4}-\d{2}-\d{2}$/.test(options.onDate) ? options.onDate : today;
-  const view = await getVenueView(slug, "tr");
+  const view = await getFullVenueView(slug, "tr");
   return withVenue(venueId, async (tx) => {
     const list = await dailyMenus(tx);
     const menu = list.find((entry) => entry.id === options.menuId) ?? list[0];

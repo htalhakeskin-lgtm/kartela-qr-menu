@@ -968,6 +968,51 @@ export default defineMenuContent({
       },
       prices: [{ amount: "820" }],
     },
+
+    // ── Barista defteri (şifreli menü, D-37) ──────────────────────────────────────────────
+    {
+      slug: "deneme-lotu",
+      kind: "drink",
+      name: { tr: "Deneme lotu · V60", en: "Trial lot · V60" },
+      description: {
+        tr: "Kavurma masasından bu haftanın denemesi: anaerobik işlenmiş Kenya. Ne düşündüğünüzü bize söyleyin.",
+        en: "This week's trial from the roasting table: an anaerobic Kenya. Tell us what you think.",
+      },
+      ingredients: { tr: "Filtre kahve, su", en: "Filter coffee, water" },
+      energyKcal: 5,
+      volumeMl: 250,
+      attributes: { brew: { method: "v60", doseG: 15, waterMl: 250, tempC: 93, timeS: 165 } },
+      prices: [{ amount: "380" }],
+    },
+    {
+      slug: "cascara-tonik",
+      kind: "drink",
+      name: { tr: "Cascara tonik", en: "Cascara tonic" },
+      description: {
+        tr: "Kahve kirazının kurutulmuş kabuğundan soğuk demleme, tonik ve buz; kuşburnu ve vişne.",
+        en: "Cold-steeped dried coffee cherry husks, tonic and ice; rosehip and sour cherry.",
+      },
+      ingredients: {
+        tr: "Cascara (kahve kirazı kabuğu), tonik (şeker, kinin), buz",
+        en: "Cascara (coffee cherry husk), tonic (sugar, quinine), ice",
+      },
+      energyKcal: 60,
+      volumeMl: 250,
+      prices: [{ amount: "220" }],
+    },
+    {
+      slug: "espresso-ucleme",
+      kind: "drink",
+      name: { tr: "Espresso üçlemesi", en: "Espresso flight" },
+      description: {
+        tr: "Üç çekirdek, üç küçük espresso yan yana; barista her birini masada anlatır.",
+        en: "Three coffees as three small espressos side by side; the barista talks you through them.",
+      },
+      ingredients: { tr: "Espresso, su", en: "Espresso, water" },
+      energyKcal: 6,
+      volumeMl: 90,
+      prices: [{ amount: "340" }],
+    },
   ],
 
   menus: [
@@ -1012,6 +1057,19 @@ export default defineMenuContent({
         {
           name: { tr: "Çekirdekler", en: "Beans" },
           items: ["etiyopya-guji", "kolombiya-huila", "kenya-nyeri", "rakim-harmani"],
+        },
+      ],
+    },
+    {
+      // Şifreli menü (BR-GZL-001, K-25): ürünler kapı önü ve basılı listede; şifre dijital sunumu
+      // açar. Demo şifresi kapı sayfasında ipucu olarak yazar; canlı mekân şifreyi panelden verir.
+      slug: "barista-defteri",
+      name: { tr: "Barista defteri", en: "Barista's notebook" },
+      password: "defter",
+      sections: [
+        {
+          name: { tr: "Bu hafta denediklerimiz", en: "What we are trying this week" },
+          items: ["deneme-lotu", "cascara-tonik", "espresso-ucleme"],
         },
       ],
     },

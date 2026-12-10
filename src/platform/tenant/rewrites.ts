@@ -185,7 +185,7 @@ export function buildTenantRewrites(
 /**
  * Path-prefixed previews are never indexed (ADR-0002); venue pages carry their own canonical. The
  * printed lists (SCR-010, SCR-011) are public but not indexed; the signed QR card page (SCR-012)
- * is never indexed, cached or leaked through a referrer.
+ * and the password menu (SCR-006) are never indexed, cached or leaked through a referrer.
  */
 export function buildTenantHeaders(): TenantHeader[] {
   const printed = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
@@ -202,5 +202,7 @@ export function buildTenantHeaders(): TenantHeader[] {
     { source: "/:prefix*/onizleme", headers: printed },
     { source: "/yazdir/qr", headers: signed },
     { source: "/:prefix*/yazdir/qr", headers: signed },
+    { source: "/gizli/:menu", headers: signed },
+    { source: "/:prefix*/gizli/:menu", headers: signed },
   ];
 }

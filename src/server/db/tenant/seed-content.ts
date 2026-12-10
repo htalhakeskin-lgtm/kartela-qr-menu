@@ -1,5 +1,6 @@
 import "server-only";
 
+import { hashPassword } from "better-auth/crypto";
 import { count, eq } from "drizzle-orm";
 
 import { DISPLAY_TIME_ZONE } from "@/lib/format";
@@ -174,6 +175,10 @@ export async function seedVenueContent(
           name: menu.name,
           schedule: menu.schedule ?? null,
           outsideWindow: menu.outsideWindow,
+          ...(menu.password
+            ? { access: "password", passwordHash: await hashPassword(menu.password) }
+            : {}),
+          contexts: menu.contexts,
           sort: menuSort,
         })
         .returning({ id: menus.id });

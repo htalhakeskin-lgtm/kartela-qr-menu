@@ -371,6 +371,13 @@ const menuSchema = z
     name: translatedSchema,
     schedule: scheduleSchema.optional(),
     outsideWindow: z.enum(["dim", "hide"]).default("dim"),
+    /**
+     * A password menu (BR-GZL-001, D-37): the seed stores only its hash. Demo venues only: the
+     * demo gate prints it as a hint, so it is no secret; a live venue sets it in the panel.
+     */
+    password: z.string().min(4).max(64).optional(),
+    /** Context codes the menu is limited to (BR-BGL-001); empty = every QR. */
+    contexts: z.array(z.string().regex(/^[A-Za-z0-9-]{1,16}$/)).default([]),
     sections: z.array(sectionSchema).default([]),
     /**
      * Kind "daily" (BR-MST-005): products per ISO weekday ("1" = Monday); the seed writes entries

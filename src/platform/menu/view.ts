@@ -15,7 +15,15 @@ import type {
   VenueInfo,
   VenueMenu,
 } from "./types";
-import type { Allergen, Diet, ItemKind, MenuKind, SpiceLevel, StoryKind } from "./vocabulary";
+import type {
+  Allergen,
+  ContextKind,
+  Diet,
+  ItemKind,
+  MenuKind,
+  SpiceLevel,
+  StoryKind,
+} from "./vocabulary";
 
 /**
  * The view model a theme renders (ADR-0003, D-08): one venue's menu prepared on the server for one
@@ -153,7 +161,12 @@ export type VenueView = {
   items: ItemView[];
   stories: StoryView[];
   info: InfoView | null;
+  /** QR contexts the venue knows (BR-BGL-001): `?b={code}` applies only to these. */
+  contexts: ContextView[];
 };
+
+/** A table, room, sunbed or zone; kind and name head the menu ("Masa 12", D-37). */
+export type ContextView = { code: string; kind: ContextKind; name: string };
 
 export type VenueFacts = {
   slug: string;
@@ -172,6 +185,7 @@ export type VenueViewInput = {
   stories: Story[];
   media: Record<string, MediaAsset>;
   info?: VenueInfo | null;
+  contexts?: ContextView[];
 };
 
 /** Field translation for themes: t(item.name, locale) on raw { tr, en … } data (configurator). */
@@ -328,10 +342,66 @@ export function buildVenueView(
       }),
       itemIds: story.itemIds,
     })),
+    contexts: input.contexts ?? [],
   };
 }
 
 /** Items by id, for slot components that receive ids (sections, pairings, picks). */
 export function itemIndex(view: Pick<VenueView, "items">): Map<string, ItemView> {
   return new Map(view.items.map((item) => [item.id, item]));
+}
+
+function placedIds(menus: readonly MenuView[]): Set<string> {
+  const ids = new Set<string>();
+  const walk = (section: SectionView) => {
+    for (const placement of section.items) ids.add(placement.itemId);
+    section.children.forEach(walk);
+  };
+  for (const menu of menus) {
+    menu.sections.forEach(walk);
+    for (const entry of menu.daily) ids.add(entry.itemId);
+  }
+  return ids;
+}
+
+/** A password menu on a static page: its name and slug only, the content stays on the server. */
+export function isLockedMenu(menu: MenuView): boolean {
+  return menu.access === "password" && menu.sections.length === 0 && menu.daily.length === 0;
+}
+
+/**
+ * What a static page may carry (BR-GZL-001, K-60). A password menu keeps its name and slug, so the
+ * menu can show a locked entry, but loses its sections and daily entries; a product placed only in
+ * password menus leaves the page, its search and its stories. Prices of those products are still
+ * on the printed lists (K-25): the password opens the digital presentation, not the price.
+ */
+export function publicVenueView(view: VenueView): VenueView {
+  const secret = view.menus.filter((menu) => menu.access === "password");
+  if (secret.length === 0) return view;
+  const open = placedIds(view.menus.filter((menu) => menu.access !== "password"));
+  const hidden = new Set([...placedIds(secret)].filter((id) => !open.has(id)));
+  return {
+    ...view,
+    menus: view.menus.map((menu) =>
+      menu.access === "password" ? { ...menu, sections: [], daily: [] } : menu,
+    ),
+    items: view.items.filter((item) => !hidden.has(item.id)),
+    stories: view.stories.map((story) => ({
+      ...story,
+      itemIds: story.itemIds.filter((id) => !hidden.has(id)),
+    })),
+  };
+}
+
+/** The page behind a password (SCR-006): that menu alone, with the products placed in it. */
+export function secretMenuView(view: VenueView, menuSlug: string): VenueView | null {
+  const menu = view.menus.find((entry) => entry.slug === menuSlug && entry.access === "password");
+  if (!menu) return null;
+  const ids = placedIds([menu]);
+  return { ...view, menus: [menu], items: view.items.filter((item) => ids.has(item.id)) };
+}
+
+/** BR-BGL-001, REQ-033: a menu limited to contexts shows only on a QR of one of them. */
+export function menuVisibleIn(menu: Pick<MenuView, "contexts">, context: string | null): boolean {
+  return menu.contexts.length === 0 || (context !== null && menu.contexts.includes(context));
 }

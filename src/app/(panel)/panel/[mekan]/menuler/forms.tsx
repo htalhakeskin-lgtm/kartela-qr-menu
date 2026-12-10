@@ -48,6 +48,9 @@ export type MenuFormInitial = {
   days: number[];
   windows: { start: string; end: string }[];
   outside: "dim" | "hide";
+  access: "public" | "password";
+  hasPassword: boolean;
+  contexts: string[];
 };
 
 export function MenuForm({
@@ -55,12 +58,15 @@ export function MenuForm({
   slug,
   locales,
   kinds,
+  contexts,
   initial,
 }: {
   venueId: string;
   slug: string;
   locales: string[];
   kinds: [string, string][];
+  /** The venue's QR codes (SCR-114): a menu can be limited to some of them. */
+  contexts: { code: string; name: string }[];
   initial: MenuFormInitial;
 }) {
   const editing = Boolean(initial.id);
@@ -173,6 +179,62 @@ export function MenuForm({
           </label>
         ))}
       </fieldset>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="text-sm font-medium">Erişim</legend>
+        {(
+          [
+            ["public", "Herkese açık"],
+            ["password", "Şifreli: misafir şifreyi girince açılır"],
+          ] as const
+        ).map(([key, label]) => (
+          <label key={key} className="flex min-h-11 items-center gap-3 text-sm">
+            <input
+              type="radio"
+              name="erisim"
+              value={key}
+              defaultChecked={value("erisim", initial.access) === key}
+              className="size-5 accent-primary"
+            />
+            {label}
+          </label>
+        ))}
+        <div className="sm:max-w-xs">
+          <Field
+            label={initial.hasPassword ? "Yeni şifre (boşsa değişmez)" : "Şifre"}
+            name="sifre"
+            autoComplete="off"
+            maxLength={64}
+            error={error("sifre")}
+          />
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Şifreli menünün ürünleri kapı önü ve masa listelerinde fiyatlarıyla yine yer alır; şifre
+          yalnızca dijital sunumu açar.
+        </p>
+      </fieldset>
+      {contexts.length > 0 ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="text-sm font-medium">
+            {"Yalnızca şu QR'larda (hiçbiri işaretli değilse her yerde)"}
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {contexts.map((context) => (
+              <label
+                key={context.code}
+                className="flex min-h-11 items-center gap-2 rounded-md border border-control-border bg-surface px-3 text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground"
+              >
+                <input
+                  type="checkbox"
+                  name={`baglam_${context.code}`}
+                  defaultChecked={initial.contexts.includes(context.code)}
+                  className="sr-only"
+                />
+                {context.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
       <SubmitButton pending="Kaydediliyor…" className="self-start">
         {editing ? "Menüyü kaydet" : "Menüyü ekle"}
       </SubmitButton>

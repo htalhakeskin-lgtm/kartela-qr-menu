@@ -3,7 +3,7 @@ import "server-only";
 import { availabilityStatus } from "@/platform/menu/availability";
 import type { InfoGap } from "@/platform/menu/completeness";
 import { orderMenus } from "@/platform/menu/schedule";
-import { getVenueView } from "@/server/menu/venue-view";
+import { getFullVenueView } from "@/server/menu/venue-view";
 
 /**
  * Today's work for a venue's dashboard (SCR-102, 13-yonetim-paneli §4: pending work first):
@@ -24,7 +24,7 @@ export type Dashboard = {
 };
 
 export async function venueDashboard(slug: string, now: Date): Promise<Dashboard | null> {
-  const view = await getVenueView(slug, "tr");
+  const view = await getFullVenueView(slug, "tr");
   if (!view) return null;
 
   const open: DashboardMenu[] = [];

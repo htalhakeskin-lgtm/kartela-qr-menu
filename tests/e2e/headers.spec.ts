@@ -8,6 +8,7 @@ import { expect, test } from "@playwright/test";
 const TOKEN_PATHS: readonly string[] = [
   "/panel/giris/davet/yok-boyle-bir-davet-belirteci",
   "/panel/giris/sifre/yeni?belirtec=yok-boyle-bir-belirtec",
+  "/m/rakim/gizli/barista-defteri",
 ];
 
 test.beforeEach(() => {
