@@ -91,6 +91,12 @@ export function venueNav(slug: string, role: VenueRole | "platform"): PanelNavGr
       label: "Mekân",
       items: [
         { label: "QR ve masalar", path: `${base}/qr`, icon: "qr", permission: "contexts.edit" },
+        {
+          label: "İstatistik",
+          path: `${base}/istatistik`,
+          icon: "istatistik",
+          permission: "stats.view",
+        },
         { label: "Ayarlar", path: `${base}/ayarlar`, icon: "ayarlar", permission: "settings.edit" },
         { label: "Ekip", path: `${base}/ekip`, icon: "ekip", permission: "members.manage" },
         {

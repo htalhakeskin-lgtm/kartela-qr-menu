@@ -4,16 +4,17 @@ import { notFound } from "next/navigation";
 
 import { buttonClass, PanelCard } from "@/components/panel/ui";
 import { can } from "@/config/permissions";
-import { formatDate, formatTime } from "@/lib/format";
+import { formatDate, formatNumber, formatTime } from "@/lib/format";
 import { type Dashboard, venueDashboard } from "@/server/panel/dashboard";
 import { requirePanelVenue } from "@/server/panel/session";
+import { todayStats } from "@/server/panel/stats";
 
 export const metadata: Metadata = { title: "Pano" };
 
 /**
- * SCR-102 dashboard skeleton (plan §12: "Bugün" first). The scan counts and unanswered searches
- * join with statistics (P1, D-35); the quick sold-out list becomes a switch with availability
- * (D-20).
+ * SCR-102 dashboard (plan §12: "Bugün" first): the open menu, sold-out products, missing product
+ * information and — for members who may see statistics (D-35) — today's scans by hour and the
+ * searches that found nothing.
  */
 const GAP_LABELS = { ingredients: "bileşen", energy: "enerji" } as const;
 const LIST_LIMIT = 8;
@@ -68,6 +69,53 @@ function More({ count }: { count: number }) {
   );
 }
 
+type Today = Awaited<ReturnType<typeof todayStats>>;
+
+/** Today's scans per hour, 08–23: one series of thin columns; the current hour is marked. */
+function HourStrip({ today }: { today: Today }) {
+  const max = Math.max(1, ...today.hours.map((entry) => entry.count));
+  return (
+    <div>
+      <ol
+        className="flex h-20 items-end gap-0.5 border-b border-border"
+        aria-label="Bugün saate göre okutma"
+      >
+        {today.hours.map((entry) => {
+          const future = entry.hour > today.currentHour;
+          const label = `${String(entry.hour).padStart(2, "0")}:00: ${future ? "henüz gelmedi" : `${formatNumber(entry.count)} okutma`}`;
+          return (
+            <li key={entry.hour} className="flex h-full flex-1 items-end" title={label}>
+              <span className="sr-only">{label}</span>
+              <span
+                aria-hidden="true"
+                className={`w-full rounded-t-[4px] ${entry.hour === today.currentHour ? "bg-foreground" : "bg-primary"}`}
+                style={{
+                  height:
+                    entry.count > 0
+                      ? `${String(Math.max(6, (entry.count / max) * 100))}%`
+                      : future
+                        ? "0"
+                        : "2px",
+                }}
+              />
+            </li>
+          );
+        })}
+      </ol>
+      <div
+        className="mt-1 grid grid-cols-16 gap-0.5 text-xs text-muted-foreground"
+        aria-hidden="true"
+      >
+        {today.hours.map((entry) => (
+          <span key={entry.hour} className="text-center tabular-nums">
+            {entry.hour % 4 === 0 ? String(entry.hour).padStart(2, "0") : ""}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default async function VenueDashboardPage({
   params,
 }: {
@@ -79,6 +127,8 @@ export default async function VenueDashboardPage({
   const dashboard = await venueDashboard(venue.slug, now);
   if (!dashboard) notFound();
 
+  const today = can(venue.role, "stats.view") ? await todayStats(venue, now) : null;
+
   const open = openDetail(dashboard);
   return (
     <>
@@ -87,7 +137,10 @@ export default async function VenueDashboardPage({
         <p className="mt-1 text-muted-foreground">Bugün · {formatDate(now, "withWeekday")}</p>
       </header>
 
-      <section aria-label="Bugünün özeti" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <section
+        aria-label="Bugünün özeti"
+        className={`mt-6 grid grid-cols-2 gap-3 ${today ? "lg:grid-cols-4" : "sm:grid-cols-3"}`}
+      >
         <Stat label="Şu an açık menü" value={open.value} detail={open.detail} wide />
         <Stat
           label="Tükenen ürün"
@@ -103,6 +156,14 @@ export default async function VenueDashboardPage({
           value={String(dashboard.gaps.length)}
           detail={`${String(dashboard.itemCount)} ürün içinde`}
         />
+        {today ? (
+          <Stat
+            label="Bugün okutma"
+            value={formatNumber(today.total)}
+            detail={`Dün: ${formatNumber(today.yesterday)}`}
+            wide
+          />
+        ) : null}
       </section>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -168,6 +229,43 @@ export default async function VenueDashboardPage({
           )}
         </PanelCard>
       </div>
+
+      {today ? (
+        <div className="mt-6">
+          <PanelCard
+            id="okutmalar"
+            title="Bugünkü okutmalar"
+            description="Saat saat; koyu sütun şimdiki saat, gelmemiş saatler boş."
+          >
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
+              <HourStrip today={today} />
+              <div>
+                <h3 className="text-sm font-medium">Sonuçsuz aramalar</h3>
+                {today.misses.length === 0 ? (
+                  <p className="mt-1 text-sm text-muted-foreground">Bugün yok.</p>
+                ) : (
+                  <ul className="mt-1 text-sm">
+                    {today.misses.map((miss) => (
+                      <li key={miss.term} className="flex justify-between gap-3 py-1">
+                        <span className="min-w-0 break-words">{miss.term}</span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {formatNumber(miss.count)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+            <Link
+              href={`/panel/${venue.slug}/istatistik` as never}
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+            >
+              Bütün istatistikler
+            </Link>
+          </PanelCard>
+        </div>
+      ) : null}
 
       <section aria-labelledby="hizli" className="mt-8">
         <h2 id="hizli" className="text-base font-semibold">

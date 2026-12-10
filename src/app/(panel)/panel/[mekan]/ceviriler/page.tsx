@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { NoPermission } from "@/components/panel/no-permission";
 import { buttonClass } from "@/components/panel/ui";
+import { LOCALE_NAMES } from "@/config/locale-names";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { RTL_LOCALES } from "@/platform/tenant/locales";
 import { getVenue, localeHomePath } from "@/platform/tenant/registry";
@@ -21,13 +22,6 @@ import {
 import { type TranslationRow, TranslationsForm } from "./translations-form";
 
 export const metadata: Metadata = { title: "Çeviriler" };
-
-const LOCALE_NAMES: Record<string, string> = {
-  en: "İngilizce",
-  ar: "Arapça",
-  ru: "Rusça",
-  de: "Almanca",
-};
 
 type Search = Record<string, string | string[] | undefined>;
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
