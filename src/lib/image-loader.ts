@@ -2,9 +2,12 @@ import type { ImageLoaderProps } from "next/image";
 
 import { variantFor } from "./image-variants";
 
-/** A panel upload (D-28): …/{asset id}/{widest stored width}.webp on Vercel Blob or the local store. */
+/**
+ * A panel upload (D-28): …/{asset id}/{widest stored width}.webp on Vercel Blob or the local store;
+ * the platform's showcase shots (D-38) use the same ladder under /vitrin/{name}/.
+ */
 const UPLOAD =
-  /^(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/|\/api\/medya\/)(.+\/)(\d+)\.webp$/;
+  /^(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/|\/api\/medya\/|\/vitrin\/)(.+\/)(\d+)\.webp$/;
 
 /**
  * next/image loader (20-gorsel-kalite §6, SY-06; next.config.ts images.loaderFile). Stock photos

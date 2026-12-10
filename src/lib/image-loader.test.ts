@@ -17,6 +17,15 @@ describe("image loader: panel uploads (D-28)", () => {
     );
   });
 
+  it("serves the platform's showcase shots from the same ladder (D-38)", () => {
+    expect(imageLoader({ src: "/vitrin/rakim-gunduz/960.webp", width: 640 })).toBe(
+      "/vitrin/rakim-gunduz/640.webp",
+    );
+    expect(imageLoader({ src: "/vitrin/rakim-gunduz/960.webp", width: 828 })).toBe(
+      "/vitrin/rakim-gunduz/960.webp",
+    );
+  });
+
   it("leaves other addresses alone", () => {
     expect(imageLoader({ src: "/og/platform.png", width: 640 })).toBe("/og/platform.png");
     expect(imageLoader({ src: `https://evil.example.com/${folder}/2560.webp`, width: 640 })).toBe(
