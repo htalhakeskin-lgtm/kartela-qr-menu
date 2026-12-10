@@ -198,6 +198,8 @@ export function buildTenantHeaders(): TenantHeader[] {
     { source: "/m/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     { source: "/yazdir/:list(kapi|masa)", headers: printed },
     { source: "/:prefix*/yazdir/:list(kapi|masa)", headers: printed },
+    { source: "/onizleme", headers: printed },
+    { source: "/:prefix*/onizleme", headers: printed },
     { source: "/yazdir/qr", headers: signed },
     { source: "/:prefix*/yazdir/qr", headers: signed },
   ];

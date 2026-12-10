@@ -1,23 +1,18 @@
 "use client";
 
-import { type ReactNode, useActionState } from "react";
+import { type ReactNode, useActionState, useRef } from "react";
 
 import { SubmitButton } from "@/components/panel/submit-button";
 import { Field, FormAlert, TextArea } from "@/components/panel/ui";
+import { LOCALE_NAMES } from "@/config/locale-names";
 
 import { type ItemFormState, saveItemAction } from "./actions";
+import { PreviewButton } from "./preview-dialog";
 
 /**
  * SCR-106, first tabs as sections of one form: general, prices, product information, sections.
  * After a failed save the submitted values come back, so nothing typed is lost.
  */
-const LOCALE_NAMES: Record<string, string> = {
-  tr: "Türkçe",
-  en: "İngilizce",
-  ar: "Arapça",
-  ru: "Rusça",
-  de: "Almanca",
-};
 
 export type ItemInitial = {
   id: string | null;
@@ -135,6 +130,7 @@ export function ItemForm({
   options: Options;
 }) {
   const [state, action] = useActionState<ItemFormState, FormData>(saveItemAction, null);
+  const form = useRef<HTMLFormElement>(null);
   const sent = state?.values;
   const str = (name: string, fallback: string) => {
     const value = sent?.[name];
@@ -164,7 +160,7 @@ export function ItemForm({
     });
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form ref={form} action={action} className="flex flex-col gap-4">
       <input type="hidden" name="venueId" value={venueId} />
       <input type="hidden" name="mekan" value={slug} />
       {initial.id ? <input type="hidden" name="itemId" value={initial.id} /> : null}
@@ -320,9 +316,12 @@ export function ItemForm({
       </Section>
 
       <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 -mx-4 border-t border-border bg-surface px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
-        <SubmitButton pending="Kaydediliyor…" className="w-full md:w-auto">
-          {initial.id ? "Ürünü kaydet" : "Ürünü ekle"}
-        </SubmitButton>
+        <div className="grid grid-cols-2 gap-2 md:flex md:flex-row-reverse md:justify-end md:gap-3">
+          <SubmitButton pending="Kaydediliyor…" className="w-full md:w-auto">
+            {initial.id ? "Ürünü kaydet" : "Ürünü ekle"}
+          </SubmitButton>
+          <PreviewButton form={form} locales={locales} />
+        </div>
       </div>
     </form>
   );
