@@ -68,4 +68,23 @@ test.describe("Kepçe · tezgâh camı", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { name: daily?.name.ar ?? "" })).toBeVisible();
   });
+
+  test("SCR-001: the category bar marks the section in view and clears it back at the top", async ({
+    page,
+  }) => {
+    await page.goto(venueUrl("kepce"));
+    const bar = page.getByRole("navigation", { name: ui.categories });
+    const marked = bar.locator('[aria-current="true"]');
+    await expect(marked).toHaveCount(0);
+    const last = kepceMenu.menus.at(-1)?.sections?.at(-1)?.name.tr ?? "";
+    // The foot of the page: the short last section is marked though it never reaches the line.
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    });
+    await expect(marked).toHaveText(last);
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+    });
+    await expect(marked).toHaveCount(0);
+  });
 });

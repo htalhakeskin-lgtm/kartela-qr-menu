@@ -157,13 +157,25 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 
 ## Etkin dilim planı
 
-**D-22 — Mekân test matrisi**
+**Faz 2 kapanışı (2026-12-11)**
 
-1. `tests/e2e/routes.ts`'teki mekân listesi kayıttan türetilir: her mekân × hızlı menü, Keşfet, ürün, bilgi, 404, çevrimdışı.
-2. Duman testi, taşma / dokunma / axe, görsel kalitesi, SEO ve başlıklar bu matrisle koşar; paket bütçesi ve yazı tipi yalıtımı (başka temanın yazı tipi ve modülü 0 bayt) her mekân için.
-3. Lighthouse CI matrisi kayıttaki bütün mekânları ölçer.
-4. Ekran görüntüsü tabanı: her mekânın 390 / 1440 görüntüsü (portfolyo betiği).
-5. Ardından Faz 1 teslimi: canlı adres, 1440 / 390 ekran görüntüleri, 30 sn telefon kaydı, kısa rapor.
+1. Kapsam izlenebilirliği: tablodaki her REQ / SCR satırının dilimleri ✅ (D-01…D-40); dilimsiz satır yok.
+2. Canlıda son kontrol ve 390 / 1440 ekran görüntüleri → `portfolyo/faz-2/`.
+3. Faz 2 teslimi (aşağıda) ve sıradaki faz: Faz 5 kalite kapıları.
+
+## Faz 2 teslimi
+
+> 2026-12-11 · Faz 2'nin 18 dilimi (D-23…D-40, 57 puan) bitti ve yayında.
+
+| Konu | Sonuç |
+|---|---|
+| Canlı adresler | Platform `kartela-platform.vercel.app` (tanıtım + panel) · Rakım `rakim-kahve.vercel.app` · Kepçe `kepce-lokanta.vercel.app` (TR / EN / AR) |
+| Panel | Menüler, ürünler, fiyatlar, seçenekler, hikâyeler, medya (Blob), çeviriler, CSV / XLSX içe aktarma, QR ve bağlamlar, baskılar, istatistik, önizleme, şifreli ve bağlama özel menüler. Demo girişi: giriş sayfasındaki hesap düğmeleri (ör. "Kepçe · sahip") |
+| Kabul testi (D-39) | Hazır temayla yeni mekân bir iş gününde yayında: Kepçe ≈ 2 sa (`docs/yeni-mekan.md`); kodsuz yol ≈ 40 dk |
+| Testler | Birim + entegrasyon 61 dosya, 471 test · e2e 745 (mobil + masaüstü) · CI dört iş yeşil |
+| Lighthouse (yerel) | Menü sayfaları 0,91–0,95 · Keşfet: Kepçe 0,95, Rakım 0,91 (bilinen sorunlarda) |
+| Ekran görüntüleri | `portfolyo/faz-2/`: platform, Kepçe menü (TR, AR), Kepçe Keşfet, Rakım şifreli bölüm; Kepçe paneli (pano, ürünler, günün menüsü, istatistik, QR, hikâyeler); 390 ve 1440 px |
+| Kapanışta düzeltilen | Kategori çubuğu sayfanın başına dönülünce son bölümü işaretli bırakıyordu; işaret artık kaydırma konumundan hesaplanır (başta işaretsiz, sayfa dibinde son bölüm) |
 
 ## Görsel inceleme
 
