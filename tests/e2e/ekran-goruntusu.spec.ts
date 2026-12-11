@@ -3,8 +3,6 @@ import { mkdir } from "node:fs/promises";
 
 import { type Browser, test } from "@playwright/test";
 
-import { PANEL_STATE } from "./routes";
-
 /**
  * Portfolio screenshots (19-portfolyo §3). Run with `pnpm screenshots` after `pnpm db:reset`.
  * Desktop 1440×900 @2x, phone 390×844 @3x, tablet 820×1180 @2x. Animations end in their final
@@ -15,13 +13,27 @@ import { PANEL_STATE } from "./routes";
  */
 
 type Device = "masaustu" | "mobil" | "tablet";
-type Step = { tikla?: string; doldur?: string; metin?: string; bekle?: string };
+/**
+ * `git`: go to the link's own address in the same tab (a signed print link opens a new one).
+ * `kaydir`: bring the element to the middle of the screen (a result below the form).
+ */
+type Step = {
+  tikla?: string;
+  doldur?: string;
+  metin?: string;
+  bekle?: string;
+  git?: string;
+  kaydir?: string;
+};
 type Shot = {
   dosya: string;
   yol: string;
   cihaz: Device;
   tamSayfa?: boolean;
-  panel?: boolean;
+  /** Demo account button on the sign-in page ("Rakım · sahip"): the panel shot signs in first. */
+  hesap?: string;
+  /** Browser clock, Istanbul time ("2026-12-14T09:00"): menus by time of day, evening set. */
+  saat?: string;
   hazirla?: Step[];
 };
 
@@ -80,10 +92,15 @@ async function capture(browser: Browser, baseURL: string, shot: Shot) {
     timezoneId: "Europe/Istanbul",
     reducedMotion: "reduce",
     colorScheme: "light",
-    storageState: shot.panel ? PANEL_STATE : undefined,
   });
   await context.addCookies([{ ...COOKIE_CONSENT, url: baseURL }]);
   const page = await context.newPage();
+  if (shot.saat) await page.clock.setFixedTime(new Date(`${shot.saat}:00+03:00`));
+  if (shot.hesap) {
+    await page.goto("/panel/giris");
+    await page.getByRole("button", { name: shot.hesap }).click();
+    await page.waitForURL((url) => !url.pathname.startsWith("/panel/giris"));
+  }
   await page.goto(path, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   // Trigger lazy images, then return to the top.
@@ -103,6 +120,17 @@ async function capture(browser: Browser, baseURL: string, shot: Shot) {
         .fill(step.metin ?? "");
     if (step.tikla) await page.locator(step.tikla).first().click();
     if (step.bekle) await page.locator(step.bekle).first().waitFor();
+    if (step.kaydir)
+      await page
+        .locator(step.kaydir)
+        .first()
+        .evaluate((el) => {
+          el.scrollIntoView({ block: "center" });
+        });
+    if (step.git) {
+      const href = await page.locator(step.git).first().getAttribute("href");
+      if (href) await page.goto(new URL(href, page.url()).href, { waitUntil: "networkidle" });
+    }
   }
   await page.waitForLoadState("networkidle");
   await page.addStyleTag({

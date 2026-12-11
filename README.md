@@ -2,6 +2,8 @@
 
 Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
 
+![Kartela: platform tanıtımı ve Kepçe'nin günün menüsü](portfolyo/mockup/01-kapak.png)
+
 > Gösterim amaçlı demo. Platform, mekânlar, kişiler ve fiyatlar kurgusaldır.
 
 ## English summary
@@ -18,7 +20,15 @@ Kartela is a multi-tenant QR menu platform built as one Next.js app: each venue 
 - Yönetim paneli: tek dokunuş müsaitlik, günün menüsü, toplu fiyat ve geri alma, QR ve mevzuat baskıları, CSV / XLSX içe aktarma, kaydetmeden önizleme, şifreli ve masaya özel menüler, çerezsiz istatistik
 - Yeni mekân: `pnpm mekan:yeni`; hazır temayla bir iş gününde yayında ([docs/yeni-mekan.md](docs/yeni-mekan.md))
 
-Planın tamamı: [docs/proje-plani.md](docs/proje-plani.md).
+Planın tamamı: [docs/proje-plani.md](docs/proje-plani.md). Vaka çalışması: [portfolyo/vaka-calismasi.md](portfolyo/vaka-calismasi.md).
+
+## Ekranlar
+
+![Rakım: gündüz menüsü, kahve özelleştirici, akşam takımı](portfolyo/mockup/02-rakim-uclu.png)
+
+![Aynı motor, iki mekân: Rakım, Kepçe ve Kepçe Arapça](portfolyo/mockup/03-iki-mekan.png)
+
+Telefon kayıtları: [Rakım](portfolyo/video/rakim-telefon.webm) · [Kepçe](portfolyo/video/kepce-telefon.webm). Bütün ekranlar `pnpm db:reset && pnpm screenshots` ile `portfolyo/screenshot/`'a üretilir.
 
 ## Teknolojiler
 

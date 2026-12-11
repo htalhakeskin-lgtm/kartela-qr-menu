@@ -1,41 +1,140 @@
 {
-  "$comment": "Plan §21'deki ekran listesi. dosya: {sıra}-{ekran}-{cihaz}; cihaz: masaustu | mobil | tablet. tamSayfa: true ise ayrıca '-tam' sonekli tam sayfa görüntüsü alınır. panel: true ise demo yöneticisinin oturumuyla. hazirla: çekimden önce adımlar — { doldur, metin } · { tikla } · { bekle } (Playwright seçicileri; yerel <dialog> için dialog[open]). Yolda {anahtar} yer tutucusu testteki resolveLinks() ile dolar (ör. {takip}).",
+  "$comment": "Plan §21'deki ekran listesi. dosya: {sıra}-{ekran}-{cihaz}; cihaz: masaustu | mobil | tablet. tamSayfa: true ise ayrıca '-tam' sonekli tam sayfa görüntüsü. hesap: giriş sayfasındaki demo hesap düğmesi (panel ekranları). saat: tarayıcı saati, İstanbul (günün menüsü, akşam takımı). hazirla: çekimden önce adımlar — { doldur, metin } · { tikla } · { bekle } · { git } · { kaydir } (öğeyi ekranın ortasına getir) (bağlantının adresine aynı sekmede git; imzalı baskı bağlantıları). Seçiciler Playwright seçicileridir.",
   "ekranlar": [
     {
-      "dosya": "01-platform-masaustu",
-      "yol": "/",
-      "cihaz": "masaustu",
-      "tamSayfa": true
-    },
-    {
-      "dosya": "02-platform-mobil",
-      "yol": "/",
-      "cihaz": "mobil",
-      "tamSayfa": true
-    },
-    {
-      "dosya": "03-rakim-menu-mobil",
+      "dosya": "01-rakim-menu-mobil",
       "yol": "http://rakim.localhost:3020/",
       "cihaz": "mobil",
+      "saat": "2026-12-14T14:00",
       "tamSayfa": true
     },
     {
-      "dosya": "04-rakim-menu-masaustu",
-      "yol": "http://rakim.localhost:3020/",
-      "cihaz": "masaustu",
-      "tamSayfa": true
-    },
-    {
-      "dosya": "05-stil-masaustu",
-      "yol": "/stil",
-      "cihaz": "masaustu",
-      "tamSayfa": true
-    },
-    {
-      "dosya": "06-stil-mobil",
-      "yol": "/stil",
+      "dosya": "02-rakim-ozellestirici-mobil",
+      "yol": "http://rakim.localhost:3020/#urun-latte",
       "cihaz": "mobil",
+      "saat": "2026-12-14T14:00",
+      "hazirla": [
+        {
+          "bekle": "role=dialog"
+        }
+      ]
+    },
+    {
+      "dosya": "03-rakim-kesfet-masaustu",
+      "yol": "http://rakim.localhost:3020/kesfet",
+      "cihaz": "masaustu",
+      "tamSayfa": true,
+      "saat": "2026-12-14T14:00"
+    },
+    {
+      "dosya": "04-rakim-kesfet-mobil",
+      "yol": "http://rakim.localhost:3020/kesfet",
+      "cihaz": "mobil",
+      "saat": "2026-12-14T14:00"
+    },
+    {
+      "dosya": "05-rakim-aksam-mobil",
+      "yol": "http://rakim.localhost:3020/",
+      "cihaz": "mobil",
+      "saat": "2026-12-14T20:30"
+    },
+    {
+      "dosya": "06-kepce-gunun-menusu-mobil",
+      "yol": "http://kepce.localhost:3020/",
+      "cihaz": "mobil",
+      "saat": "2026-12-14T12:30",
       "tamSayfa": true
+    },
+    {
+      "dosya": "07-kepce-gunun-menusu-ar-mobil",
+      "yol": "http://kepce.localhost:3020/ar",
+      "cihaz": "mobil",
+      "saat": "2026-12-14T12:30"
+    },
+    {
+      "dosya": "08-kepce-menu-masaustu",
+      "yol": "http://kepce.localhost:3020/",
+      "cihaz": "masaustu",
+      "saat": "2026-12-14T12:30"
+    },
+    {
+      "dosya": "09-panel-musaitlik-mobil",
+      "yol": "/panel/rakim/musaitlik",
+      "cihaz": "mobil",
+      "hesap": "Rakım · sahip",
+      "saat": "2026-12-14T14:00"
+    },
+    {
+      "dosya": "10-panel-toplu-fiyat-masaustu",
+      "yol": "/panel/rakim/fiyatlar",
+      "cihaz": "masaustu",
+      "hesap": "Rakım · sahip",
+      "hazirla": [
+        {
+          "tikla": "input[name=bolum]"
+        },
+        {
+          "doldur": "input[name=deger]",
+          "metin": "8"
+        },
+        {
+          "tikla": "button:has-text('Önizle')"
+        },
+        {
+          "bekle": "h2:has-text('Önizleme')"
+        },
+        {
+          "kaydir": "h2:has-text('Önizleme')"
+        }
+      ]
+    },
+    {
+      "dosya": "11-qr-kartlari-masaustu",
+      "yol": "/panel/rakim/qr",
+      "cihaz": "masaustu",
+      "hesap": "Rakım · sahip",
+      "hazirla": [
+        {
+          "git": "a:has-text('Kartları aç')"
+        }
+      ],
+      "saat": "2026-12-14T14:00"
+    },
+    {
+      "dosya": "12-kapi-onu-listesi-masaustu",
+      "yol": "/panel/kepce/qr",
+      "cihaz": "masaustu",
+      "hesap": "Kepçe · sahip",
+      "hazirla": [
+        {
+          "git": "a:has-text('Kapı listesini aç')"
+        }
+      ]
+    },
+    {
+      "dosya": "13-panel-istatistik-masaustu",
+      "yol": "/panel/rakim/istatistik",
+      "cihaz": "masaustu",
+      "hesap": "Rakım · sahip"
+    },
+    {
+      "dosya": "14-panel-pano-masaustu",
+      "yol": "/panel/kepce",
+      "cihaz": "masaustu",
+      "hesap": "Kepçe · sahip"
+    },
+    {
+      "dosya": "15-platform-masaustu",
+      "yol": "/",
+      "cihaz": "masaustu",
+      "tamSayfa": true,
+      "saat": "2026-12-14T14:00"
+    },
+    {
+      "dosya": "16-platform-mobil",
+      "yol": "/",
+      "cihaz": "mobil",
+      "saat": "2026-12-14T14:00"
     }
   ]
 }

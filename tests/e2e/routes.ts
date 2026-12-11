@@ -62,8 +62,5 @@ export const galleryRoutes: readonly string[] = venues.map(
   (venue) => venueUrl(venue.slug, "/stil"),
 );
 
-/** Where tests/e2e/auth.setup.ts stores the demo session (panel specs, screenshots; from D-18). */
-export const PANEL_STATE = "playwright/.auth/admin.json";
-
 /** Widths from 07-mobil §3. */
 export const widths = [360, 390, 768, 1024, 1280, 1536] as const;
