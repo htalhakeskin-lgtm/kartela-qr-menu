@@ -21,7 +21,7 @@ export function InfoPage({ venue, slots }: { venue: VenueView; slots: InfoSlots 
   const section = "border-t border-border py-8";
   return (
     <slots.Shell venue={venue} view="bilgi">
-      <main className="mx-auto max-w-[40rem] px-4 pb-16">
+      <main id="icerik" className="mx-auto max-w-[40rem] px-4 pb-16">
         <h1 className="pt-10 text-4xl font-semibold tracking-tight md:pt-16">{ui.info}</h1>
         {info?.description ? (
           <p className="mt-3 text-lg text-muted-foreground">

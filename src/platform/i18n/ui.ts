@@ -17,6 +17,8 @@ export type UiText = {
   info: string;
   close: string;
   categories: string;
+  /** Skip link before the header (WCAG 2.4.1). */
+  skipToContent: string;
   languages: string;
   noResults: string;
   noFilterResults: string;
@@ -157,6 +159,7 @@ const tr: UiText = {
   info: "Bilgi",
   close: "Kapat",
   categories: "Bölümler",
+  skipToContent: "İçeriğe geç",
   languages: "Dil",
   noResults: "Aramanıza uyan ürün yok. Başka bir kelime deneyin.",
   noFilterResults: "Seçtiğiniz filtrelere uyan ürün yok.",
@@ -299,6 +302,7 @@ const en: UiText = {
   info: "Info",
   close: "Close",
   categories: "Sections",
+  skipToContent: "Skip to content",
   languages: "Language",
   noResults: "Nothing on the menu matches. Try another word.",
   noFilterResults: "Nothing matches the filters you chose.",
@@ -440,6 +444,7 @@ const ar: UiText = {
   info: "معلومات",
   close: "إغلاق",
   categories: "الأقسام",
+  skipToContent: "انتقل إلى المحتوى",
   languages: "اللغة",
   noResults: "لا يوجد ما يطابق بحثك. جرّب كلمة أخرى.",
   noFilterResults: "لا يوجد ما يطابق عوامل التصفية.",

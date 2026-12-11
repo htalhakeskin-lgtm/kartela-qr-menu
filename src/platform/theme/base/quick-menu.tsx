@@ -493,7 +493,7 @@ export function QuickMenu({
           index on the left, the menu in a 720 px column. */}
       <div className="mx-auto max-w-[45rem] px-4 lg:grid lg:max-w-[64rem] lg:grid-cols-[15rem_minmax(0,45rem)] lg:gap-12">
         <slots.CategoryBar sections={categories} venue={venue} />
-        <main className="pb-32">
+        <main id="icerik" className="pb-32">
           <h1 className="sr-only">
             {venue.name} · {ui.menu}
           </h1>

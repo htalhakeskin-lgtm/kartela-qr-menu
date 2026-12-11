@@ -64,7 +64,7 @@ export function SecretGate({
   return (
     <slots.Shell venue={venue} view="hizli">
       <div className="mx-auto max-w-[45rem] px-4">
-        <main className="pb-16">
+        <main id="icerik" className="pb-16">
           <div className="mx-auto max-w-sm pt-12 md:pt-20">
             <p className="text-sm font-medium text-muted-foreground">{ui.secret.locked}</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">

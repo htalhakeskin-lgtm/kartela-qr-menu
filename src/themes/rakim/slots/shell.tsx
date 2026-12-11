@@ -32,6 +32,12 @@ export function RakimShell({ venue, view, children, headerCenter }: ShellProps) 
   const mark = venue.name.split(" ")[0] ?? venue.name;
   return (
     <div className="min-h-dvh bg-background text-foreground">
+      <a
+        href="#icerik"
+        className="sr-only z-50 bg-foreground text-background focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:px-4 focus:py-3"
+      >
+        {ui.skipToContent}
+      </a>
       <OfflineSupport
         hosts={venue.hosts}
         labels={{ offline: ui.offline, lastUpdate: ui.lastUpdate }}

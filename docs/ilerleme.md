@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** — (Faz 2 dilimleri bitti; sırada Faz 2 kapanışı)
+- **Etkin dilim:** — (Faz 5 kalite kapıları işletildi; sırada Faz 6 yayın ve Faz 7 portfolyo)
 - **Son yapılan:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
-- **Sıradaki adım:** Faz 2 kapanışı: kapsam izlenebilirliği denetimi, Faz 2 raporu ve ekran görüntüleri; ardından Faz 5 (kalite kapıları).
+- **Sıradaki adım:** Faz 6 (demo yayın listesi) ve Faz 7 (portfolyo: `pnpm db:reset` sonrası ekran görüntüleri, mockup, metinler).
 
 ## Gözetimsiz çalışma notları
 
@@ -243,7 +243,49 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 
 ## Kalite kapısı raporu
 
-— (Faz 5'te)
+> 2026-12-11 · Faz 5 · `main` @ Faz 2 sonu + kalite dalı. ✅ geçti · ⚠️ geçti, not var · ⏸️ demo'da / bu ortamda yapılamaz · ❌ açık
+
+| # | Madde | Sonuç | Kanıt |
+|---|---|---|---|
+| 1 | 360–1536 px yatay kaydırma yok (sayfalar + panel) | ✅ | `responsive.spec.ts` (kayıttan türetilen matris), CI yeşil |
+| 1 | Gerçek iPhone ve Android'de ana akış | ⏸️ | Cihaz yok; Playwright mobil emülasyonu + canlıdan 390 px görüntüler (`portfolyo/faz-2/`). Teslimde müşteri cihazında denenir |
+| 1 | Panel mobilde alt sekme çubuğuyla | ✅ | `panel-availability.spec.ts` @mobile, 390 px görüntüler |
+| 2 | Yasal metinler yayında; onaysız izleme betiği yok | ✅ | `seo.spec.ts`, `headers.spec.ts` (CSP'de üçüncü taraf betik yok); istatistik çerezsiz (K-55) |
+| 2 | Fiyat Etiketi notları, ek ücret tanımlanamaz, kapı önü ve masa listesi | ✅ | `print-lists.spec.ts`, BR-YSL-001 entegrasyon testi |
+| 2 | 14 alerjen, bileşen, enerji dolu; eksik raporu boş | ✅ | Panel panosu "Eksik ürün bilgisi 0" (Kepçe, Rakım); içerik şeması testi |
+| 2 | Hukuki inceleme | ⏸️ | Canlı müşteri yayınında (metinler "örnek" notlu) |
+| 3 | sitemap, robots, canonical, title / description, OG | ✅ | `seo.spec.ts`, `venue-seo.spec.ts` |
+| 3 | JSON-LD; kurgusal `Review` yok | ✅ | `venue-seo.spec.ts` (Restaurant / Menu yapısı); Rich Results Test canlı yayında |
+| 3 | Kırık bağlantı yok; 404 doğru kod | ✅ | Bağlantı taraması (platform + Rakım + Kepçe, 24 sayfa, 0 kırık); `venue-seo.spec.ts` 404 |
+| 3 | Demo'da `noindex` | ✅ | `headers.spec.ts`; Lighthouse `is-crawlable` beklenen şekilde 0 |
+| 4 | axe: ciddi / kritik yok | ✅ | e2e matrisi; Lighthouse erişilebilirlik 8 sayfada 1,00 |
+| 4 | Klavye turu | ✅ | `klavye.spec.ts` (yeni): "İçeriğe geç" (mekân kabuklarına eklendi), ürün Enter ile açılır, Escape ile kapanır, odak ürüne döner; panelde sekme ve "Tükendi" düğmesi; odak görünür |
+| 4 | Kontrast AA | ✅ | `contrast.test.ts` (tema ve görünüm renkleri) |
+| 5 | Lighthouse mobil kategoriler | ✅ | Ortanca (3 koşu, 8 sayfa): performans 0,92–0,97 · erişilebilirlik 1 · iyi uygulamalar 1 · SEO yalnız `is-crawlable` (demo `noindex`) |
+| 5 | Menü sayfaları ≥ 0,90 hata / 0,95 hedef | ⚠️ | Rakım 0,92, Kepçe 0,94: 0,95 hedefinin altında (uyarı); bilinen sorunlarda |
+| 5 | Mekân paket yalıtımı | ✅ | `bundle-isolation.spec.ts` |
+| 5 | Çevrimdışı açılış | ✅ | `offline.spec.ts` |
+| 5 | Soğuk başlangıç | ✅ | Canlı: menü ve bilgi sayfaları 0,35–0,86 sn (statik); panel girişi 1,6 sn |
+| 5 | İlk yük JS | ✅ | `site.spec.ts` mekân başına 227 KB bütçe (D-12) |
+| 6 | Güvenlik başlıkları, `no-referrer` | ✅ | `headers.spec.ts` |
+| 6 | Hız sınırı (giriş, şifreli menü, istatistik) | ✅ | Entegrasyon testleri (P-02, P-09, istatistik) |
+| 6 | Kiracı yalıtımı | ✅ | `tests/integration/tenant/` (RLS, bileşik FK, önbellek etiketi) |
+| 6 | Yönetici 2FA canlıda zorunlu | ✅ | BR-YTK-002 entegrasyon testi |
+| 6 | Yetki ve sahiplik | ✅ | Panel entegrasyon testleri (rol, başka mekân) |
+| 6 | Depoda gizli bilgi yok | ✅ | gitleaks, 88 commit, 0 bulgu |
+| 6 | Yüksek / kritik açıklı bağımlılık yok | ✅ | `pnpm audit --audit-level=high`: 0 (3 orta, geliştirme araçlarında) |
+| 7 | Formlar uçtan uca | ✅ | panel e2e (davet, parola, şifreli menü, içe aktarma, medya …) |
+| 7 | Mekân test matrisi | ✅ | CI (D-22) |
+| 7 | Yeni mekân 1 iş günü | ✅ | `docs/yeni-mekan.md` (Kepçe ≈ 2 sa) |
+| 7 | Panel CRUD ve uç durumlar | ✅ | panel e2e; boş durumlar her listede |
+| 8 | CI yeşil, izlenebilirlik | ✅ | PR #59–#61; eşleme tablosunda dilimsiz satır yok |
+| 9 | Yer tutucu yok, görsel kaynakları | ✅ | Arama (lorem / TODO yok); `docs/gorsel-kaynaklari.md` |
+| 9 | Demo notları, imza, işletme telefonu | ✅ | Ekran görüntüleri; `site.spec.ts` |
+| 10 | README, `.env.example`, admin kılavuzu | ✅ | Kılavuz bu turda yazıldı (`docs/admin-kilavuzu.md`, düğme adları koddan); README güncellendi |
+| 11 | Ortam değişkenleri | ✅ | `src/lib/env.ts` açılış doğrulaması; üretim yayını başarılı |
+| 11 | Alan adı, e-posta alan adı, izleme, Search Console | ⏸️ | Canlı müşteri yayınında (demo `vercel.app` alt alan adları) |
+| 12 | Portfolyo çıktıları | ⏸️ | Faz 7'de (`pnpm db:reset` sonrası `pnpm screenshots`) |
+| 13 | Konsept, GK çıtası, görsel kalitesi, kaynaklar | ✅ | Görsel inceleme tablosu; `gorsel-kalitesi.spec.ts` |
 
 ## Bilinen sorunlar
 
@@ -307,3 +349,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-10 · D-38 · Vitrinde aynı mekânın iki görüntüsü aynı açılış karesinden çekilirse sayfada tekrar gibi okunuyor; gündüz / akşam karşılaştırması bile olsa ikinci kare farklı bir bölüme kaydırılmalı. Ekran görüntüsünü üreten betik saati sabitlediği için görüntüler her çalıştırmada aynı.
 - 2026-12-10 · D-39 · Hazır temada "mekâna özel ayar"ı serbest renk ve yazı tipi seçimi yerine temanın tanımladığı adlı görünümler olarak kurmak, kontrast ve uyum testini görünüm başına bir kez yazılan bir kayda bağlıyor; yeni mekân yine kodsuz. Tek kök düzen bütün mekânlara hizmet ettiğinde `next/font`'un ön yüklemesi mekâna göre seçilemiyor: kapatınca FCP 0,93 → 1,68 sn (CI'da kapı düştü), açık bırakınca her mekân ötekinin yazı tipini indirir. Çözüm kendi barındırılan alt küme + görünüme göre `<link rel="preload">`; `react-dom`'un `preload()`'ı statik düzende yalnızca RSC yüküne gitti, HTML'e değil. Tarayıcıda seçilen günün menüsü sayfanın üstündeyse yer ayrılmadan CLS 0,22. Tek mekânlı temayı varsayan testler ("Sade = fikstür") ikinci mekânda kırıldı: testler kayıttan türetilmeli. **Sisteme taşı:** 20-gorsel-kalite (hazır temada görünüm kataloğu), iskelet tema notu.
 - 2026-12-11 · D-40 · "Yalnız boş mekâna yaz" kuralı panel düzenlemelerini korurken demo içeriğin güncellenmesini de kilitliyordu; içerik dosyasına sürüm numarası koyup yalnız demo kipindeki mekânı ve yalnız sürüm yükselince yeniden yazmak iki ihtiyacı ayırdı. Tohumun "önümüzdeki 14 gün" gibi zamana bağlı içeriği de bir kez yazılınca demo iki hafta sonra boşalıyor; bu tür içerik gün sonu işinde tamamlanmalı. Lighthouse'un simüle LCP'sinde dış CDN görselinin süresi bayt kadar bağlantı kurulumundan da geliyor: dikey kapağı kırpmak baytı beşte bire indirdi, LCP'yi değiştirmedi (Kepçe'de kazanç `priority` ile geldi).
+- 2026-12-11 · Faz 5 · Yönetici kılavuzu "panel modülüyle aynı dilimde" kuralına rağmen hiç yazılmamıştı; kalite kapısı onu ancak Faz 5'te yakaladı. Kılavuzu dilim kapanış listesine bağlamak (B maddesi) yetmiyor, PR şablonunda kutucuk olmalı. Klavye turu otomatikleştirilince eksik "İçeriğe geç" bağlantısı hemen görüldü: platform ve panelde vardı, mekân kabuklarında yoktu.

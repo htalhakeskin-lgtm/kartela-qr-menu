@@ -49,7 +49,7 @@ export function ExplorePage({
   const blocks = exploreBlocks(venue.stories);
   return (
     <slots.Shell venue={venue} view="kesfet">
-      <main className="mx-auto max-w-[45rem] px-4 pb-16 lg:max-w-[60rem]">
+      <main id="icerik" className="mx-auto max-w-[45rem] px-4 pb-16 lg:max-w-[60rem]">
         <h1 className="pt-10 text-4xl font-semibold tracking-tight md:pt-16 md:text-6xl">
           {ui.explore}
         </h1>
