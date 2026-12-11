@@ -25,8 +25,8 @@ async function main() {
   const { seedVenueContent } = await import("@/server/db/tenant/seed-content");
   const { addMember } = await import("@/server/db/tenant");
   const { DEMO_PLATFORM_ACCOUNT, DEMO_VENUE_ACCOUNTS } = await import("@/config/demo-accounts");
-  const { loadVenueContent } = await import("@/server/content/venue-content");
-  const { seedStatHistory } = await import("@/server/db/tenant/seed-stats");
+  const { loadVenueContent, venueContentVersion } = await import("@/server/content/venue-content");
+  const { resetStatHistory, seedStatHistory } = await import("@/server/db/tenant/seed-stats");
   const { venues: venueRows } = await import("@/server/db/schema");
 
   async function seedPlatform() {
@@ -86,17 +86,26 @@ async function main() {
   console.log(`✓ Mekânlar: ${[...venueIds.keys()].join(", ")}`);
   await seedDemoAccounts(venueIds);
 
-  // Content goes only into a venue without a menu (panel edits survive a deploy);
-  // --icerik-yenile rewrites it from the files (local content work; db:reset starts empty anyway).
-  const replace = process.argv.includes("--icerik-yenile");
+  // Content goes only into a venue without a menu (panel edits survive a deploy), except a demo
+  // venue whose content file has a newer version (D-40): its menu and statistics are rebuilt.
+  // --icerik-yenile rewrites every venue from the files (local content work).
+  const refreshAll = process.argv.includes("--icerik-yenile");
   for (const [slug, venueId] of venueIds) {
     const content = await loadVenueContent(slug);
     if (!content) continue;
-    const result = await seedVenueContent(venueId, content, { replace });
+    const [row] = await db
+      .select({ mode: venueRows.mode })
+      .from(venueRows)
+      .where(eq(venueRows.id, venueId));
+    const result = await seedVenueContent(venueId, content, {
+      replace: refreshAll ? true : row?.mode === "demo" ? "outdated" : false,
+      version: venueContentVersion(slug),
+    });
+    if (result.written && result.replaced) await resetStatHistory(venueId);
     console.log(
       result.written
-        ? `✓ ${slug}: ${String(result.menus)} menü, ${String(result.items)} ürün, ${String(result.optionGroups)} seçenek grubu, ${String(result.stories)} hikâye, ${String(result.images)} görsel`
-        : `· ${slug}: menüsü var, içerik yazılmadı (yenilemek için: pnpm db:seed --icerik-yenile)`,
+        ? `✓ ${slug}${result.replaced ? " (yenilendi)" : ""}: ${String(result.menus)} menü, ${String(result.items)} ürün, ${String(result.optionGroups)} seçenek grubu, ${String(result.stories)} hikâye, ${String(result.images)} görsel`
+        : `· ${slug}: menüsü var, içerik yazılmadı (yenilemek için: içerik sürümünü artırın ya da pnpm db:seed --icerik-yenile)`,
     );
   }
   // Demo venues open their statistics full: 10 weeks of fixed-pattern history (D-34), only into

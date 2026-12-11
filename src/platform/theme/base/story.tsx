@@ -5,6 +5,7 @@ import { StoryMarkdown } from "../../../components/markdown/story-markdown";
 import { uiText } from "../../i18n/ui";
 import { itemIndex } from "../../menu/view";
 import type { StoryProps } from "../contract";
+import { croppedImage } from "../image-crop";
 import { T } from "./text";
 
 /**
@@ -42,10 +43,11 @@ export function BaseStory({ story, venue, layout, headingLevel, index }: StoryPr
       {story.cover ? (
         <figure className={magazine && index % 2 === 1 ? "md:order-2" : undefined}>
           <Image
-            src={story.cover.src}
+            {...croppedImage(story.cover, [4, 3])}
             alt={story.cover.alt.text}
-            width={story.cover.width}
-            height={story.cover.height}
+            // The first cover is Keşfet's opening picture (LCP, D-40): loaded at once, lighter.
+            priority={index === 0}
+            quality={60}
             sizes={magazine ? "(min-width: 768px) 480px, 100vw" : "(min-width: 768px) 720px, 100vw"}
             className="aspect-[4/3] w-full rounded-md object-cover"
             style={{
@@ -54,7 +56,7 @@ export function BaseStory({ story, venue, layout, headingLevel, index }: StoryPr
           />
         </figure>
       ) : null}
-      <div className={story.cover ? "mt-6 md:mt-0" : undefined}>
+      <div className={story.cover ? (magazine ? "mt-6 md:mt-0" : "mt-6") : undefined}>
         {story.stop !== null ? (
           <p className="text-sm font-medium text-accent tabular-nums">
             {String(story.stop).padStart(2, "0")}

@@ -20,7 +20,7 @@ export {
   takenContextCodes,
   updateContext,
 } from "./contexts-panel";
-export { clearExpiredSoldOut } from "./day-end";
+export { clearExpiredSoldOut, extendDailyMenus } from "./day-end";
 export {
   closeImportJob,
   importJobById,

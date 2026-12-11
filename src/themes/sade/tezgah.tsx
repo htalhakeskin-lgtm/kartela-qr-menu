@@ -1,12 +1,13 @@
 import Image from "next/image";
 
 import { uiText } from "@/platform/i18n/ui";
-import type { ImageView, ItemView, VenueView } from "@/platform/menu/view";
+import type { ItemView, VenueView } from "@/platform/menu/view";
 import { AvailabilityNote, BaseItemCard, DataLine } from "@/platform/theme/base/item-card";
 import { localeHome, pageHref, useVenueBase } from "@/platform/theme/base/shell";
 import { baseSlots, type QuickMenuSlots } from "@/platform/theme/base/slots";
 import { DIMMED, T } from "@/platform/theme/base/text";
 import type { ItemCardProps, ListCaptionProps } from "@/platform/theme/contract";
+import { croppedImage } from "@/platform/theme/image-crop";
 
 /**
  * Sade look "tezgah" (D-39, K-62): the counter-glass rows of Kepçe. A list row carries the full
@@ -15,26 +16,9 @@ import type { ItemCardProps, ListCaptionProps } from "@/platform/theme/contract"
  * sade.css hides the empty half column there, so drinks keep one price at the edge.
  *
  * The phone's first screen needs one dominant picture (KURALLAR C); a lokanta with few photos has
- * it in its first Keşfet story, so the look opens the menu with that cover as a link to the story.
+ * it in its first Keşfet story, so the look opens the menu with that cover as a link to the story,
+ * cut to 4:3 at the CDN (croppedImage) so a portrait original does not travel whole.
  */
-
-/**
- * The opening picture is shown 4:3 (16:9 from md): a stock photo is cut to 4:3 at its focal point
- * by the CDN, so a portrait original does not travel whole (LCP; K-16 loader keeps ar / fp-*).
- */
-function cropped(image: ImageView): { src: string; width: number; height: number } {
-  if (!image.src.startsWith("https://images.unsplash.com/")) {
-    return { src: image.src, width: image.width, height: image.height };
-  }
-  const url = new URL(image.src);
-  url.searchParams.set("fit", "crop");
-  url.searchParams.set("crop", "focalpoint");
-  url.searchParams.set("ar", "4:3");
-  url.searchParams.set("fp-x", String(image.focalX / 100));
-  url.searchParams.set("fp-y", String(image.focalY / 100));
-  const width = Math.min(image.width, Math.round((image.height * 4) / 3));
-  return { src: url.toString(), width, height: Math.round((width * 3) / 4) };
-}
 
 export function TezgahShowcase({ venue }: { venue: VenueView }) {
   const base = useVenueBase(venue.slug);
@@ -45,7 +29,7 @@ export function TezgahShowcase({ venue }: { venue: VenueView }) {
   return (
     <a href={href} className="group mt-4 block">
       <Image
-        {...cropped(story.cover)}
+        {...croppedImage(story.cover, [4, 3])}
         alt={story.cover.alt.text}
         sizes="(min-width: 1024px) 720px, (min-width: 768px) 688px, 100vw"
         priority

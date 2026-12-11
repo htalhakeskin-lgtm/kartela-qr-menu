@@ -14,16 +14,20 @@ import rakimMenu from "./rakim/menu";
  * imports the venue registry for the host map, never loads menu content. `folder` is the venue's
  * folder under content/mekanlar (story bodies: {folder}/hikayeler/{slug}.{dil}.md). A venue
  * without content gets no menu.
+ *
+ * `version`: raise it when a demo venue's content changes after it went live. The seed then
+ * rewrites that demo venue's menu on the next deploy (D-40); a live venue is never rewritten.
  */
 export type VenueContentEntry = {
   folder: string;
+  version?: number;
   menu: MenuContentInput;
   stories?: readonly StoryInput[];
   info?: VenueInfoInput;
 };
 
 export const venueContents: Readonly<Record<string, VenueContentEntry>> = {
-  rakim: { folder: "rakim", menu: rakimMenu, stories: rakimStories, info: rakimInfo },
+  rakim: { folder: "rakim", version: 2, menu: rakimMenu, stories: rakimStories, info: rakimInfo },
   ornek: { folder: "_ornek", menu: ornekMenu, stories: ornekStories, info: ornekInfo },
-  kepce: { folder: "kepce", menu: kepceMenu, stories: kepceStories, info: kepceInfo },
+  kepce: { folder: "kepce", version: 1, menu: kepceMenu, stories: kepceStories, info: kepceInfo },
 };
