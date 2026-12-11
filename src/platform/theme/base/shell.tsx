@@ -79,6 +79,12 @@ export function BaseShell({ venue, view, children, headerCenter }: ShellProps) {
       : null;
   return (
     <div className="min-h-dvh bg-background text-foreground">
+      <a
+        href="#icerik"
+        className="sr-only z-50 bg-foreground text-background focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:px-4 focus:py-3"
+      >
+        {ui.skipToContent}
+      </a>
       <OfflineSupport
         hosts={venue.hosts}
         labels={{ offline: ui.offline, lastUpdate: ui.lastUpdate }}

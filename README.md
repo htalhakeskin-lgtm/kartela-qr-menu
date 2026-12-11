@@ -1,6 +1,6 @@
 # Kartela — çok mekânlı QR menü platformu
 
-Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım:** https://rakim-kahve.vercel.app (Faz 1 sonunda)
+Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
 
 > Gösterim amaçlı demo. Platform, mekânlar, kişiler ve fiyatlar kurgusaldır.
 
@@ -15,7 +15,8 @@ Kartela is a multi-tenant QR menu platform built as one Next.js app: each venue 
 - Menü motoru: saat / gün / mevsim pencereleri, tek · boy · yarım · 100 g · kadeh / şişe fiyatları, ürün kurucu ve uyumluluk kuralları, 14 alerjen, bileşen ve enerji, müsaitlik, eşleşmeler, Keşfet anlatımı
 - Kiracı yalıtımı: kapsamlı sorgu + bileşik anahtar + satır düzeyi güvenlik ([ADR-0004](docs/adr/0004-kiraci-yalitimi.md))
 - Statik menü, çevrimdışı açılış, mekân başına paket bütçesi ([ADR-0005](docs/adr/0005-statik-menu-istemcide-zaman-ve-baglam.md))
-- Yönetim paneli: tek dokunuş müsaitlik, toplu fiyat ve geri alma, QR ve mevzuat baskıları, içe aktarma, çerezsiz istatistik
+- Yönetim paneli: tek dokunuş müsaitlik, günün menüsü, toplu fiyat ve geri alma, QR ve mevzuat baskıları, CSV / XLSX içe aktarma, kaydetmeden önizleme, şifreli ve masaya özel menüler, çerezsiz istatistik
+- Yeni mekân: `pnpm mekan:yeni`; hazır temayla bir iş gününde yayında ([docs/yeni-mekan.md](docs/yeni-mekan.md))
 
 Planın tamamı: [docs/proje-plani.md](docs/proje-plani.md).
 
@@ -58,7 +59,7 @@ Vercel'e Git entegrasyonuyla: her PR'a önizleme, `main`'e birleşince üretim; 
 
 ## Belgeler
 
-[Proje planı](docs/proje-plani.md) · [İlerleme](docs/ilerleme.md) · [Araştırma](docs/arastirma.md) · [ADR'ler](docs/adr/) · [Kalite kapıları](docs/kalite-kapilari.md)
+[Proje planı](docs/proje-plani.md) · [İlerleme](docs/ilerleme.md) · [Panel kılavuzu](docs/admin-kilavuzu.md) · [Yeni mekân](docs/yeni-mekan.md) · [Araştırma](docs/arastirma.md) · [ADR'ler](docs/adr/) · [Kalite kapıları](docs/kalite-kapilari.md)
 
 ## Lisans
 

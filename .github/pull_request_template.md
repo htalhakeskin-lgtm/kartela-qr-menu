@@ -23,3 +23,4 @@ Dilim: D-… · Gereksinim: REQ-… · Kurallar: BR-… · Ekranlar: SCR-… · 
 - [ ] Şema değiştiyse migration + SQL okundu
 - [ ] 360 px ve 1280 px kontrol edildi
 - [ ] Plan / ilerleme güncel
+- [ ] Panel ekranı eklendi ya da değiştiyse `docs/admin-kilavuzu.md` güncel
