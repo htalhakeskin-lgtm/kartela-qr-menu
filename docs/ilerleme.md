@@ -4,9 +4,9 @@
 
 ## Şu an
 
-- **Etkin dilim:** — (Faz 5 kalite kapıları işletildi; sırada Faz 6 yayın ve Faz 7 portfolyo)
+- **Etkin dilim:** — (Faz 5 kalite kapıları ve Faz 7 portfolyo bitti; demo yayında)
 - **Son yapılan:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
-- **Sıradaki adım:** Faz 6 (demo yayın listesi) ve Faz 7 (portfolyo: `pnpm db:reset` sonrası ekran görüntüleri, mockup, metinler).
+- **Sıradaki adım:** Proje demo olarak tamam. Kalanlar yalnızca canlı müşteri yayınında anlamlı (16 §8): alan adı, e-posta alan adı, hukuki inceleme, izleme, Search Console, gerçek cihaz denemesi.
 
 ## Gözetimsiz çalışma notları
 
@@ -284,7 +284,7 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 10 | README, `.env.example`, admin kılavuzu | ✅ | Kılavuz bu turda yazıldı (`docs/admin-kilavuzu.md`, düğme adları koddan); README güncellendi |
 | 11 | Ortam değişkenleri | ✅ | `src/lib/env.ts` açılış doğrulaması; üretim yayını başarılı |
 | 11 | Alan adı, e-posta alan adı, izleme, Search Console | ⏸️ | Canlı müşteri yayınında (demo `vercel.app` alt alan adları) |
-| 12 | Portfolyo çıktıları | ⏸️ | Faz 7'de (`pnpm db:reset` sonrası `pnpm screenshots`) |
+| 12 | Portfolyo çıktıları | ✅ | `pnpm db:reset` sonrası `pnpm screenshots` (plan §21, 16 ekran), 3 mockup + kare / dikey kapak, iki telefon kaydı (`portfolyo/video/`), `portfolyo/portfolyo.md`, `portfolyo/vaka-calismasi.md` |
 | 13 | Konsept, GK çıtası, görsel kalitesi, kaynaklar | ✅ | Görsel inceleme tablosu; `gorsel-kalitesi.spec.ts` |
 
 ## Bilinen sorunlar
