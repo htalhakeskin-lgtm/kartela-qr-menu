@@ -78,7 +78,7 @@ Kabul ölçütü: hazır temayla yeni bir mekân bir iş gününde yayında. Kep
 | İçerik: 45 ürün × 3 dil, günün menüsü, bilgi, 2 hikâye | ~15 dk | Dosyadan; panelin CSV içe aktarması (D-33) da kullanılabilirdi |
 | Tohum, derleme, 390 / 1440 px inceleme | ~10 dk | |
 | Testler (matris kendiliğinden genişledi; mekâna özel e2e) | ~15 dk | Sade'nin tek mekânlı olduğunu varsayan üç birim testi güncellendi |
-| PR, CI, birleştirme, alan adının bağlanması | (yayında doldurulur) | Alan adı 2026-11-04'ten beri projeye bağlı |
+| PR, CI, birleştirme, yayın | ~45 dk | CI'da Lighthouse iki tur düzeltme istedi (yazı tipi ön yüklemesi, günün menüsü kayması); alan adı 2026-11-04'ten beri bağlı. Vercel birleştirme yayınını başlatmadığı için yayın API'yle başlatıldı |
 
 Kodsuz yol (yalnızca içerik, var olan görünüm): iskelet + içerik + görsel + tohum + inceleme ≈ 40 dk.
 

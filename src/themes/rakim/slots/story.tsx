@@ -7,6 +7,7 @@ import { itemIndex, type StoryView, type VenueView } from "@/platform/menu/view"
 import { BaseStory } from "@/platform/theme/base/story";
 import { T } from "@/platform/theme/base/text";
 import type { StoryProps } from "@/platform/theme/contract";
+import { croppedImage } from "@/platform/theme/image-crop";
 
 /**
  * Rakım's Keşfet stories (plan §11.5, REQ-020, D-17), laid out by kind rather than one column:
@@ -73,20 +74,21 @@ function Cover({
   story,
   sizes,
   className,
+  ratio,
   priority = false,
 }: {
   story: StoryView;
   sizes: string;
   className: string;
+  /** The tallest ratio the cover is shown in: a taller stock photo is cut to it (D-40). */
+  ratio: readonly [number, number];
   priority?: boolean;
 }) {
   if (!story.cover) return null;
   return (
     <Image
-      src={story.cover.src}
+      {...croppedImage(story.cover, ratio)}
       alt={story.cover.alt.text}
-      width={story.cover.width}
-      height={story.cover.height}
       sizes={sizes}
       priority={priority}
       // Keşfet's covers load together on a phone and the opening one is the LCP: quality 60 keeps
@@ -131,6 +133,7 @@ export function RakimStory(props: StoryProps) {
         <Cover
           story={story}
           priority
+          ratio={[4, 3]}
           sizes="(min-width: 1024px) 960px, 100vw"
           className="-mx-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none md:mx-0 md:aspect-[16/9] md:w-full md:rounded-[6px]"
         />
@@ -158,6 +161,7 @@ export function RakimStory(props: StoryProps) {
               screens — requested wide enough to cover the crop without upscaling (GK-04). */}
           <Cover
             story={story}
+            ratio={[4, 5]}
             sizes="(min-width: 1024px) 640px, (min-width: 768px) 60vw, 100vw"
             className="aspect-[4/3] w-full rounded-[6px] md:aspect-[4/5]"
           />
@@ -203,6 +207,7 @@ export function RakimStory(props: StoryProps) {
           <figure className="col-start-2 mt-4 md:col-start-3 md:row-start-1 md:mt-0">
             <Cover
               story={story}
+              ratio={[4, 3]}
               sizes="(min-width: 768px) 256px, 80vw"
               className="aspect-[4/3] w-full rounded-[6px]"
             />
@@ -217,6 +222,7 @@ export function RakimStory(props: StoryProps) {
       <article aria-labelledby={`hikaye-${story.id}`} className="py-10 md:py-16">
         <Cover
           story={story}
+          ratio={[16, 9]}
           sizes="(min-width: 1024px) 960px, 100vw"
           className="aspect-[16/9] w-full rounded-[6px] md:aspect-[21/9]"
         />

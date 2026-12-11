@@ -47,6 +47,20 @@ function pastDays(now: Date, timeZone: string, count: number): { day: string; we
   });
 }
 
+/**
+ * Deletes a venue's statistics so seedStatHistory writes a fresh history: used when a demo venue's
+ * content is rewritten (D-40), which leaves product views of the old items behind (cascade) and
+ * the rest pointing at a menu that no longer exists.
+ */
+export async function resetStatHistory(venueId: string): Promise<void> {
+  await withVenue(venueId, async (tx) => {
+    await tx.delete(statScansHourly).where(eq(statScansHourly.venueId, venueId));
+    await tx.delete(statItemViewsDaily).where(eq(statItemViewsDaily.venueId, venueId));
+    await tx.delete(statLocalesDaily).where(eq(statLocalesDaily.venueId, venueId));
+    await tx.delete(statSearchMissesDaily).where(eq(statSearchMissesDaily.venueId, venueId));
+  });
+}
+
 /** Expected scans in one hour: a morning peak on weekdays, an afternoon one at weekends. */
 function hourlyLoad(hour: number, weekday: number): number {
   if (hour < 8 || hour > 21) return 0;

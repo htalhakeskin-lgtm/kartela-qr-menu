@@ -45,6 +45,20 @@ async function readBodies(folder: string, slug: string): Promise<Record<string, 
   return bodies;
 }
 
+/**
+ * A venue's menu file alone, without its stories (no file reads): what the day-end job needs to
+ * refill a demo venue's daily menu (D-40). Null for a venue without content.
+ */
+export function venueMenuContent(slug: string): MenuContent | null {
+  const entry = venueContents[slug];
+  return entry ? parseMenuContent(slug, entry.menu) : null;
+}
+
+/** The content file's version (D-40); 0 when the venue has none. */
+export function venueContentVersion(slug: string): number {
+  return venueContents[slug]?.version ?? 0;
+}
+
 /** Slugs of the venues that have a content file. */
 export function venuesWithContent(): string[] {
   return Object.keys(venueContents);

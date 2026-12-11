@@ -38,6 +38,7 @@ describe("seedVenueContent: content file → database → read model", () => {
     content = (await loadVenueContent("ornek"))!;
     expect(await seedVenueContent(venue.id, content, { now: SEEDED_AT })).toEqual({
       written: true,
+      replaced: false,
       images: 2,
       optionGroups: 3,
       stories: 4,
@@ -271,5 +272,27 @@ describe("seedVenueContent: content file → database → read model", () => {
     const after = await withVenue(venue.id, (tx) => loadVenueMenu(tx, venue.id));
     expect(after.items.map((item) => item.slug)).toEqual(menu.items.map((item) => item.slug));
     expect(after.items.map((item) => item.id)).not.toEqual(before);
+  });
+
+  it("'outdated' rewrites only for a newer content version (D-40)", async () => {
+    const ids = async () =>
+      (await withVenue(venue.id, (tx) => loadVenueMenu(tx, venue.id))).items.map((i) => i.id);
+    // Version 0 file over a venue that received version 0: left alone.
+    expect(await seedVenueContent(venue.id, content, { replace: "outdated" })).toMatchObject({
+      written: false,
+    });
+    const first = await ids();
+    expect(
+      await seedVenueContent(venue.id, content, { replace: "outdated", version: 2 }),
+    ).toMatchObject({ written: true, replaced: true, items: 15 });
+    const second = await ids();
+    expect(second).not.toEqual(first);
+    // The venue now holds version 2: the same or an older file changes nothing.
+    for (const version of [2, 1]) {
+      expect(
+        await seedVenueContent(venue.id, content, { replace: "outdated", version }),
+      ).toMatchObject({ written: false });
+    }
+    expect(await ids()).toEqual(second);
   });
 });

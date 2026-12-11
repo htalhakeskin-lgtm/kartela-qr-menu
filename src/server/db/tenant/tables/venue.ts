@@ -3,6 +3,7 @@ import {
   boolean,
   check,
   index,
+  integer,
   jsonb,
   pgTable,
   text,
@@ -141,6 +142,8 @@ export const venueSettings = pgTable(
     features: jsonb().$type<VenueFeatures>().notNull().default({}),
     faq: jsonb().$type<VenueFaq>().notNull().default([]),
     wifi: jsonb().$type<VenueWifi>(),
+    /** Version of the content file last written by the seed (D-40); 0 = never or unversioned. */
+    contentVersion: integer().notNull().default(0),
     ...version,
     ...timestamps,
   },

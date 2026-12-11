@@ -176,6 +176,13 @@
       "when": 1796879485758,
       "tag": "0024_stats_access",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796999531245,
+      "tag": "0025_content_version",
+      "breakpoints": true
     }
   ]
 }

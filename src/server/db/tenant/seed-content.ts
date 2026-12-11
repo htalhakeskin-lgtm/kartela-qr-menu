@@ -32,6 +32,8 @@ import {
 export type SeedContentResult =
   | {
       written: true;
+      /** An existing menu was deleted and rewritten. */
+      replaced: boolean;
       images: number;
       optionGroups: number;
       stories: number;
@@ -41,9 +43,22 @@ export type SeedContentResult =
   | { written: false; reason: "venue already has a menu" };
 
 /**
+ * When an existing menu is rewritten: `replace` always (db:reset, content development);
+ * `outdated` only when the file's `version` is newer than the one the venue last received
+ * (a demo venue's content update reaching production, D-40); otherwise never.
+ */
+export type SeedContentOptions = {
+  replace?: boolean | "outdated";
+  version?: number;
+  now?: Date;
+  timeZone?: string;
+};
+
+/**
  * Writes a venue's content file (D-04) in one transaction of the venue's own scope. By default
  * only a venue without menus is written, so a deploy never overwrites what the panel changed;
- * `replace` deletes the venue's menu data first (db:reset, content development).
+ * `replace` deletes the venue's menu data first (see SeedContentOptions). The written file's
+ * version is kept in venue_settings.content_version.
  *
  * Sort orders follow the file: the order of menus, sections, placements and price lines.
  * Time-relative content (a sold-out mark "today", today's remaining count, the daily menu's next
@@ -52,13 +67,28 @@ export type SeedContentResult =
 export async function seedVenueContent(
   venueId: string,
   content: MenuContent,
-  options: { replace?: boolean; now?: Date; timeZone?: string } = {},
+  options: SeedContentOptions = {},
 ): Promise<SeedContentResult> {
   const now = options.now ?? new Date();
   const timeZone = options.timeZone ?? DISPLAY_TIME_ZONE;
   const today = businessDate(now, timeZone);
+  const fileVersion = options.version ?? 0;
   return withVenue(venueId, async (tx) => {
-    if (options.replace) {
+    const [existing] = await tx
+      .select({ n: count() })
+      .from(menus)
+      .where(eq(menus.venueId, venueId));
+    const hasMenu = (existing?.n ?? 0) > 0;
+    let replaced = false;
+    if (hasMenu) {
+      const [settings] = await tx
+        .select({ contentVersion: venueSettings.contentVersion })
+        .from(venueSettings)
+        .where(eq(venueSettings.venueId, venueId));
+      const outdated = fileVersion > (settings?.contentVersion ?? 0);
+      if (options.replace !== true && !(options.replace === "outdated" && outdated)) {
+        return { written: false, reason: "venue already has a menu" };
+      }
       // Children cascade: sections → placements, items → prices. Stories and items before
       // images (cover and photo keys have no cascade).
       await tx.delete(stories).where(eq(stories.venueId, venueId));
@@ -66,12 +96,7 @@ export async function seedVenueContent(
       await tx.delete(items).where(eq(items.venueId, venueId));
       await tx.delete(optionGroups).where(eq(optionGroups.venueId, venueId)); // options, links, rules
       await tx.delete(mediaAssets).where(eq(mediaAssets.venueId, venueId));
-    } else {
-      const [existing] = await tx
-        .select({ n: count() })
-        .from(menus)
-        .where(eq(menus.venueId, venueId));
-      if ((existing?.n ?? 0) > 0) return { written: false, reason: "venue already has a menu" };
+      replaced = true;
     }
 
     const imageIds = new Map<string, string>();
@@ -185,10 +210,7 @@ export async function seedVenueContent(
       if (!menuRow) throw new Error(`Menü yazılamadı: ${menu.slug}`);
 
       if (menu.daily) {
-        const entries = Array.from({ length: menu.daily.days }, (_, offset) => {
-          const date = addDays(today, offset);
-          return { date, slugs: menu.daily?.weekdays[String(isoWeekday(date)) as "1"] ?? [] };
-        }).flatMap(({ date, slugs }) =>
+        const entries = dailyPlan(menu.daily, today).flatMap(({ date, slugs }) =>
           slugs.map((slug, sort) => ({
             venueId,
             menuId: menuRow.id,
@@ -208,8 +230,14 @@ export async function seedVenueContent(
       }
     }
 
+    await tx
+      .insert(venueSettings)
+      .values({ venueId, contentVersion: fileVersion })
+      .onConflictDoUpdate({ target: venueSettings.venueId, set: { contentVersion: fileVersion } });
+
     return {
       written: true,
+      replaced,
       optionGroups: Object.keys(content.optionGroups).length,
       stories: content.stories.length,
       images: imageEntries.length,
@@ -461,6 +489,23 @@ function lookup(map: Map<string, string>, key: string): string {
   const found = map.get(key);
   if (!found) throw new Error(`Kimlik bulunamadı: ${key}`);
   return found;
+}
+
+type DailyContent = NonNullable<MenuContent["menus"][number]["daily"]>;
+
+/**
+ * The daily menu's products for the next `days` business dates from `today`, by the content
+ * file's weekday lists (a weekday without a list gives an empty day). Shared with the day-end job,
+ * which keeps a demo venue's window full (D-40).
+ */
+export function dailyPlan(
+  daily: DailyContent,
+  today: string,
+): { date: string; slugs: readonly string[] }[] {
+  return Array.from({ length: daily.days }, (_, offset) => {
+    const date = addDays(today, offset);
+    return { date, slugs: daily.weekdays[String(isoWeekday(date)) as "1"] ?? [] };
+  });
 }
 
 /** "2026-11-06" + 3 days → "2026-11-09" (calendar dates; no time zone involved). */
