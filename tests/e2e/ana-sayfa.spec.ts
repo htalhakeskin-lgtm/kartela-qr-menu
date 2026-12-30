@@ -44,7 +44,9 @@ for (const venue of homes) {
 async function readThrough(page: Page) {
   await page.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
-      window.scrollTo(0, y);
+      // Instant: the page scrolls smoothly (Chromium on Linux animates it), and each step would
+      // cut the previous one short.
+      window.scrollTo({ top: y, behavior: "instant" });
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
   });
@@ -59,11 +61,14 @@ test("with motion on, nothing stays hidden once it was scrolled to", async ({ br
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(venueUrl(venue.slug));
     await readThrough(page);
-    await page.waitForTimeout(1200);
-    const hidden = await page
-      .locator("[data-gir]")
-      .evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== "1").length);
-    expect.soft(hidden, `${venue.slug}: hidden blocks`).toBe(0);
+    await expect
+      .soft(async () => {
+        const hidden = await page
+          .locator("[data-gir]")
+          .evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== "1").length);
+        expect(hidden, `${venue.slug}: hidden blocks`).toBe(0);
+      })
+      .toPass({ timeout: 6000 });
     expect.soft(errors, venue.slug).toEqual([]);
     await page.close();
   }
