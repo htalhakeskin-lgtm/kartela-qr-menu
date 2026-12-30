@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 import { uiText } from "@/platform/i18n/ui";
-import type { ItemView, VenueView } from "@/platform/menu/view";
+import type { ItemView } from "@/platform/menu/view";
 import { AvailabilityNote, BaseItemCard, DataLine } from "@/platform/theme/base/item-card";
-import { localeHome, pageHref, useVenueBase } from "@/platform/theme/base/shell";
 import { baseSlots, type QuickMenuSlots } from "@/platform/theme/base/slots";
 import { DIMMED, T } from "@/platform/theme/base/text";
 import type { ItemCardProps, ListCaptionProps } from "@/platform/theme/contract";
-import { croppedImage } from "@/platform/theme/image-crop";
+
+import { TezgahOpening } from "./tepsi";
 
 /**
  * Sade look "tezgah" (D-39, K-62): the counter-glass rows of Kepçe. A list row carries the full
@@ -15,46 +15,8 @@ import { croppedImage } from "@/platform/theme/image-crop";
  * a caption over the list names the columns. A list with no half portion has no caption, and
  * sade.css hides the empty half column there, so drinks keep one price at the edge.
  *
- * The phone's first screen needs one dominant picture (KURALLAR C); a lokanta with few photos has
- * it in its first Keşfet story, so the look opens the menu with that cover as a link to the story,
- * cut to 4:3 at the CDN (croppedImage) so a portrait original does not travel whole.
+ * The page opens with the counter itself (tepsi.tsx, K-66).
  */
-
-export function TezgahShowcase({ venue }: { venue: VenueView }) {
-  const base = useVenueBase(venue.slug);
-  const ui = uiText(venue.locale);
-  const story = venue.stories.find((candidate) => candidate.cover !== null);
-  if (!story?.cover) return null;
-  const href = `${pageHref(localeHome(base, venue.locale, venue.defaultLocale), "kesfet")}#hikaye-${story.id}`;
-  return (
-    <a href={href} className="group mt-4 block">
-      <Image
-        {...croppedImage(story.cover, [4, 3])}
-        alt={story.cover.alt.text}
-        sizes="(min-width: 1024px) 720px, (min-width: 768px) 688px, 100vw"
-        priority
-        quality={60}
-        className="aspect-[4/3] w-full rounded-md object-cover md:aspect-[16/9]"
-        style={{
-          objectPosition: `${String(story.cover.focalX)}% ${String(story.cover.focalY)}%`,
-        }}
-      />
-      <span className="flex min-h-11 items-end justify-between gap-4 border-b border-foreground pt-3 pb-3">
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-xs font-medium tracking-wide text-accent">{ui.explore}</span>
-          <T
-            text={story.title}
-            page={venue.locale}
-            className="text-lg leading-snug font-semibold text-foreground group-hover:underline"
-          />
-        </span>
-        <span aria-hidden="true" className="text-lg rtl:-scale-x-100">
-          →
-        </span>
-      </span>
-    </a>
-  );
-}
 
 function portionPrices(item: ItemView) {
   const half = item.prices.find((price) => price.unit === "half") ?? null;
@@ -148,4 +110,5 @@ export const tezgahSlots: QuickMenuSlots = {
   ...baseSlots,
   ItemCard: TezgahItemCard,
   ListCaption: TezgahListCaption,
+  Opening: TezgahOpening,
 };

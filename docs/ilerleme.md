@@ -5,7 +5,8 @@
 ## Şu an
 
 - **Etkin dilim:** — (Faz 5 kalite kapıları ve Faz 7 portfolyo bitti; demo yayında)
-- **Son yapılan:** D-41…D-54 (2026-12-30): kalan 14 mekân türünün örnek siteleri, Sade'ye 14 görünüm, alkol kuralı (K-65), telefonda konum bilgisi düzeltmesi, CI'da parçalı e2e ve Lighthouse (K-64).
+- **Son yapılan:** K-66 (2026-12-30): 14 örnek mekânın her birine özel tema (plan §11.9), Kepçe'ye tepsi, Rakım'a yükseklik kesiti, platform ana sayfası 16 menünün vitrini. Sözleşmeye `Opening`, `ItemList`, `MenuHeading`, `MenuFrame` eklendi.
+- **Önceki:** D-41…D-54 (2026-12-30): kalan 14 mekân türünün örnek siteleri, Sade'ye 14 görünüm, alkol kuralı (K-65), telefonda konum bilgisi düzeltmesi, CI'da parçalı e2e ve Lighthouse (K-64).
 - **Önceki:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
 - **Sıradaki adım:** Proje demo olarak tamam. Kalanlar yalnızca canlı müşteri yayınında anlamlı (16 §8): alan adı, e-posta alan adı, hukuki inceleme, izleme, Search Console, gerçek cihaz denemesi.
 
@@ -106,20 +107,20 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 
 | Dilim | Kapsam | Plan | Boyut | Öncelik | Durum | Görsel inceleme | Testler |
 |---|---|---|---|---|---|---|---|
-| D-41 | Merdane Makarna (`pasta`, görünüm `hamur`): Taze makarna; kesim ve hamur ürünün içinde seçilir, kesime uyan sos hikâyede | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-42 | Hasat (`restaurant`, görünüm `pancar`): Mevsim lokantası; mevsimi geçen yemek soluk durur ve döneceği ayı yazar, tadım menüsü ayrı | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-43 | Yosun Sushi (`sushi`, görünüm `nori`): Sushi tezgâhı; adet fiyatı, günlük kalan sayısı, ızgara yerleşimi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-44 | Perde (`concept`, görünüm `kadife`): Üç perdelik menü ve parolalı gizli liste "Kulis" | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-45 | Livar Balık (`fish`, görünüm `liman`): Balıkçı; kilo fiyatı, av mevsimi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-46 | Makam Meyhanesi (`meyhane`, görünüm `cini`): Meyhane; tek ve paylaşmalık meze, alkollü içki yalnız fiyat listesi olarak (K-65) | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-47 | Kıvılcım Ocakbaşı (`ocakbasi`, görünüm `kor`): Ocakbaşı; bir, bir buçuk ve duble porsiyon | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-48 | İmbik (`cocktail_bar`, görünüm `bakir`): Kokteyl barı; alkolsüz karışımlar önde, alkollüler yalnız fiyat listesi (K-65) | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-49 | Peksimet Fırın (`bakery`, görünüm `kabuk`): Fırın; ekmeğin sıradaki çıkış saati ve kalan sayısı | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-50 | Sahanda (`breakfast`, görünüm `zeytin`): Bütün gün kahvaltı; kişi başı serpme | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-51 | Duble Burger (`burger`, görünüm `hardal`): Burger; köfte sayısı ve ekler seçenek gruplarında | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-52 | Şezlong (`beach_bar`, görünüm `kumsal`): Alkolsüz plaj barı; karekod şezlong numarasını bilir | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-53 | Revak Otel (`room_service`, görünüm `avlu`): Otel oda servisi; kahvaltı, gün boyu ve gece menüsü saate göre, karekod oda numarasını bilir | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
-| D-54 | Kökten (`plant_based`, görünüm `filiz`): Tamamı bitkisel mutfak; kendin kur kâsesi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-41 | Merdane Makarna (`pasta`, özel tema `merdane`): Taze makarna; kesim ve hamur ürünün içinde seçilir, kesime uyan sos hikâyede | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-42 | Hasat (`restaurant`, özel tema `hasat`): Mevsim lokantası; mevsimi geçen yemek soluk durur ve döneceği ayı yazar, tadım menüsü ayrı | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-43 | Yosun Sushi (`sushi`, özel tema `yosun`): Sushi tezgâhı; adet fiyatı, günlük kalan sayısı, ızgara yerleşimi | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-44 | Perde (`concept`, özel tema `perde`): Üç perdelik menü ve parolalı gizli liste "Kulis" | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-45 | Livar Balık (`fish`, özel tema `livar`): Balıkçı; kilo fiyatı, av mevsimi | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-46 | Makam Meyhanesi (`meyhane`, özel tema `makam`): Meyhane; tek ve paylaşmalık meze, alkollü içki yalnız fiyat listesi olarak (K-65) | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-47 | Kıvılcım Ocakbaşı (`ocakbasi`, özel tema `kivilcim`): Ocakbaşı; bir, bir buçuk ve duble porsiyon | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-48 | İmbik (`cocktail_bar`, özel tema `imbik`): Kokteyl barı; alkolsüz karışımlar önde, alkollüler yalnız fiyat listesi (K-65) | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-49 | Peksimet Fırın (`bakery`, özel tema `peksimet`): Fırın; ekmeğin sıradaki çıkış saati ve kalan sayısı | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-50 | Sahanda (`breakfast`, özel tema `sahanda`): Bütün gün kahvaltı; kişi başı serpme | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-51 | Duble Burger (`burger`, özel tema `duble`): Burger; köfte sayısı ve ekler seçenek gruplarında | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-52 | Şezlong (`beach_bar`, özel tema `sezlong`): Alkolsüz plaj barı; karekod şezlong numarasını bilir | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-53 | Revak Otel (`room_service`, özel tema `revak`): Otel oda servisi; kahvaltı, gün boyu ve gece menüsü saate göre, karekod oda numarasını bilir | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
+| D-54 | Kökten (`plant_based`, özel tema `kokten`): Tamamı bitkisel mutfak; kendin kur kâsesi | P2 · K-64, K-66 | M | P2 | ✅ | 390 + 1440 (menü, Keşfet, Bilgi) | `ornek-mekanlar.spec.ts`, `imza.spec.ts` + ortak mekân matrisi |
 
 **Kapsam izlenebilirliği:** Plan §5'teki her P0 / P1 özellik ve §6'daki her P0 ekran aşağıdaki dilimlerden birine bağlıdır. Faz 2 sonunda ve Faz 5 başında denetlenir; dilimsiz satır varsa yeni dilim açılır.
 
@@ -263,6 +264,9 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-30 | D-41…D-54 / 14 mekânın menüsü (390, 1440) ve Keşfet'i (390) | GK-01, GK-05, GK-08 | Her mekân kendi açılış fotoğrafı, zemin rengi ve başlık yazısıyla ayrılıyor; liste, kart ve ızgara yerleşimleri fotoğrafsız üründe de dolu; yatay taşma yok | ✅ |
 | 2026-12-30 | D-46 / Makam fiyat listesi, koyu takım 390 | GK-08 | Alkollü ürünler görselsiz ve açıklamasız: hacim, derece, marka, fiyat; 18 yaş notu yasal blokta | ✅ |
 | 2026-12-30 | D-52, D-53 / üst çubuk 390 | GK-13 | Sade'de "Şezlong 1" / "Oda 101" telefonda gizliydi; mekân adının altına ikinci satır olarak alındı | ✅ düzeltildi |
+| 2026-12-30 | K-66 / 14 örnek mekân, menü + Keşfet + Bilgi (390, 1440) | GK-01, GK-05, GK-11 | Önceki hâl: tek iskelet, on dört renk. Şimdi açılış, gezinme, liste ve başlık düzeni mekâna ait; on dört ekran yan yana konduğunda ikisi aynı düzende değil. Bilgi sayfaları aynı kalıpta kalmıştı: her temanın diliyle ayrıldı | ✅ düzeltildi |
+| 2026-12-30 | K-66 / üst çubuk 360 (İmbik, Sahanda, EN) | GK-13 | İngilizce bağlantı adları çubuğu 9–13 px taşırıyordu; telefonda iç boşluk azaltıldı | ✅ düzeltildi |
+| 2026-12-30 | K-66 / platform `/` (390, 1440) | GK-01, GK-11 | Tek telefon ve küçük kare ızgarası yerine on altı menü ilk ekranda başlıyor; telefonda yana kayan sıra | ✅ |
 
 ## Kalite kapısı raporu
 
@@ -376,3 +380,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-30 · D-41…D-54 · Hazır temanın üst çubuğu konum bilgisini ("Masa 3") dar ekranda gizliyordu; önceki test yalnız özel temayı (Rakım) denetlediği için görülmedi. Karekodla gelen misafir hep telefondadır: konumla ilgili her test hazır temada ve telefon genişliğinde de koşmalı.
 - 2026-12-30 · D-41…D-54 · On dört mekân yeni bileşen istemeden açıldı: fark, görünüm kaydından (renk, başlık yazısı, yerleşim) ve menü motorunun alanlarından (kilo, kalan sayısı, çıkış saati, mevsim, saat aralığı) geldi. İçerik yazımını kısa yardımcılara (`_yazim.ts`) almak tekrarı kaldırdı.
 - 2026-12-30 · D-41…D-54 · Mekân matrisi mekân sayısıyla çarpılarak büyür; CI'da e2e ve Lighthouse'u dörder parçaya bölmek denetimi eksiltmeden süreyi tuttu.
+- 2026-12-30 · K-66 · (1) Renk, yazı ve kart / liste seçimi bir siteyi ayırt ettirmez; ayırt ettiren iskelet ve misafirin ilk dokunuşudur. Yeni mekânın konsepti "ne renk" değil "misafir ilk neyi yapıyor" sorusuyla başlar; bütün mekânlar tek temas sayfasında yan yana görülmeden dilim kapanmaz. (2) Bir dokunuşta birkaç ürün ekleyen imza, `usePicks`'teki bir hatayı gösterdi: her ekleme eski listeden yazdığı için yalnız sonuncusu kalıyordu; liste artık yazmadan önce depodan okunur. (3) Satırın kendisini çeviren giriş hareketi satırın yüksekliğini de küçültüyor ve dokunma hedefi denetimini rastgele düşürüyor; hareket içteki öğeye verilir. (4) İki dilli çubuk İngilizcede daha uzun: 360 px denetimi iki dilde de koşar.

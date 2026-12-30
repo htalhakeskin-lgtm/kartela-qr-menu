@@ -1,0 +1,155 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Kareli örtü” — a blue gingham table seen from above; every dish is a round plate.
+ */
+:root {
+  --background: #fffdf6;
+  --surface: #e9f2fb;
+  --surface-muted: #d2e4f5;
+  --foreground: #16324e;
+  --muted-foreground: #45607a;
+  --border: #b7d0e7;
+  --primary: #1f5c9a;
+  --primary-foreground: #ffffff;
+  --accent: #1f5c9a;
+  --accent-foreground: #ffffff;
+  --sold-out: #45607a;
+  --focus: #16324e;
+  --radius-sm: 999px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  color-scheme: light;
+}
+
+/* Blue gingham, two crossing bands. */
+.sahanda-ortu {
+  background:
+    linear-gradient(90deg, rgb(31 92 154 / 0.42) 50%, transparent 50%) 0 0 / 3rem 3rem,
+    linear-gradient(rgb(31 92 154 / 0.42) 50%, transparent 50%) 0 0 / 3rem 3rem,
+    #ffffff;
+}
+.sahanda-sofra {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.sahanda-kisi {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.sahanda-kisi > span {
+  position: absolute;
+  inset-block-start: 1.5%;
+  inset-inline-start: 38%;
+  width: 24%;
+  height: 24%;
+  filter: drop-shadow(0 4px 0 rgb(22 50 78 / 0.25));
+}
+.sahanda-kisi[data-var] {
+  opacity: 1;
+}
+/* The copper pan with its two ears. */
+.sahanda-sahan {
+  position: absolute;
+  inset: 21%;
+  display: block;
+  border-radius: 999px;
+  background: #b4622e;
+  padding: 3%;
+  box-shadow:
+    inset 0 0 0 4px #d88f55,
+    0 8px 0 rgb(22 50 78 / 0.25);
+}
+.sahanda-sahan::before,
+.sahanda-sahan::after {
+  position: absolute;
+  inset-block-start: 38%;
+  z-index: -1;
+  width: 16%;
+  height: 24%;
+  border: 0.7rem solid #b4622e;
+  border-radius: 999px;
+  content: "";
+}
+.sahanda-sahan::before {
+  inset-inline-start: -10%;
+}
+.sahanda-sahan::after {
+  inset-inline-end: -10%;
+}
+.sahanda-tabak {
+  display: grid;
+  width: 100%;
+  max-width: 17rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0.6rem solid #ffffff;
+  border-radius: 999px;
+  background: var(--surface);
+  outline: 3px solid var(--primary);
+  outline-offset: -0.35rem;
+  box-shadow: 0 5px 0 var(--border);
+  transition: transform 180ms ease-out;
+}
+button:hover > .sahanda-tabak {
+  transform: rotate(-4deg);
+}
+/* Keşfet: the photo lies on the tablecloth. */
+.kt-kesfet h1 {
+  color: var(--primary);
+  font-size: clamp(3.5rem, 15vw, 7rem);
+  font-weight: 800;
+}
+.kt-hikaye figure {
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, rgb(31 92 154 / 0.42) 50%, transparent 50%) 0 0 / 2rem 2rem,
+    linear-gradient(rgb(31 92 154 / 0.42) 50%, transparent 50%) 0 0 / 2rem 2rem,
+    #ffffff;
+  padding: 1.5rem;
+}
+.kt-hikaye img {
+  border: 6px solid #ffffff;
+  border-radius: 20px;
+}
+.kt-hikaye h2 {
+  color: var(--primary);
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3.75rem, 18vw, 7rem);
+  line-height: 0.95;
+}
+.kt-bilgi > section h2 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--primary);
+}
+/* Napkins on the gingham. */
+.kt-bilgi > p + section,
+.kt-bilgi > section[aria-labelledby="iletisim"] {
+  border: 0.9rem solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-conic-gradient(#8fb3de 0 25%, #dbe8f6 0 50%) 0 0 / 1.2rem 1.2rem border-box;
+  padding: 1.25rem;
+}

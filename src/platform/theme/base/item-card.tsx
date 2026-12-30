@@ -164,9 +164,9 @@ export function BaseItemCard({ item, variant, venue, status, onOpen }: ItemCardP
     />
   );
   const footer = (
-    <span className="mt-auto flex items-baseline justify-between gap-2 pt-2">
+    <span className="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 pt-2">
       <AvailabilityNote status={status} venue={venue} />
-      <span className="ms-auto">{price}</span>
+      <span className="ms-auto min-w-0">{price}</span>
     </span>
   );
 

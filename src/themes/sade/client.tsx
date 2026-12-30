@@ -7,12 +7,12 @@ import { QuickMenu } from "@/platform/theme/base/quick-menu";
 import { baseSlots } from "@/platform/theme/base/slots";
 
 import { sadeLook } from "./looks";
-import { TezgahShowcase, tezgahSlots } from "./tezgah";
+import { tezgahSlots } from "./tezgah";
 
 /**
  * Sade's client entry (ADR-0003): the quick menu with the base slots, or with the look's own rows
- * when the venue's look asks for price columns, opened by its showcase picture (D-39, K-62). The layout comes from the look;
- * ?yerlesim= still overrides it for review.
+ * when the venue's look asks for price columns, opened by its counter (D-39, K-62, K-66). The layout comes from the
+ * look; ?yerlesim= still overrides it for review.
  */
 export function SadeQuickMenu({
   venue,
@@ -27,8 +27,8 @@ export function SadeQuickMenu({
   return (
     <QuickMenu
       venue={venue}
-      lead={lead ?? (config.showcase ? <TezgahShowcase venue={venue} /> : undefined)}
-      slots={config.priceColumns ? tezgahSlots : baseSlots}
+      lead={lead}
+      slots={config.counter ? tezgahSlots : baseSlots}
       layout={config.layout}
     />
   );

@@ -144,7 +144,7 @@ export function addThemeMeta(source: string, id: string): string {
   return source
     .replace(/(import sade from "\.\/sade\/meta";\n)/, `$1import ${name} from "./${id}/meta";\n`)
     .replace(
-      /= \{ ([^}]*) \};/,
+      /= \{\s*([^}]*?),?\s*\};/,
       (_, list: string) => `= { ${list.trim()}, ${name === id ? id : `${q(id)}: ${name}`} };`,
     );
 }

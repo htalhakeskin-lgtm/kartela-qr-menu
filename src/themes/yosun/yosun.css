@@ -1,0 +1,178 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Karanlık tezgâh” — a lit counter in a dark room; the paper order slip is the only bright thing.
+ */
+:root {
+  --background: #0e0f10;
+  --surface: #17191a;
+  --surface-muted: #232628;
+  --foreground: #f4efe6;
+  --muted-foreground: #aaa79f;
+  --border: #33383a;
+  --primary: #ff8f6b;
+  --primary-foreground: #2a0c03;
+  --accent: #ff8f6b;
+  --accent-foreground: #2a0c03;
+  --sold-out: #aaa79f;
+  --focus: #f4efe6;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --tema-baslik: var(--tema-yazi);
+  color-scheme: dark;
+}
+
+.yosun-mon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 5px solid #fffdf6;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.yosun-acilis {
+  display: flex;
+}
+/* Upright type, the way a sushi-ya writes on its wall. */
+.yosun-dikey {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding: 1rem 0.75rem;
+  color: var(--foreground);
+  font-size: clamp(1.75rem, 7vw, 4rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+}
+.yosun-alt {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding: 1rem;
+  background: var(--background);
+}
+.kt-bolum {
+  padding: 5rem 1rem 0;
+}
+.yosun-fis {
+  max-width: 40rem;
+  padding: 1.25rem 1rem 1.5rem;
+  --foreground: #16201c;
+  --muted-foreground: #4c564f;
+  --sold-out: #4c564f;
+  --focus: #16201c;
+  background: #fbf7ea;
+  color: #16201c;
+}
+@media (min-width: 40rem) {
+  .yosun-fis {
+    padding-inline: 2rem;
+  }
+}
+.yosun-fis li {
+  border-color: #b9b19b;
+}
+.yosun-sayi {
+  width: 1.75rem;
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-align: center;
+}
+/* Rolls travel past on a rail; the last card peeks, so the rail reads as scrollable. */
+.yosun-ray {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1rem;
+  overflow-x: auto;
+  padding-inline: 1rem;
+  scroll-snap-type: x mandatory;
+}
+.yosun-ray > li {
+  width: 15.5rem;
+  flex-shrink: 0;
+  scroll-margin-inline: 1rem;
+  scroll-snap-align: start;
+}
+.yosun-kesit {
+  display: grid;
+  place-items: center;
+  background: var(--surface-muted);
+}
+/* A roll seen end-on: seaweed, rice, filling. */
+.yosun-rulo {
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    #ff8f6b 0 16%,
+    #7fa650 16% 26%,
+    #fffdf6 26% 62%,
+    #1c2d27 62% 68%,
+    transparent 68%
+  );
+  outline: 1px solid #44504a;
+  outline-offset: -1.35rem;
+}
+.kt-kesfet h1,
+.kt-hikaye h2 {
+  font-weight: 200;
+}
+/* The page runs edge to edge; what follows the menu keeps the text margin. */
+main > #yasal,
+main > footer {
+  margin-inline: 1rem;
+}
+/* Keşfet: photos to the edge, text set in from a thin vertical line. */
+.kt-hikaye h2 {
+  font-size: clamp(2.75rem, 11vw, 4.5rem);
+  line-height: 1;
+}
+.kt-hikaye figure ~ div,
+.kt-hikaye > div:only-child {
+  margin-inline-start: 2.25rem;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 1.25rem;
+}
+@media (max-width: 47.99rem) {
+  .kt-hikaye figure {
+    margin-inline: -1rem;
+  }
+  .kt-hikaye img {
+    border-radius: 0;
+  }
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3.5rem, 17vw, 7rem);
+  line-height: 0.95;
+  font-weight: 200;
+}
+.kt-bilgi > section h2 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-weight: 300;
+}
+@media (min-width: 48rem) {
+  .kt-bilgi {
+    max-width: 60rem;
+  }
+  .kt-bilgi > section {
+    display: grid;
+    grid-template-columns: 1fr 24rem;
+  }
+  .kt-bilgi > section > :not(h2) {
+    grid-column: 2;
+  }
+}

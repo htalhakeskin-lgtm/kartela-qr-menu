@@ -53,7 +53,7 @@ export function ColourChoice({ locale }: { locale: Locale }) {
     [null, ui.colourAuto],
   ];
   return (
-    <div role="group" aria-label={ui.colour} className="flex items-center gap-1">
+    <div role="group" aria-label={ui.colour} className="kt-renk flex items-center gap-1">
       <span className="me-2 text-xs text-muted-foreground">{ui.colour}</span>
       {options.map(([choice, label]) => (
         <button

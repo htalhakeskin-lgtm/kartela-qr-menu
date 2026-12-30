@@ -46,10 +46,11 @@ Tek bir Next.js uygulaması, alan adına bakarak hangi mekânın hangi temayla a
 
 | Ölçü | Değer | Kaynak |
 |---|---|---|
-| Otomatik test | 471 birim + entegrasyon (62 dosya, gerçek PostgreSQL) · 748 uçtan uca (mobil + masaüstü) | Yerel ve CI çıktısı, 2026-12-11 |
+| Otomatik test | 691 birim + entegrasyon (63 dosya, gerçek PostgreSQL) · uçtan uca takım her mekânı 6 genişlikte dener | Yerel ve CI çıktısı, 2026-12-30 |
 | Lighthouse (mobil, 3 koşu ortancası) | Performans 0,92–0,97 · Erişilebilirlik 1,00 · İyi uygulamalar 1,00 · SEO: demo `noindex` dışında tam | 8 sayfa (platform, 3 mekân × menü + Keşfet), 2026-12-11 |
 | Kiracı tabloları | 31 tablo, hepsi RLS altında | `src/server/db/tenant/tables` |
 | Yeni mekân | Kepçe ≈ 2 saat (kodsuz yol ≈ 40 dk) | `docs/yeni-mekan.md`, 2026-12-10 |
+| Tasarım | 16 mekânın 16 ayrı iskeleti; menü başına ilk yük JS 214–218 KB (bütçe 227) | `pnpm olcum:js`, 2026-12-30 |
 | İçerik | 16 mekân (16 tür) · Kepçe 45 ürün × 3 dil · Rakım 29 ürün, 12 hikâye | Tohum çıktısı |
 | Geliştirme | 55 dikey dilim, 64 PR, 26 migration, 6 ADR | Depo |
 
@@ -57,21 +58,22 @@ Tek bir Next.js uygulaması, alan adına bakarak hangi mekânın hangi temayla a
 
 | Dosya | Başlık | Açıklama |
 |---|---|---|
-| `mockup/01-kapak.png` | Kartela | Platform tanıtımı masaüstünde; telefonda Kepçe'nin günün tenceresi, tam / yarım porsiyon sütunlarıyla. |
+| `mockup/01-kapak.png` | Kartela | Platform vitrini masaüstünde; telefonda Duble Burger'in kendin yığ açılışı. |
 | `mockup/02-rakim-uclu.png` | Rakım: menü, özelleştirici, akşam | Gündüz menüsü, kahve özelleştirici (fiyat seçimle değişir) ve akşamın "Gece defteri" takımı. |
-| `mockup/03-iki-mekan.png` | Aynı motor, iki mekân | Rakım ile Kepçe aynı altyapıdan; Kepçe Arapçada sağdan sola. |
-| `screenshot/01-rakim-menu-mobil.png` | Rakım hızlı menü | Öne çıkan ürün, demleme verisi (gram, ml, sıcaklık, süre) tek satırda. |
+| `mockup/03-uc-mekan.png` | Aynı motor, üç mekân | Plaj barının şemsiye haritası, ocakbaşının mangalı, balıkçının terazisi. |
+| `mockup/04-on-alti-mekan.png` | On altı mekân, on altı tasarım | Makarnacı, balıkçı, sinema temalı lokanta, plaj barı, otel oda servisi… Her birinin yerleşimi ve imza etkileşimi ayrı, motor aynı. |
+| `screenshot/01-rakim-menu-mobil.png` | Rakım hızlı menü | Çekirdekler yetiştikleri yüksekliğe göre bir kesitte; altında demleme verisi (gram, ml, sıcaklık, süre) tek satırda. |
 | `screenshot/02-rakim-ozellestirici-mobil.png` | Kahve özelleştirici | Tarif kartı: porsiyon, shot, süt; toplam canlı. |
 | `screenshot/03-rakim-kesfet-masaustu.png` | Keşfet | Kahvenin yolu: rakım, köken, demleme rehberi; hikâyeler ürünlere bağlı. |
 | `screenshot/05-rakim-aksam-mobil.png` | Akşam takımı | Aynı menü, saate göre koyu "Gece defteri". |
-| `screenshot/06-kepce-gunun-menusu-mobil.png` | Kepçe günün tenceresi | Hazır tema Sade'nin "tezgâh" görünümü: krem, lacivert, domates; iki fiyat sütunu. |
+| `screenshot/06-kepce-gunun-menusu-mobil.png` | Kepçe günün tenceresi | Gözlü çelik tepsi günün yemekleriyle dolar; tek dokunuşla Seçtiklerim'e eklenir. |
 | `screenshot/07-kepce-gunun-menusu-ar-mobil.png` | Arapça | Aynı ekran sağdan sola; sütunlar ve oklar yön değiştirir. |
 | `screenshot/09-panel-musaitlik-mobil.png` | Panel: müsaitlik | Servis sırasında tek dokunuş "Tükendi". |
 | `screenshot/10-panel-toplu-fiyat-masaustu.png` | Toplu fiyat | Yüzde ve yuvarlama; uygulamadan önce her fiyatın eskisi ve yenisi. |
 | `screenshot/11-qr-kartlari-masaustu.png` | QR kartları | Masa başına A6 kart, mekânın kendi görünümünde. |
 | `screenshot/12-kapi-onu-listesi-masaustu.png` | Kapı önü fiyat listesi | Mevzuatın istediği liste, yayındaki ürünlerden. |
 | `screenshot/13-panel-istatistik-masaustu.png` | İstatistik | Çerezsiz: gün-saat ısı haritası, QR'a göre okutma, en çok açılan ürünler. |
-| `screenshot/15-platform-masaustu.png` | Platform tanıtımı | Vaka çalışması ve bir isteğin yolu. |
+| `screenshot/15-platform-masaustu.png` | Platform tanıtımı | On altı mekânın canlı menüsü, vaka çalışması ve bir isteğin yolu. |
 
 ## LinkedIn
 
@@ -98,7 +100,7 @@ Tek bir Next.js uygulaması, alan adına bakarak hangi mekânın hangi temayla a
 
 **Hashtag önerileri:** #NextJS #TypeScript #PostgreSQL #WebGeliştirme #QRMenü #Erişilebilirlik
 
-**Carousel sırası:** 01-kapak → 03-iki-mekan → 02-rakim-uclu → 09 panel müsaitlik → 10 toplu fiyat → 13 istatistik → 11 QR kartları
+**Carousel sırası:** 01-kapak → 03-uc-mekan → 04-on-alti-mekan → 02-rakim-uclu → 09 panel müsaitlik → 10 toplu fiyat → 13 istatistik → 11 QR kartları
 
 ## Diğer metinler
 

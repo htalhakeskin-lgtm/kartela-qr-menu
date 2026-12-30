@@ -103,6 +103,11 @@ export function useVenueContext(knownCodes: readonly string[]): string | null {
   return code !== null && knownCodes.includes(code) ? code : null;
 }
 
+/** Writes ?b= when the guest names their own place (Şezlong's map, K-66). */
+export function setVenueContext(code: string | null): void {
+  replaceSearchParam("b", code);
+}
+
 // ── Search, configurator ────────────────────────────────────────────────────────────────────
 /** REQ-012: Turkish-aware instant search; `results` is null below the minimum length (P-07). */
 export function useMenuSearch(items: readonly ItemView[]) {
@@ -153,14 +158,16 @@ export function usePicks(venueSlug: string) {
     () => (raw === null ? [] : prunePicks(parseStoredPicks(raw), new Date())),
     [raw],
   );
+  // Written from what is stored now, not from this render: several picks can land in one tap.
+  const stored = () => prunePicks(parseStoredPicks(readStorage(key)), new Date());
   return {
     picks,
     count: picks.reduce((sum, pick) => sum + pick.qty, 0),
     add: (pick: Omit<StoredPick, "key" | "qty" | "addedAt">) => {
-      writeStorage(key, addPick(picks, pick, new Date()));
+      writeStorage(key, addPick(stored(), pick, new Date()));
     },
     changeQty: (pickKey: string, delta: number) => {
-      writeStorage(key, changeQty(picks, pickKey, delta));
+      writeStorage(key, changeQty(stored(), pickKey, delta));
     },
     clear: () => {
       writeStorage(key, []);

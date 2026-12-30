@@ -2,6 +2,7 @@ import { baseSlots, type QuickMenuSlots } from "@/platform/theme/base/slots";
 import { lazySlot } from "@/platform/theme/lazy-slot";
 
 import { RakimImageFallback, RakimItemCard } from "./item-card";
+import { RakimOpening } from "./opening";
 import { RakimPrice } from "./price";
 import { RakimShell } from "./shell";
 
@@ -15,6 +16,7 @@ export const rakimSlots: QuickMenuSlots = {
   Shell: RakimShell,
   ItemCard: RakimItemCard,
   Price: RakimPrice,
+  Opening: RakimOpening,
   ImageFallback: RakimImageFallback,
   // The panel and its recipe card load on first use, like the base sheets (D-12).
   ItemSheet: lazySlot(() => import("./item-sheet").then((m) => m.RakimItemSheet)),

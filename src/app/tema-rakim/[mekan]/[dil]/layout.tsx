@@ -38,7 +38,12 @@ export default async function RakimRootLayout({
 }) {
   const { dil } = await params;
   return (
-    <html lang={dil} dir={isRtl(dil) ? "rtl" : "ltr"} className={rakimFontClassName}>
+    <html
+      lang={dil}
+      suppressHydrationWarning
+      dir={isRtl(dil) ? "rtl" : "ltr"}
+      className={rakimFontClassName}
+    >
       <head>
         <PrePaint />
         <PageTransition />

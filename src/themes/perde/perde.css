@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Program dergisi” — a dark hall, one spotlight, dishes billed like a cast.
+ */
+:root {
+  --background: #12090b;
+  --surface: #1e0f12;
+  --surface-muted: #2e161b;
+  --foreground: #fbeedd;
+  --muted-foreground: #cbae9f;
+  --border: #4b2a30;
+  --primary: #f2c14e;
+  --primary-foreground: #241703;
+  --accent: #f2c14e;
+  --accent-foreground: #241703;
+  --sold-out: #cbae9f;
+  --focus: #fbeedd;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  color-scheme: dark;
+}
+
+.perde-ampul {
+  height: 10px;
+  background: radial-gradient(circle at 8px 5px, var(--primary) 0 2.5px, transparent 3px) 0 0 / 16px
+    10px repeat-x;
+}
+.perde-sahne {
+  height: 58svh;
+  min-height: 20rem;
+  max-height: 44rem;
+}
+.perde-kanat {
+  position: absolute;
+  inset-block: 0;
+  width: 51%;
+  background: repeating-linear-gradient(
+    90deg,
+    #4d050d 0,
+    #9c1220 1.1rem,
+    #c01c2c 1.7rem,
+    #7a0b17 2.6rem,
+    #4d050d 3.2rem
+  );
+  animation: perde-ac 1500ms 250ms cubic-bezier(0.6, 0, 0.15, 1) both;
+}
+.perde-sol {
+  inset-inline-start: 0;
+  --perde-yon: -1;
+}
+.perde-sag {
+  inset-inline-end: 0;
+  --perde-yon: 1;
+}
+/* The pelmet stays: scallops of the same cloth. */
+.perde-sacak {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3.25rem;
+  background: radial-gradient(
+      ellipse 50% 100% at 50% 0,
+      #a01322 0 88%,
+      #f2c14e 89% 96%,
+      transparent 97%
+    )
+    0 0 / 5rem 100%;
+}
+@keyframes perde-ac {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(calc(var(--perde-yon) * 86%));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perde-kanat {
+    animation: none;
+    transform: translateX(calc(var(--perde-yon) * 86%));
+  }
+}
+.kt-bolum {
+  padding-block: 4.5rem 1rem;
+}
+.kt-bolum + .kt-bolum {
+  border-top: 1px solid var(--border);
+}
+/* The interval: the house lights come up, so the third part is set on paper. */
+section[aria-labelledby^="menu-"] > .kt-bolum:nth-of-type(3) {
+  --background: #f5e6cd;
+  --foreground: #2a0d11;
+  --muted-foreground: #6a3a35;
+  --sold-out: #6a3a35;
+  --primary: #8f1220;
+  --border: #d8bd98;
+  --focus: #2a0d11;
+  margin-inline: -1rem;
+  padding: 4rem 1rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.perde-rol {
+  display: grid;
+  gap: 0.25rem;
+}
+.perde-nokta {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .perde-rol {
+    grid-template-columns: 1fr 5rem 1fr;
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+  .perde-nokta {
+    display: block;
+    border-bottom: 2px dotted var(--border);
+  }
+}
+.kt-kesfet h1,
+.kt-hikaye h2 {
+  color: var(--primary);
+}
+/* Keşfet: programme notes, centred under the picture. */
+.kt-kesfet h1,
+.kt-hikaye {
+  text-align: center;
+}
+.kt-hikaye {
+  display: block;
+}
+.kt-hikaye figure {
+  max-width: 36rem;
+  margin-inline: auto;
+  border-block: 0.6rem dotted var(--primary);
+  padding-block: 0.75rem;
+}
+.kt-hikaye img {
+  border-radius: 0;
+}
+.kt-hikaye div {
+  margin-inline: auto;
+}
+.kt-hikaye figure + div {
+  margin-top: 1.5rem;
+}
+.kt-hikaye h2 {
+  font-size: clamp(2.25rem, 9vw, 3.75rem);
+}
+.kt-hikaye ul {
+  justify-content: center;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3.5rem, 18vw, 7rem);
+  line-height: 0.95;
+  color: var(--primary);
+  text-align: center;
+}
+.kt-bilgi > section h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--primary);
+  text-align: center;
+}
+/* A torn ticket: dotted edges, everything on the centre line. */
+.kt-bilgi > h1 + p,
+.kt-bilgi > section[aria-labelledby="adres"] {
+  text-align: center;
+}
+.kt-bilgi > section {
+  border-top: 0.4rem dotted var(--primary);
+}

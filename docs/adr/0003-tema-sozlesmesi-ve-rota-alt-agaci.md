@@ -83,6 +83,9 @@ export type ExploreLayout = "akis" | "dergi" | "duraklar" | (string & {});
 /** Görünüm yuvaları. Temel (base) uygulamalar Sade'den gelir; tema yalnızca değiştirdiğini verir. */
 export interface ThemeSlots {
   Shell: ComponentType<ShellProps>;                 // üst çubuk, görünüm geçişi, dil, alt bilgi + SiteCredit
+  Opening: ComponentType<OpeningProps>;             // K-66: açılış ve temanın imza etkileşimi
+  MenuHeading: ComponentType<MenuHeadingProps>;     // K-66
+  ItemList: ComponentType<ItemListProps>;           // K-66: bir bölümün ürünleri; `MenuFrame` sayfanın iskelet sınıflarını verir
   CategoryBar: ComponentType<CategoryBarProps>;     // yapışkan; etkin bölümü izler
   SearchField: ComponentType<SearchFieldProps>;
   FilterPanel: ComponentType<FilterPanelProps>;     // diyet, alerjen dışlama, acılık, fiyat

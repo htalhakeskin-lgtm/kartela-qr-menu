@@ -26,7 +26,7 @@ import type { MenuStatus } from "../../menu/schedule";
 import { useMenuStats } from "../../menu/stats";
 import type { ItemView, MenuView, SectionView, VenueView } from "../../menu/view";
 import { isLockedMenu, itemIndex, menuVisibleIn } from "../../menu/view";
-import type { ItemCardVariant, QuickLayout } from "../contract";
+import type { ItemCardVariant, MenuFrame, QuickLayout } from "../contract";
 import { preloadSlots } from "../lazy-slot";
 import { Sheet } from "./sheet";
 import { localeHome, pageHref, useVenueBase } from "./shell";
@@ -148,15 +148,25 @@ function usePreloadedSheets(slots: QuickMenuSlots) {
   }, [slots]);
 }
 
+/** Phone: one column; desktop (plan §11.4): a 240 px sticky index left of a 720 px menu. */
+const BASE_FRAME: MenuFrame = {
+  container:
+    "mx-auto max-w-[45rem] px-4 lg:grid lg:max-w-[64rem] lg:grid-cols-[15rem_minmax(0,45rem)] lg:gap-12",
+  main: "pb-32",
+};
+
 export function QuickMenu({
   venue,
   slots,
+  frame = BASE_FRAME,
   layout: defaultLayout = "liste",
   photoTransition,
   lead,
 }: {
   venue: VenueView;
   slots: QuickMenuSlots;
+  /** A custom theme's own skeleton (K-66). */
+  frame?: MenuFrame;
   /** Above the menus: the password page's way back (SCR-006). */
   lead?: ReactNode;
   layout?: QuickLayout;
@@ -290,13 +300,26 @@ export function QuickMenu({
     />
   );
 
-  const list = (placed: { item: ItemView; featured: boolean }[]) => {
+  const list = (
+    placed: { item: ItemView; featured: boolean }[],
+    section: SectionView | null = null,
+  ) => {
     const visible = placed.filter(({ item }) => shown(item));
     // REQ-008: sold-out products go to the end of their section, still visible and marked.
     const ordered = [
       ...visible.filter(({ item }) => !statusOf(item)?.soldOut),
       ...visible.filter(({ item }) => statusOf(item)?.soldOut),
     ];
+    if (slots.ItemList) {
+      return ordered.length > 0 ? (
+        <slots.ItemList
+          entries={ordered.map((entry) => ({ ...entry, status: statusOf(entry.item) }))}
+          section={section}
+          venue={venue}
+          onOpenItem={openItem}
+        />
+      ) : null;
+    }
     const featured = ordered.filter((entry) => entry.featured);
     const rest = ordered.filter((entry) => !entry.featured);
     return (
@@ -339,9 +362,9 @@ export function QuickMenu({
     });
 
   const sectionBlock = (section: SectionView, level: 2 | 3) => (
-    <section key={section.id}>
+    <section key={section.id} className="kt-bolum">
       <slots.SectionHeader section={section} venue={venue} level={level} />
-      {list(placedIn(section))}
+      {list(placedIn(section), section)}
       {section.children.map((child) => sectionBlock(child, 3))}
     </section>
   );
@@ -371,13 +394,20 @@ export function QuickMenu({
     );
   };
 
-  const menuBlock = ({
-    menu,
-    status: menuStatus,
-  }: {
-    menu: MenuView;
-    status: MenuStatus | null;
-  }) => {
+  const menuBlock = (
+    { menu, status: menuStatus }: { menu: MenuView; status: MenuStatus | null },
+    index: number,
+  ) => {
+    const heading = slots.MenuHeading ? (
+      <slots.MenuHeading menu={menu} venue={venue} id={`menu-${menu.id}`} index={index} />
+    ) : (
+      <h2
+        id={`menu-${menu.id}`}
+        className="scroll-mt-32 pt-10 text-2xl font-semibold tracking-tight md:pt-16"
+      >
+        <T text={menu.name} page={venue.locale} />
+      </h2>
+    );
     const dimmed = menuStatus !== null && menuStatus.state !== "open";
     if (isLockedMenu(menu)) {
       // BR-GZL-001: the static page knows the name only; the content opens behind the password.
@@ -412,12 +442,7 @@ export function QuickMenu({
           data-menu-kind="daily"
           className={dimmed ? DIMMED : undefined}
         >
-          <h2
-            id={`menu-${menu.id}`}
-            className="scroll-mt-32 pt-10 text-2xl font-semibold tracking-tight md:pt-16"
-          >
-            <T text={menu.name} page={venue.locale} />
-          </h2>
+          {heading}
           {menuStatus ? <slots.MenuNotice menu={menu} status={menuStatus} venue={venue} /> : null}
           {today === null ? (
             dailyPlaceholder(menu)
@@ -440,12 +465,7 @@ export function QuickMenu({
         aria-labelledby={`menu-${menu.id}`}
         className={dimmed ? DIMMED : undefined}
       >
-        <h2
-          id={`menu-${menu.id}`}
-          className="scroll-mt-32 pt-10 text-2xl font-semibold tracking-tight md:pt-16"
-        >
-          <T text={menu.name} page={venue.locale} />
-        </h2>
+        {heading}
         {menuStatus ? <slots.MenuNotice menu={menu} status={menuStatus} venue={venue} /> : null}
         {menu.sections.map((section) => sectionBlock(section, 3))}
       </section>
@@ -490,17 +510,25 @@ export function QuickMenu({
         ) : null
       }
     >
-      {/* Phone: the category bar sticks under the top bar; desktop (plan §11.4): a 240 px sticky
-          index on the left, the menu in a 720 px column. */}
-      <div className="mx-auto max-w-[45rem] px-4 lg:grid lg:max-w-[64rem] lg:grid-cols-[15rem_minmax(0,45rem)] lg:gap-12">
+      {lead === undefined && slots.Opening ? (
+        <slots.Opening
+          venue={venue}
+          now={now}
+          place={place}
+          serving={serving ?? null}
+          statusOf={statusOf}
+          onOpenItem={openItem}
+        />
+      ) : null}
+      <div className={frame.container}>
         <slots.CategoryBar sections={categories} venue={venue} />
-        <main id="icerik" className="pb-32">
+        <main id="icerik" className={frame.main}>
           <h1 className="sr-only">
             {venue.name} · {ui.menu}
           </h1>
           {lead}
           {anyShown ? (
-            menus.map((entry) => menuBlock(entry))
+            menus.map((entry, index) => menuBlock(entry, index))
           ) : (
             <slots.EmptyState reason="filter" venue={venue} />
           )}
@@ -513,7 +541,7 @@ export function QuickMenu({
         aria-label={ui.menu}
         className="kt-bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background"
       >
-        <div className="mx-auto grid h-14 max-w-[45rem] grid-cols-4 lg:max-w-[64rem] lg:grid-cols-[15rem_repeat(4,minmax(0,11.25rem))] lg:gap-0 lg:px-4">
+        <div className="kt-dock mx-auto grid h-14 max-w-[45rem] grid-cols-4 lg:max-w-[64rem] lg:grid-cols-[15rem_repeat(4,minmax(0,11.25rem))] lg:gap-0 lg:px-4">
           <span className="hidden lg:block" aria-hidden="true" />
           {(
             [

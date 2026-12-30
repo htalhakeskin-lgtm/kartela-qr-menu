@@ -19,19 +19,10 @@ const FILES: Record<SadeLook["type"], { latin: string[]; arabic: string[] }> = {
   },
 };
 
-const DISPLAY: Record<NonNullable<SadeLook["display"]>, string> = {
-  fraunces: "fraunces-tr.woff2",
-  barlow: "barlow-condensed-tr.woff2",
-  bricolage: "bricolage-tr.woff2",
-  playfair: "playfair-tr.woff2",
-};
-
 /** The look's files for a page: the Arabic faces only on Arabic pages. */
 export function sadeFontFiles(look: SadeLook, locale: string): string[] {
   const files = FILES[look.type];
-  return [
-    ...files.latin,
-    ...(look.display ? [DISPLAY[look.display]] : []),
-    ...(locale === "ar" ? files.arabic : []),
-  ].map((file) => `${FONT_DIR}/${file}`);
+  return [...files.latin, ...(locale === "ar" ? files.arabic : [])].map(
+    (file) => `${FONT_DIR}/${file}`,
+  );
 }

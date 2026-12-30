@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "makam",
   name: "Makam Meyhanesi",
   kind: "meyhane",
-  theme: "sade",
+  theme: "makam",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["makam-kartela.vercel.app"],
   mode: "demo",
-  look: "cini",
 });

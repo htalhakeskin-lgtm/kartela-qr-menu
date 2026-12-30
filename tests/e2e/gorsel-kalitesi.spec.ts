@@ -55,6 +55,16 @@ async function openPage(browser: Browser, setup: (typeof SETUPS)[number], route:
       window.scrollTo(0, y);
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
+    // Rows that swipe sideways (the platform's venue row on phones) hold lazy images too.
+    for (const row of document.querySelectorAll("ul")) {
+      if (row.scrollWidth <= row.clientWidth || getComputedStyle(row).overflowX !== "auto")
+        continue;
+      row.scrollIntoView({ block: "center" });
+      for (let x = 0; x < row.scrollWidth; x += row.clientWidth) {
+        row.scrollTo(x, 0);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
     window.scrollTo(0, 0);
     await Promise.all([...document.images].map((img) => img.decode().catch(() => undefined)));
   });

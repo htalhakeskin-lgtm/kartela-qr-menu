@@ -23,10 +23,32 @@ const PHONE = { width: 960, height: 2077 } as const;
 
 const rakim = getVenue("rakim");
 const rakimUrl = rakim ? venueOrigin(rakim) : null;
-const kepce = getVenue("kepce");
-const kepceUrl = kepce ? venueOrigin(kepce) : null;
 
-const SHOWCASE = [
+/** Every venue, one per kind of place (K-66): slug, shot, kind, what only this menu does. */
+const VENUES = [
+  ["rakim", "rakim-gunduz", "Üçüncü dalga kahveci", "Çekirdekler yetiştiği yüksekliğe dizilir"],
+  ["merdane", "merdane", "Taze makarna", "Önce hamurun şekli seçilir, sosu yanına gelir"],
+  ["sezlong", "sezlong", "Plaj barı", "Koyun haritası; karekod şemsiyenizi bilir"],
+  ["kivilcim", "kivilcim", "Ocakbaşı", "Şişler mangalda; bir ya da bir buçuk porsiyon"],
+  ["duble", "duble", "Burger", "Burger kat kat kurulur, fiyatı anında yazar"],
+  ["yosun", "yosun", "Sushi", "Tezgâhtan seçilir, sipariş fişi kendini doldurur"],
+  ["sahanda", "sahanda", "Kahvaltı", "Sofra kişi sayısına göre donanır"],
+  ["perde", "perde", "Konsept restoran", "Yemek üç perdede; parolalı bir liste de var"],
+  ["livar", "livar", "Balıkçı", "Balığın gramını seçin, tutarı terazide görün"],
+  ["revak", "revak", "Otel oda servisi", "Kemerlerin ardındaki gök otelin saatini gösterir"],
+  ["kepce", "kepce-tezgah", "Esnaf lokantası", "Günün tencereleri tepsiye dizilir"],
+  ["makam", "makam", "Meyhane", "Mezeler bakır tepside, masa büyüdükçe çoğalır"],
+  ["peksimet", "peksimet", "Fırın", "Ekmeğin çıkış saati kalkış panosunda"],
+  ["imbik", "imbik", "Kokteyl barı", "Karışımlar tat haritasında aranır"],
+  ["hasat", "hasat", "Mevsim restoranı", "Mevsim takvimi neyin olduğunu ay ay söyler"],
+  ["kokten", "kokten", "Bitkisel mutfak", "Kâse yapraktan toprağa kat kat kurulur"],
+].flatMap(([slug = "", image = "", kind = "", text = ""]) => {
+  const venue = getVenue(slug);
+  return venue ? [{ slug, image, kind, text, name: venue.name, href: venueOrigin(venue) }] : [];
+});
+
+/** Two more pages of one venue: the design holds past the first screen. */
+const INSIDE = [
   {
     image: "rakim-aksam",
     alt: "Rakım'ın menüsü akşam takımında: koyu zeminde espresso bölümü, ürün adları, fiyatlar ve küçük fotoğraflar",
@@ -41,35 +63,7 @@ const SHOWCASE = [
     text: "Menünün yanında mekânın kendi anlattıkları: çekirdeğin yolu, demleme rehberleri. Hikâyeler ürünlere bağlanır.",
     href: rakimUrl ? `${rakimUrl}/kesfet` : null,
   },
-  {
-    image: "kepce-tezgah",
-    alt: "Kepçe Esnaf Lokantası'nın menüsü hazır tema Sade'nin tezgâh görünümünde: krem zeminde günün tencereleri, tam ve yarım porsiyon fiyatı iki sütunda",
-    title: "Kepçe · hazır tema Sade",
-    text: "Özel tasarımı olmayan mekân hazır temadan bir görünüm seçer: renkler, yazı tipi, yerleşim. Kepçe'de günün tencereleri ve yarım porsiyon iki fiyat sütununda.",
-    href: kepceUrl,
-  },
 ] as const;
-
-/** The other sample venues (D-41…D-54), one per kind of place: slug, kind, what the menu does there. */
-const SAMPLES = [
-  ["merdane", "Taze makarna", "Sos menüden, kesim ürünün içinden"],
-  ["hasat", "Restoran", "Mevsimi geçen yemek döneceği ayı yazar"],
-  ["yosun", "Sushi", "Adet fiyatı ve günlük kalan sayısı"],
-  ["perde", "Konsept restoran", "Üç perdelik menü ve parolalı gizli liste"],
-  ["livar", "Balıkçı", "Kiloyla fiyat, av mevsimi"],
-  ["makam", "Meyhane", "Tek ve paylaşmalık meze"],
-  ["kivilcim", "Ocakbaşı", "Bir, bir buçuk ve duble porsiyon"],
-  ["imbik", "Kokteyl barı", "Alkolsüz karışımlar önde"],
-  ["peksimet", "Fırın", "Ekmeğin sıradaki çıkış saati"],
-  ["sahanda", "Kahvaltı", "Kişi başı serpme ve sahanlar"],
-  ["duble", "Burger", "Köfte sayısı ve ekler seçilir"],
-  ["sezlong", "Plaj barı", "Karekod şezlong numarasını bilir"],
-  ["revak", "Otel oda servisi", "Kahvaltı, gün boyu ve gece menüsü"],
-  ["kokten", "Bitkisel mutfak", "Kâsenizi kendiniz kurarsınız"],
-].flatMap(([slug = "", kind = "", text = ""]) => {
-  const venue = getVenue(slug);
-  return venue ? [{ slug, kind, text, name: venue.name, href: venueOrigin(venue) }] : [];
-});
 
 const CASE = [
   {
@@ -78,7 +72,7 @@ const CASE = [
   },
   {
     term: "Yaklaşım",
-    text: "Tek menü motoru, tema sözleşmesi ve kiracı yalıtımı. Her mekân kendi alan adında, kendi yazı tipi ve renkleriyle açılır; menü verisi, fiyat listeleri ve istatistik aynı kaynaktan gelir.",
+    text: "Tek menü motoru, tema sözleşmesi ve kiracı yalıtımı. Her mekân kendi alan adında, kendi yerleşimi, yazı tipi ve imza etkileşimiyle açılır; menü verisi, fiyat listeleri ve istatistik aynı kaynaktan gelir.",
   },
   {
     term: "Sonuç",
@@ -87,7 +81,7 @@ const CASE = [
 ] as const;
 
 const FACTS = [
-  ["16 tür", "kahveciden otel oda servisine, tek motor"],
+  ["16 tasarım", "kahveciden otel oda servisine, tek motor"],
   ["227 KB", "mekân sayfası başına ilk yük JS bütçesi"],
   ["3 dil", "Türkçe, İngilizce, Arapça (sağdan sola)"],
   ["Çerezsiz", "istatistik: okutma, aranan ama bulunamayan"],
@@ -119,76 +113,85 @@ const FLOW = [
 export default function PlatformHome() {
   return (
     <main>
-      {/* Phone: title, then the dominant image in the first screen, then the text (GK-01). */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-16 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:pt-16">
-        <div className="contents lg:block">
-          <div>
-            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">
-              kafe · restoran · bar
-            </p>
-            <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
-              Her mekâna kendi menüsü, tek altyapıdan.
-            </h1>
-          </div>
-          <div className="order-last lg:mt-6">
-            <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
-              {platformDefaults.description}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {rakimUrl ? (
-                <a
-                  href={rakimUrl}
-                  className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground"
-                >
-                  Rakım&apos;ın menüsünü açın
-                </a>
-              ) : null}
-              <Link
-                href="/panel/giris"
-                className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+      {/* Phone: title, then the venues' own screens to swipe through, then the text (GK-01). */}
+      <section className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 pt-8 pb-16 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-y-14 lg:pt-16">
+        <h1 className="px-4 text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:px-0 md:text-6xl">
+          Her mekâna kendi menüsü, tek altyapıdan.
+        </h1>
+        <div className="order-last px-4 md:px-0 lg:order-none">
+          <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
+            {platformDefaults.description} Aşağıdaki on altı mekân kurgusal, menüleri canlı.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {rakimUrl ? (
+              <a
+                href={rakimUrl}
+                className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground"
               >
-                Panel demosuna girin
-              </Link>
-            </div>
+                Rakım&apos;ın menüsünü açın
+              </a>
+            ) : null}
+            <Link
+              href="/panel/giris"
+              className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+            >
+              Panel demosuna girin
+            </Link>
           </div>
         </div>
-        <figure className="mx-auto w-full max-w-[17rem] sm:max-w-[19rem] lg:max-w-[21rem]">
-          <div className="overflow-hidden rounded-[2rem] border-[6px] border-foreground bg-foreground">
-            <Image
-              src={shot("rakim-gunduz")}
-              width={PHONE.width}
-              height={PHONE.height}
-              priority
-              sizes="(min-width: 1024px) 324px, (min-width: 640px) 292px, 260px"
-              alt="Rakım'ın telefonda açılan menüsü: öne çıkan V60 fotoğrafı, ürün adları ve fiyatlar"
-              className="aspect-[390/700] w-full object-cover object-top"
-            />
-          </div>
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-            Rakım, gündüz: masadaki QR&apos;dan açılan menü
-          </figcaption>
-        </figure>
+        <ul
+          aria-label="Mekânlar"
+          className="flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-14 md:overflow-visible md:px-0 lg:col-span-2 lg:grid-cols-4"
+        >
+          {VENUES.map((venue, index) => (
+            <li key={venue.slug} className="w-[74vw] max-w-[19rem] shrink-0 snap-start md:w-auto">
+              <a href={venue.href} className="group block">
+                <span className="block overflow-hidden rounded-[1.75rem] border-[5px] border-foreground bg-foreground">
+                  <Image
+                    src={shot(venue.image)}
+                    width={PHONE.width}
+                    height={PHONE.height}
+                    priority={index === 0}
+                    sizes="(min-width: 1024px) 254px, (min-width: 768px) 30vw, 74vw"
+                    alt={`${venue.name} menüsünün telefondaki ilk ekranı`}
+                    className="aspect-[390/660] w-full object-cover object-top"
+                  />
+                </span>
+                <span className="mt-4 flex items-baseline justify-between gap-3">
+                  <h2 className="text-xl font-semibold underline-offset-4 group-hover:underline">
+                    {venue.name}
+                  </h2>
+                  <span className="text-end text-sm text-muted-foreground">{venue.kind}</span>
+                </span>
+                <span className="mt-1 block leading-snug">{venue.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section aria-labelledby="vitrin" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
-          <h2 id="vitrin" className="text-2xl font-semibold tracking-tight md:text-3xl">
-            Aynı motor, ayrı mekânlar
-          </h2>
-          <p className="mt-3 max-w-[40rem] leading-relaxed text-muted-foreground">
-            Menü, fiyat, seçenek ve müsaitlik kuralları ortak; görünüm her mekânın kendisine ait.
-          </p>
-          <ul className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-            {SHOWCASE.map((entry) => (
+      <section aria-labelledby="icerisi" className="border-t border-border">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <h2 id="icerisi" className="text-2xl font-semibold tracking-tight md:text-3xl">
+              Tasarım ilk ekranda bitmez
+            </h2>
+            <p className="mt-3 max-w-[30rem] leading-relaxed text-muted-foreground">
+              Menü, fiyat, seçenek ve müsaitlik kuralları ortak. Yerleşim, yazı, gezinme ve imza
+              etkileşimi her mekânın kendisine ait; bir temanın kodu başka mekânın sayfasına inmez.
+            </p>
+          </div>
+          <ul className="grid gap-12 sm:grid-cols-2 lg:gap-10">
+            {INSIDE.map((entry) => (
               <li key={entry.image} className="flex flex-col">
-                <div className="mx-auto w-full max-w-[17rem] overflow-hidden rounded-[1.75rem] border-[5px] border-foreground bg-foreground">
+                <div className="w-full max-w-[19rem] overflow-hidden rounded-[1.75rem] border-[5px] border-foreground bg-foreground">
                   <Image
                     src={shot(entry.image)}
                     width={PHONE.width}
                     height={PHONE.height}
-                    sizes="(min-width: 640px) 272px, 260px"
+                    sizes="304px"
                     alt={entry.alt}
-                    className="aspect-[390/640] w-full object-cover object-top"
+                    className="aspect-[390/660] w-full object-cover object-top"
                   />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold">{entry.title}</h3>
@@ -201,43 +204,6 @@ export default function PlatformHome() {
                     Canlı sayfayı açın
                   </a>
                 ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="ornekler" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
-          <h2 id="ornekler" className="text-2xl font-semibold tracking-tight md:text-3xl">
-            On dört mekân türü daha
-          </h2>
-          <p className="mt-3 max-w-[40rem] leading-relaxed text-muted-foreground">
-            Balıkçı kiloyla satar, fırın çıkış saatini yazar, otel menüyü saate göre açar. Her biri
-            canlı; hepsi kurgusal.
-          </p>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
-            {SAMPLES.map((venue) => (
-              <li key={venue.slug}>
-                <a href={venue.href} className="group block">
-                  <span className="block overflow-hidden rounded-2xl border-4 border-foreground bg-foreground">
-                    <Image
-                      src={shot(venue.slug)}
-                      width={PHONE.width}
-                      height={PHONE.height}
-                      sizes="(min-width: 1024px) 206px, (min-width: 640px) 30vw, 45vw"
-                      alt=""
-                      className="aspect-[390/600] w-full object-cover object-top"
-                    />
-                  </span>
-                  <h3 className="mt-3 font-semibold underline-offset-4 group-hover:underline">
-                    {venue.name}
-                  </h3>
-                  <span className="mt-0.5 block text-sm font-medium">{venue.kind}</span>
-                  <span className="mt-1 block text-sm leading-snug text-muted-foreground">
-                    {venue.text}
-                  </span>
-                </a>
               </li>
             ))}
           </ul>

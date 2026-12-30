@@ -135,6 +135,40 @@ export type ImageFallbackProps = { item: ItemView; venue: VenueView };
 /** The products of one list layout block, in order (a caption over price columns, D-39). */
 export type ListCaptionProps = { items: ItemView[]; venue: VenueView };
 
+/**
+ * The page's opening (K-66): a custom theme's first screen and signature, above the menus at the
+ * page's full width. The clock is null until hydration, as everywhere (ADR-0005).
+ */
+export type OpeningProps = {
+  venue: VenueView;
+  now: Date | null;
+  /** "Masa 3" / "Oda 101" from the scanned code. */
+  place: string | null;
+  /** The menu being served now; null before hydration or when closed. */
+  serving: MenuView | null;
+  statusOf: (item: ItemView) => AvailabilityStatus | null;
+  onOpenItem: (item: ItemView) => void;
+};
+export type ListEntry = { item: ItemView; featured: boolean; status: AvailabilityStatus | null };
+/** One section's products, in display order (sold out last): a theme draws the whole list. */
+export type ItemListProps = {
+  entries: ListEntry[];
+  /** Null for the menu of the day. */
+  section: SectionView | null;
+  venue: VenueView;
+  onOpenItem: (item: ItemView) => void;
+};
+export type MenuHeadingProps = {
+  menu: MenuView;
+  venue: VenueView;
+  /** Goes on the <h2>: the menu's section is labelled by it. */
+  id: string;
+  /** Position among the menus on the page. */
+  index: number;
+};
+/** Class names of the quick menu's skeleton: the page grid and its main column (K-66). */
+export type MenuFrame = { container: string; main: string };
+
 /** View slots: Sade provides the base implementation of each; a theme overrides some. */
 export interface ThemeSlots {
   Shell: ComponentType<ShellProps>;
@@ -155,6 +189,10 @@ export interface ThemeSlots {
   ImageFallback: ComponentType<ImageFallbackProps>;
   /** Optional: a caption over each list block of the "liste" layout (Sade tezgah: Tam / Yarım). */
   ListCaption?: ComponentType<ListCaptionProps>;
+  /** Optional (K-66): the first screen, the product list and the menu heading of a custom theme. */
+  Opening?: ComponentType<OpeningProps>;
+  ItemList?: ComponentType<ItemListProps>;
+  MenuHeading?: ComponentType<MenuHeadingProps>;
 }
 
 /** The light half of a theme module: no components, safe to import anywhere (venue files, tests). */

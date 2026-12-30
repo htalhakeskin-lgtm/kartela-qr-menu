@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "kokten",
   name: "Kökten",
   kind: "plant_based",
-  theme: "sade",
+  theme: "kokten",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["kokten-kartela.vercel.app"],
   mode: "demo",
-  look: "filiz",
 });

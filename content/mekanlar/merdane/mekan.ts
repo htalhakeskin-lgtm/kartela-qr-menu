@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "merdane",
   name: "Merdane Makarna",
   kind: "pasta",
-  theme: "sade",
+  theme: "merdane",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["merdane-kartela.vercel.app"],
   mode: "demo",
-  look: "hamur",
 });

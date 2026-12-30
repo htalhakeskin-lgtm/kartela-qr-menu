@@ -1,0 +1,139 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Makarna paketi” — one ink on flour paper, like the box on the shelf: tomato red for everything.
+ */
+:root {
+  --background: #fff6e6;
+  --surface: #ffecc9;
+  --surface-muted: #fbdfae;
+  --foreground: #74120e;
+  --muted-foreground: #8a3427;
+  --border: #e8b89c;
+  --primary: #c01f17;
+  --primary-foreground: #ffffff;
+  --accent: #c01f17;
+  --accent-foreground: #ffffff;
+  --sold-out: #8a3427;
+  --focus: #74120e;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  color-scheme: light;
+}
+
+.merdane-kapak {
+  border-bottom: 5px double var(--primary);
+}
+/* The baker's stamp on the photo; the one tilted thing on the page. */
+.merdane-damga {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  display: flex;
+  width: 7.5rem;
+  height: 7.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  outline: 2px solid var(--primary-foreground);
+  outline-offset: -8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.8125rem;
+  transform: rotate(-9deg);
+}
+.merdane-kesim + .merdane-kesim {
+  border-inline-start: 2px solid var(--primary);
+}
+.kt-bolum {
+  margin-top: 4rem;
+  border: 2px solid var(--primary);
+  padding: 0 1rem 2rem;
+}
+@media (min-width: 48rem) {
+  .kt-bolum {
+    padding: 0 3rem 3rem;
+  }
+}
+/* The title sits on the frame's top edge, like the label on a packet. */
+.merdane-baslik {
+  width: fit-content;
+  max-width: 92%;
+  margin: -1.15rem auto 0;
+  padding-inline: 1rem;
+  background: var(--background);
+  color: var(--primary);
+  text-align: center;
+}
+.merdane-noktali {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--primary);
+}
+/* The packet's window: the pasta shows through a round cut-out. */
+.merdane-pencere {
+  width: min(100%, 24rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+.kt-kesfet h1,
+.kt-hikaye h2 {
+  color: var(--primary);
+}
+.kt-hikaye img {
+  border: 2px solid var(--primary);
+}
+/* Keşfet: the photo is a plate, the text a label under it. */
+.kt-hikaye {
+  text-align: center;
+}
+.kt-hikaye figure {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.kt-hikaye img {
+  aspect-ratio: 1;
+  border-radius: 999px;
+  padding: 0.4rem;
+}
+.kt-hikaye h2 {
+  font-size: 2.5rem;
+  line-height: 1.05;
+}
+.kt-hikaye ul {
+  justify-content: center;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(4rem, 20vw, 8rem);
+  line-height: 0.95;
+  text-align: center;
+}
+.kt-bilgi > section h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.kt-bilgi > h1 + p,
+.kt-bilgi > section[aria-labelledby="adres"] {
+  text-align: center;
+}
+.kt-bilgi > section {
+  border-top: 3px double var(--primary);
+}

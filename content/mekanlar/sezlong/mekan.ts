@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "sezlong",
   name: "Şezlong",
   kind: "beach_bar",
-  theme: "sade",
+  theme: "sezlong",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["sezlong-kartela.vercel.app"],
   mode: "demo",
-  look: "kumsal",
 });

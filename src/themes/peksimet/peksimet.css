@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Çıkış tahtası” — kraft paper, a stamp face and the oven's departure board.
+ */
+:root {
+  --background: #d9ba8f;
+  --surface: #f7ecd9;
+  --surface-muted: #caa97a;
+  --foreground: #23150a;
+  --muted-foreground: #4b3218;
+  --border: #a78659;
+  --primary: #23150a;
+  --primary-foreground: #f7ecd9;
+  --accent: #7c1a0e;
+  --accent-foreground: #ffffff;
+  --sold-out: #4b3218;
+  --focus: #23150a;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  color-scheme: light;
+}
+
+.peksimet-kese {
+  background: var(--foreground);
+  color: var(--background);
+}
+.peksimet-kese::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  height: 0.5rem;
+  background:
+    linear-gradient(135deg, var(--foreground) 50%, transparent 50.5%) 0 0 / 0.75rem 0.5rem,
+    linear-gradient(225deg, var(--foreground) 50%, transparent 50.5%) 0 0 / 0.75rem 0.5rem;
+  content: "";
+}
+.peksimet-kese :focus-visible {
+  outline-color: var(--background);
+}
+.peksimet-tahta {
+  --focus: #ffcf70;
+  padding: 1rem;
+  background: #1c140e;
+  color: #ffdf9e;
+}
+@media (min-width: 48rem) {
+  .peksimet-tahta {
+    padding: 1.75rem;
+  }
+}
+.peksimet-tahta li {
+  border-top: 1px solid #4a3a2c;
+  transform-origin: top;
+}
+.peksimet-tahta li[data-siradaki] {
+  background: #ffcf70;
+  color: #1c140e;
+}
+.peksimet-satir {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+}
+/* Split-flap digits: a hairline across the middle of the flap. */
+.peksimet-yaprak {
+  padding: 0.2rem 0.35rem;
+  background:
+    linear-gradient(#0c0805 0 0) 0 50% / 100% 1px no-repeat,
+    #33271c;
+  color: #ffdf9e;
+  font-size: 1.125rem;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The flap turns inside its row, so the row keeps its full touch height throughout. */
+  .peksimet-tahta li > * > * {
+    animation: peksimet-cevir 320ms ease-out both;
+    animation-delay: inherit;
+  }
+}
+@keyframes peksimet-cevir {
+  from {
+    transform: perspective(30rem) rotateX(-85deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.peksimet-etiket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0.75rem 0.75rem;
+  background: var(--surface);
+}
+/* The hole the string goes through. */
+.peksimet-etiket::before {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  content: "";
+  transform: translateX(-50%);
+}
+/* Keşfet: a paper label with its hole. */
+.kt-kesfet h1 {
+  font-size: clamp(3rem, 14vw, 7rem);
+}
+.kt-kesfet > div {
+  border: 0;
+}
+.kt-hikaye {
+  position: relative;
+  margin-top: 1.5rem;
+  border: 0;
+  background: var(--surface);
+  padding: 3.25rem 1rem 1.5rem;
+}
+.kt-hikaye::before {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  content: "";
+  transform: translateX(-50%);
+}
+.kt-hikaye h2 {
+  font-size: 2.25rem;
+  line-height: 1.05;
+}
+@media (min-width: 48rem) {
+  .kt-hikaye {
+    padding: 4rem 2.5rem 2.5rem;
+  }
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3.25rem, 17vw, 7rem);
+  line-height: 0.95;
+}
+.kt-bilgi > section h2 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+/* Shelf labels again; the hours hang on the oven's dark board. */
+.kt-bilgi > section {
+  margin-top: 1.25rem;
+  border: 0;
+  background: var(--surface);
+  padding: 1.5rem 1rem;
+}
+.kt-bilgi > section[aria-labelledby="saatler"] {
+  --foreground: #f7ead3;
+  --muted-foreground: #e3cda9;
+  --border: #6d4d33;
+  background: #24170f;
+  color: var(--foreground);
+}

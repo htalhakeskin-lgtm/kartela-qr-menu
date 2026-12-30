@@ -11,13 +11,6 @@ import { SADE_LOOKS } from "../src/themes/sade/looks";
 const FILE = "src/themes/sade/sade.css";
 const START = "/* gorunumler:basla (pnpm sade:gorunum) */";
 const END = "/* gorunumler:bitir */";
-const FAMILY = {
-  fraunces: "Sade Fraunces",
-  barlow: "Sade Barlow",
-  bricolage: "Sade Bricolage",
-  playfair: "Sade Playfair",
-} as const;
-
 const css = (name: string) => `--${name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 const colours = (set: LookColors["light"], indent = "  ") =>
   Object.entries(set)
@@ -25,16 +18,10 @@ const colours = (set: LookColors["light"], indent = "  ") =>
     .join("\n");
 
 const blocks = Object.entries(SADE_LOOK_COLORS).map(([name, look]) => {
-  const { type, display } = SADE_LOOKS[name as keyof typeof SADE_LOOKS] as {
-    type: string;
-    display?: keyof typeof FAMILY;
-  };
+  const { type } = SADE_LOOKS[name as keyof typeof SADE_LOOKS];
   const root = `:root[data-gorunum="${name}"]`;
   const [sm, md, lg, xl] = look.radius;
-  const faces = [
-    ...(type === "plex" ? [`  --sade-font: "Sade Plex";`] : []),
-    ...(display ? [`  --sade-baslik: "${FAMILY[display]}";`] : []),
-  ];
+  const faces = [...(type === "plex" ? [`  --sade-font: "Sade Plex";`] : [])];
   return `${root} {
 ${[...faces, `  --radius-sm: ${sm};`, `  --radius-md: ${md};`, `  --radius-lg: ${lg};`, `  --radius-xl: ${xl};`].join("\n")}
 ${colours(look.light)}

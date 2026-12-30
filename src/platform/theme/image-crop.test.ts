@@ -22,6 +22,13 @@ describe("croppedImage", () => {
     });
   });
 
+  it("cuts a landscape photo for a portrait frame when both directions are asked for", () => {
+    const wide = { src: unsplash, width: 6000, height: 4000, focalX: 40, focalY: 50 };
+    const result = croppedImage(wide, [4, 5], true);
+    expect(result).toMatchObject({ width: 3200, height: 4000 });
+    expect(new URL(result.src).searchParams.get("ar")).toBe("4:5");
+  });
+
   it("leaves a source already wider than the ratio, and uploads, alone", () => {
     const wide = { src: unsplash, width: 5616, height: 3744, focalX: 50, focalY: 50 };
     expect(croppedImage(wide, [4, 3])).toEqual({ src: unsplash, width: 5616, height: 3744 });

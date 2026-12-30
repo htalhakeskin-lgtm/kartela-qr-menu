@@ -1,0 +1,47 @@
+/*
+ * What every custom theme's stylesheet shares (K-66): the token names Tailwind reads and the page
+ * defaults. The theme declares the values, --tema-yazi and --tema-baslik.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sold-out: var(--sold-out);
+  --font-sans: var(--tema-yazi), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--tema-baslik), var(--tema-yazi), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    /* A display face with one weight is shown as drawn, never thickened by the browser. */
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* One designed light per theme: the light / dark choice has nothing to switch. */
+.kt-renk {
+  display: none;
+}
