@@ -1,0 +1,362 @@
+@import "../../platform/theme/home/home.css";
+
+/* Revak's site: an arcade (plan §11.10). Every opening on the page is the same arch at a new size. */
+.rv-ana {
+  --cizgi: var(--border);
+  --alan-cizgi: var(--muted-foreground);
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+  }
+  h3 {
+    font-size: 2.125rem;
+  }
+}
+.rv-kemer {
+  display: block;
+  overflow: hidden;
+  border-radius: 50vw 50vw 0 0;
+}
+.rv-kapak {
+  overflow: hidden;
+  padding: 2rem 1rem 0;
+  text-align: center;
+
+  h1 {
+    font-size: clamp(3.25rem, 8.6vw, 9rem);
+    line-height: 0.92;
+  }
+  > p {
+    max-width: 44ch;
+    margin: 1.25rem auto 0;
+    font-size: 1.125rem;
+  }
+}
+.rv-kapak-kemer {
+  width: min(84vw, 26rem);
+  height: 50svh;
+  margin: 1.5rem auto 0;
+}
+.rv-tarih {
+  margin: 2rem 1rem 0;
+  padding: 1.5rem 1.25rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  --alan-zemin: var(--background);
+  --alan-cizgi: var(--background);
+  --dugme-zemin: var(--background);
+  --dugme-yazi: var(--primary);
+
+  input,
+  select {
+    color: var(--foreground) !important;
+  }
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: 2.25rem;
+  }
+}
+.rv-odalar {
+  padding: clamp(4rem, 9vw, 8rem) 1rem;
+
+  ul {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+  .rv-kemer {
+    aspect-ratio: 3 / 4;
+  }
+  h3 {
+    margin-top: 1.25rem;
+  }
+  h3 + p {
+    margin: 0.35rem 0;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  > p {
+    max-width: 60ch;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 1.125rem;
+  }
+}
+.rv-avlu {
+  background: var(--surface-muted);
+
+  > div {
+    padding: 2rem 1rem 3rem;
+  }
+  p {
+    max-width: 46ch;
+    margin: 1.25rem 0 1.75rem;
+    font-size: 1.125rem;
+  }
+}
+.rv-avlu-foto {
+  aspect-ratio: 4 / 5;
+}
+.rv-aksam {
+  width: 60%;
+  margin-left: auto;
+  aspect-ratio: 3 / 4;
+}
+.rv-tepsi {
+  display: grid;
+  padding: clamp(4rem, 9vw, 8rem) 0;
+
+  > div {
+    padding: 0 1rem 2rem;
+  }
+  p {
+    max-width: 46ch;
+    margin: 1rem 0 1.25rem;
+    font-size: 1.125rem;
+  }
+  a {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .tabular-nums {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+}
+.rv-tepsi-foto {
+  aspect-ratio: 4 / 3;
+}
+.rv-hamam {
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  > div {
+    padding: 2rem 1rem 3.5rem;
+  }
+  p {
+    max-width: 44ch;
+    margin: 1rem 0;
+    font-size: 1.125rem;
+  }
+  dl > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-top: 1px solid rgb(249 245 236 / 0.35);
+  }
+}
+.rv-hamam-foto {
+  height: clamp(20rem, 58vw, 52rem);
+}
+.rv-yuru {
+  padding: clamp(4rem, 9vw, 8rem) 1rem;
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 0.75rem;
+    margin-top: 2rem;
+  }
+  li {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .rv-kemer {
+    display: grid;
+    margin-bottom: 0.75rem;
+    aspect-ratio: 5 / 6;
+    align-content: end;
+    padding-bottom: 1.25rem;
+    border: 1px solid var(--primary);
+    font-weight: 400;
+  }
+  b {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-variant-numeric: lining-nums;
+    font-weight: 500;
+    line-height: 0.9;
+    color: var(--primary);
+  }
+}
+.rv-bilgi {
+  display: grid;
+  gap: 2rem;
+  padding: 0 1rem clamp(3rem, 6vw, 5rem);
+
+  h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+  h2 + p {
+    margin-top: 0.75rem;
+  }
+}
+@media (min-width: 64rem) {
+  .rv-kapak {
+    padding-top: 3.5rem;
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: -4.25vw;
+    }
+    > p {
+      margin-top: 1.75rem;
+    }
+  }
+  .rv-kapak-kemer {
+    width: 62vw;
+    height: 72svh;
+    border-radius: 36vw 36vw 0 0;
+  }
+  .rv-tarih {
+    display: grid;
+    grid-template-columns: 1fr 3.4fr;
+    gap: 3vw;
+    align-items: center;
+    margin: 3rem 4vw 0;
+    padding: 2rem 2.5rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+  .rv-odalar {
+    padding-inline: 4vw;
+
+    > h2 {
+      text-align: center;
+    }
+    ul {
+      grid-template-columns: 27fr 34fr 27fr;
+      gap: 3vw;
+      align-items: end;
+      margin-top: 3.5rem;
+    }
+    > p {
+      max-width: none;
+      text-align: center;
+    }
+  }
+  .rv-avlu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    > div {
+      padding: 7rem 4vw 6rem 6vw;
+    }
+  }
+  .rv-avlu-foto {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .rv-aksam {
+    width: 22vw;
+    margin-top: 3rem;
+  }
+  .rv-tepsi {
+    grid-template-columns: 38fr 54fr;
+    gap: 4vw;
+    align-items: center;
+    padding-left: 4vw;
+
+    > div {
+      padding: 0;
+    }
+  }
+  .rv-hamam {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+    > div {
+      position: relative;
+      align-self: end;
+      width: 34rem;
+      margin-left: 4vw;
+      padding: 3.5rem 3rem;
+      border-radius: 17rem 17rem 0 0;
+      padding-top: 11rem;
+      background: var(--primary);
+    }
+    h2 {
+      font-size: 3.5rem;
+    }
+  }
+  .rv-yuru {
+    padding-inline: 4vw;
+
+    ol {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+  }
+  .rv-bilgi {
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    padding-inline: 4vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rv-kapak h1 {
+    animation: rv-belir 1100ms ease-out both;
+  }
+  .rv-kapak-kemer {
+    animation: rv-ac 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: bottom;
+  }
+  .rv-kapak-kemer img {
+    animation: rv-yaklas 2600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .rv-odalar .rv-kemer img {
+      animation: rv-yaklas linear both;
+      animation-timeline: view();
+    }
+    .rv-aksam {
+      animation: rv-yuksel linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+  }
+}
+@keyframes rv-belir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes rv-ac {
+  from {
+    transform: scale(0.45);
+  }
+}
+@keyframes rv-yaklas {
+  from {
+    transform: scale(1.35);
+  }
+}
+@keyframes rv-yuksel {
+  from {
+    transform: translateY(6rem);
+  }
+}

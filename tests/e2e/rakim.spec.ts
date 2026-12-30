@@ -4,7 +4,7 @@ import rakimMenu from "../../content/mekanlar/rakim/menu";
 import { formatMoney } from "../../src/lib/format";
 import { parseMoney } from "../../src/lib/money";
 import { type MenuSchedule, orderMenus } from "../../src/platform/menu/schedule";
-import { venueHost, venueUrl } from "./routes";
+import { menuUrl, venueHost, venueUrl } from "./routes";
 
 /**
  * Rakım on the menu engine (D-15, REQ-018, plan §11.5): the ledger with its mono data line, the
@@ -18,7 +18,7 @@ test.describe("Rakım (D-15)", () => {
   test("REQ-018: the ledger shows the featured filter, recipes and bean facts as data", async ({
     page,
   }) => {
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     await expect(
       page.getByRole("button", { name: new RegExp(item("gunun-filtresi").name.tr) }),
     ).toBeVisible();
@@ -44,7 +44,7 @@ test.describe("Rakım (D-15)", () => {
       minor(option("surup", "vanilya").delta) +
       minor(option("shot", "cift").delta);
 
-    await page.goto(venueUrl("rakim", "/#urun-latte"));
+    await page.goto(menuUrl("rakim", "/#urun-latte"));
     const panel = page.getByRole("dialog");
     await panel.getByText("12 oz", { exact: true }).first().click();
     await panel.getByText("Yulaf sütü", { exact: true }).click();
@@ -58,7 +58,7 @@ test.describe("Rakım (D-15)", () => {
   });
 
   test("REQ-006: the English menu reads in English", async ({ page }) => {
-    await page.goto(venueUrl("rakim", "/en"));
+    await page.goto(menuUrl("rakim", "/en"));
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByText(item("gunun-filtresi").name.en!).first()).toBeVisible();
     await expect(page.getByText("18 g → 36 g · 28 s")).toBeVisible();
@@ -75,7 +75,7 @@ test.describe("Rakım (D-15)", () => {
   test("its pages run without script errors (inline head scripts included)", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    for (const path of ["/", "/en", "/kesfet", "/bilgi"]) {
+    for (const path of ["/", "/menu", "/en/menu", "/kesfet", "/bilgi"]) {
       await page.goto(venueUrl("rakim", path));
       await page.waitForLoadState("networkidle");
     }
@@ -97,7 +97,7 @@ test.describe("Rakım signature motions (K-28)", () => {
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     await page.waitForLoadState("networkidle");
     const cortado = item("cortado");
     const started = page.evaluate(
@@ -125,7 +125,7 @@ test.describe("Rakım signature motions (K-28)", () => {
 
 test.describe("Rakım signatures (D-17, REQ-020)", () => {
   test("the bean card shows the altitude line and the tasting notes", async ({ page }) => {
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     const guji = page.getByRole("button", { name: new RegExp(item("etiyopya-guji").name.tr) });
     await expect(guji.getByRole("img", { name: "Rakım: 1.950–2.200 m" })).toBeVisible();
     await expect(guji.getByText("bergamot", { exact: true })).toBeVisible();
@@ -148,7 +148,9 @@ test.describe("Rakım signatures (D-17, REQ-020)", () => {
         outsideWindow: "dim" as const,
       }));
     const order = orderMenus(menus, new Date(), "Europe/Istanbul");
-    const html = await (await request.get("/", { headers: { host: venueHost("rakim") } })).text();
+    const html = await (
+      await request.get("/menu", { headers: { host: venueHost("rakim") } })
+    ).text();
     const positions = order.map((entry) => html.indexOf(`>${entry.menu.name}</span></h2>`));
     expect(positions.every((position) => position > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -156,7 +158,7 @@ test.describe("Rakım signatures (D-17, REQ-020)", () => {
       expect(html.indexOf(`>${menu.name.tr}</span></h2>`)).toBeGreaterThan(Math.max(...positions));
     }
 
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     const first = order[0]!;
     const until = first.status.state === "open" ? first.status.until : undefined;
     await expect(page.getByRole("banner")).toContainText(
@@ -177,7 +179,7 @@ test.describe("Rakım signatures (D-17, REQ-020)", () => {
       }).observe({ type: "layout-shift", buffered: true });
       (window as unknown as { __shifts: number[] }).__shifts = shifts;
     });
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(500);
     const total = await page.evaluate(() =>

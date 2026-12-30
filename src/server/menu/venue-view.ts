@@ -73,6 +73,7 @@ export async function getFullVenueView(slug: string, locale: Locale): Promise<Ve
         locales: venue.locales as Locale[],
         timeZone: venue.timezone,
         hosts: record ? venueHostNames(record) : [],
+        home: record?.home ?? false,
       },
       ...data,
     },

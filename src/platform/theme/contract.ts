@@ -61,7 +61,8 @@ export interface MotionPreset {
 
 export type QuickLayout = "liste" | "kart" | "izgara";
 export type ExploreLayout = "akis" | "dergi";
-export type ViewMode = "hizli" | "kesfet" | "bilgi";
+/** "ana": the business home page (K-68). */
+export type ViewMode = "ana" | "hizli" | "kesfet" | "bilgi";
 
 export type ShellProps = {
   venue: VenueView;

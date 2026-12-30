@@ -1,0 +1,433 @@
+@import "../../platform/theme/home/home.css";
+
+/* Duble's site: a yellow sign in black type (plan §11.10). Everything is bigger than it should be. */
+.db-ana {
+  --cizgi: var(--foreground);
+  --alan-cizgi: var(--foreground);
+
+  h1,
+  h2 {
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    font-size: clamp(2.875rem, 8vw, 8.5rem);
+  }
+}
+.db-kapak {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1rem 2rem;
+
+  h1 {
+    font-size: 14.4vw;
+    line-height: 0.82;
+    white-space: nowrap;
+  }
+  h1 span {
+    display: block;
+  }
+  h1 span:last-child {
+    text-align: end;
+  }
+  > div {
+    position: relative;
+    margin-top: -4vw;
+  }
+  > div > p:not(.kt-durum) {
+    max-width: 34ch;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+}
+/* A burger shot on white, printed onto the yellow: no frame, no box. */
+.db-burger {
+  width: 124vw;
+  height: 92vw;
+  margin: -14vw 0 0 -16vw;
+  mix-blend-mode: multiply;
+  mask: linear-gradient(90deg, transparent, #000 22%), linear-gradient(transparent, #000 25%);
+  mask-composite: intersect;
+
+  img {
+    object-position: 50% 78% !important;
+    filter: brightness(1.14);
+  }
+}
+.db-dugme {
+  display: inline-flex;
+  min-height: 4rem;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: 0 2rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.db-katlar {
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+  background: var(--foreground);
+  color: var(--background);
+
+  ol {
+    margin-top: 2.5rem;
+  }
+  li {
+    display: grid;
+    padding: 0.6rem 0;
+    text-align: center;
+  }
+  strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+}
+.db-kat {
+  display: block;
+  width: min(17rem, 78vw);
+  height: 2.25rem;
+  margin: 0.4rem auto;
+  border-radius: 0.5rem;
+}
+.db-ust {
+  height: 5.5rem;
+  border-radius: 9rem 9rem 1rem 1rem;
+  background:
+    radial-gradient(ellipse 5px 3px at 50% 50%, #fff1c9 98%, transparent) 0 0 / 2.4rem 1.7rem
+      padding-box,
+    #d3822b;
+}
+.db-alt {
+  height: 3rem;
+  border-radius: 0.6rem 0.6rem 2rem 2rem;
+  background: #d3822b;
+}
+.db-kofte {
+  height: 2.6rem;
+  border-radius: 1rem;
+  background: #6b3018;
+}
+.db-peynir {
+  width: min(18.5rem, 84vw);
+  height: 1.9rem;
+  border-radius: 0;
+  background: #ff9a1f;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    96% 45%,
+    84% 40%,
+    76% 100%,
+    66% 42%,
+    38% 40%,
+    30% 85%,
+    20% 42%,
+    5% 45%
+  );
+}
+.db-tursu {
+  height: 1.1rem;
+  border-radius: 0;
+  background: radial-gradient(ellipse 1.6rem 0.5rem at 50% 50%, #7d9a2b 98%, transparent) 0 0 / 25%
+    100%;
+}
+.db-sos {
+  height: 1rem;
+  border-radius: 1rem;
+  background: #e2573a;
+}
+.db-saniye {
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+
+  ol {
+    margin-top: 1.5rem;
+  }
+  li {
+    padding: 0.75rem 0 1rem;
+    border-top: 6px solid var(--foreground);
+  }
+  span {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 11vw, 11rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  p {
+    max-width: 24ch;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+}
+.db-yakin {
+  height: clamp(20rem, 52vw, 48rem);
+}
+.db-liste a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 1rem;
+  border-bottom: 6px solid var(--foreground);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 7.4vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  > span:not(.tabular-nums) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .tabular-nums {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  &:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+.db-gece {
+  background: #000000;
+  color: var(--background);
+
+  > div {
+    padding: 1.5rem 1rem 3rem;
+  }
+  p {
+    max-width: 42ch;
+    margin: 1.25rem 0;
+    font-size: 1.125rem;
+  }
+  li {
+    padding: 0.7rem 0;
+    border-top: 2px solid var(--background);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+}
+.db-gece-foto {
+  aspect-ratio: 1;
+}
+.db-paket {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+
+  h2 + p {
+    max-width: 44ch;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+  input,
+  select {
+    border-width: 3px !important;
+    background: var(--surface) !important;
+    font-weight: 600 !important;
+  }
+}
+.db-adres {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+
+  > div {
+    padding: 0 1rem;
+  }
+  h2 {
+    font-size: clamp(2.75rem, 5vw, 5rem);
+  }
+}
+.db-adres-foto {
+  aspect-ratio: 4 / 5;
+}
+.db-adres-son {
+  aspect-ratio: 3 / 2;
+}
+@media (min-width: 64rem) {
+  .db-kapak {
+    height: calc(100svh - 3.5rem);
+    min-height: 42rem;
+    padding: 2.25rem 2.5vw 0;
+
+    h1 {
+      font-size: min(14.4vw, 34svh);
+    }
+    > div {
+      position: absolute;
+      inset: auto auto 2.5rem 2.5vw;
+      width: 25rem;
+      margin: 0;
+    }
+  }
+  .db-burger {
+    position: absolute !important;
+    inset: auto 0 -14vw 26vw;
+    width: 74vw;
+    height: 62vw;
+    margin: 0;
+  }
+  .db-katlar {
+    padding-inline: 2.5vw;
+
+    h2 {
+      text-align: center;
+    }
+    ol {
+      margin-top: 5rem;
+    }
+    li {
+      grid-template-columns: 1fr 34rem 1fr;
+      align-items: center;
+      gap: 3vw;
+      padding: 0.9rem 0;
+    }
+    li > :first-child {
+      text-align: end;
+    }
+    li > :last-child {
+      text-align: start;
+    }
+    strong {
+      font-size: 1.75rem;
+    }
+  }
+  .db-kat {
+    width: 32rem;
+    height: 4rem;
+    margin: 0 auto;
+  }
+  .db-ust {
+    height: 10rem;
+    border-radius: 18rem 18rem 1.5rem 1.5rem;
+  }
+  .db-alt {
+    height: 5.5rem;
+  }
+  .db-kofte {
+    height: 4.75rem;
+    border-radius: 2rem;
+  }
+  .db-peynir {
+    width: 34rem;
+    height: 3.25rem;
+  }
+  .db-tursu {
+    height: 2rem;
+    background-image: radial-gradient(ellipse 3rem 0.9rem at 50% 50%, #7d9a2b 98%, transparent);
+  }
+  .db-sos {
+    height: 1.75rem;
+  }
+  .db-saniye {
+    padding-inline: 2.5vw;
+
+    ol {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2vw;
+      margin-top: 3rem;
+    }
+  }
+  .db-liste a {
+    grid-template-columns: 1fr 22rem 9rem;
+    padding: 1.1rem 2.5vw;
+
+    > span:not(.tabular-nums) {
+      grid-row: auto;
+      grid-column: auto;
+      font-size: 1.125rem;
+    }
+    .tabular-nums {
+      font-size: 2rem;
+      text-align: end;
+    }
+  }
+  .db-gece {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    > div {
+      padding: 3rem 2.5vw 3rem 0;
+    }
+  }
+  .db-paket {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6vw;
+    align-items: center;
+    padding-inline: 2.5vw;
+  }
+  .db-adres {
+    grid-template-columns: 30fr 36fr 30fr;
+    gap: 4vw;
+    align-items: end;
+    padding: 0 0 5rem;
+
+    > div {
+      align-self: center;
+      padding: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .db-kapak h1 span:first-child {
+    animation: db-sol 700ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  .db-kapak h1 span:last-child {
+    animation: db-sag 700ms 120ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  .db-burger img {
+    animation: db-dus 900ms 300ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+  /* The burger comes apart: every layer starts pressed towards the middle of the stack. */
+  @supports (animation-timeline: view()) {
+    .db-katlar ol {
+      view-timeline: --db-katlar block;
+    }
+    .db-kat {
+      animation: db-ayril linear both;
+      animation-timeline: --db-katlar;
+      animation-range: entry 30% cover 55%;
+    }
+    .db-katlar li > :first-child,
+    .db-katlar li > :last-child {
+      animation: db-belir linear both;
+      animation-timeline: --db-katlar;
+      animation-range: entry 80% cover 55%;
+    }
+  }
+}
+@keyframes db-sol {
+  from {
+    transform: translateX(-60vw);
+  }
+}
+@keyframes db-sag {
+  from {
+    transform: translateX(60vw);
+  }
+}
+@keyframes db-dus {
+  from {
+    transform: translateY(-55%);
+  }
+}
+@keyframes db-ayril {
+  from {
+    transform: translateY(calc((3.5 - var(--i)) * 1.9rem));
+  }
+}
+@keyframes db-belir {
+  from {
+    opacity: 0;
+  }
+}

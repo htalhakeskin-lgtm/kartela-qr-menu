@@ -12,9 +12,14 @@ import type { Locale, VenueKind, VenueRecord } from "../tenant/registry-schema";
  * x-default, its own share image (opengraph-image in the theme tree), noindex while in demo mode
  * (K-06). Path-prefixed previews (/m/…) also send X-Robots-Tag: noindex (ADR-0002).
  */
-export type VenuePage = "menu" | "kesfet" | "bilgi";
+/** "ana": the business home page of a venue that has one (K-68). */
+export type VenuePage = "ana" | "menu" | "kesfet" | "bilgi";
 
-const PAGE_SEGMENT: Record<VenuePage, string> = { menu: "", kesfet: "/kesfet", bilgi: "/bilgi" };
+const pageSegment = (venue: VenueRecord, page: VenuePage): string => {
+  if (page === "ana") return "";
+  if (page === "menu") return venue.home ? "/menu" : "";
+  return `/${page}`;
+};
 const OG_LOCALE: Record<Locale, string> = {
   tr: "tr_TR",
   en: "en_US",
@@ -27,12 +32,13 @@ const TITLE_MAX = 60;
 /** Path of a page in a language on the venue's own domain: "/", "/kesfet", "/en/bilgi". */
 export function venuePath(venue: VenueRecord, locale: Locale, page: VenuePage): string {
   const home = localeHomePath(venue, locale);
-  const segment = PAGE_SEGMENT[page];
+  const segment = pageSegment(venue, page);
   return home === "/" ? segment || "/" : `${home}${segment}`;
 }
 
 /** "Menü · Rakım Kahve Kavurma"; just the venue's name when the pair would pass 60 characters. */
 export function venueTitle(venue: VenueRecord, locale: Locale, page: VenuePage): string {
+  if (page === "ana") return venue.name;
   const ui = uiText(locale);
   const label = page === "menu" ? ui.menu : page === "kesfet" ? ui.explore : ui.info;
   const title = `${label} · ${venue.name}`;
@@ -44,13 +50,15 @@ export function venueMetadata({
   locale,
   page,
   description,
+  title = venueTitle(venue, locale, page),
 }: {
   venue: VenueRecord;
   locale: Locale;
   page: VenuePage;
   description: string | null;
+  /** The home page's own title; the other pages are named after their label. */
+  title?: string;
 }): Metadata {
-  const title = venueTitle(venue, locale, page);
   const path = venuePath(venue, locale, page);
   const index = venue.mode === "live";
   const languages: Record<string, string> = Object.fromEntries(
@@ -174,7 +182,7 @@ export function venueJsonLd(
   const base: Record<string, unknown> = {
     "@type": BUSINESS_TYPE[venue.kind] ?? "Restaurant",
     name: venue.name,
-    url: new URL(venuePath(venue, view.locale, "menu"), venueOrigin(venue)).toString(),
+    url: new URL(venuePath(venue, view.locale, "ana"), venueOrigin(venue)).toString(),
     ...(view.info?.phone ? { telephone: view.info.phone } : {}),
     ...(view.info?.address
       ? {
@@ -196,7 +204,10 @@ export function venueJsonLd(
         hasMenuSection: menu.sections.map((section) => menuSection(section, items)),
       }));
   }
-  if (page === "bilgi" && view.info) {
+  if (page === "ana") {
+    base.hasMenu = new URL(venuePath(venue, view.locale, "menu"), venueOrigin(venue)).toString();
+  }
+  if ((page === "bilgi" || page === "ana") && view.info) {
     base.openingHoursSpecification = Object.entries(view.info.hours).flatMap(([day, windows]) =>
       windows.map((window) => ({
         "@type": "OpeningHoursSpecification",

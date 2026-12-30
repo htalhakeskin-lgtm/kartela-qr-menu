@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import kepceMenu from "../../content/mekanlar/kepce/menu";
 import { uiText } from "../../src/platform/i18n/ui";
-import { venueHost, venueUrl } from "./routes";
+import { menuUrl, venueHost } from "./routes";
 
 /**
  * Deneme mekânı Kepçe (D-39, REQ-035) on Sade's "tezgah" look (K-62): the look reaches the page,
@@ -26,7 +26,9 @@ function nextWeekday(isoDay: number): Date {
 
 test.describe("Kepçe · tezgâh camı", () => {
   test("K-62: the venue's look and its faces reach the static HTML", async ({ request }) => {
-    const html = await (await request.get("/", { headers: { host: venueHost("kepce") } })).text();
+    const html = await (
+      await request.get("/menu", { headers: { host: venueHost("kepce") } })
+    ).text();
     expect(html).toContain('data-gorunum="tezgah"');
     expect(html).toContain("Her gün tezgâhta");
     expect(html).toContain("Talha Keskin");
@@ -36,7 +38,7 @@ test.describe("Kepçe · tezgâh camı", () => {
     page,
   }) => {
     await page.clock.setFixedTime(nextWeekday(1));
-    await page.goto(venueUrl("kepce"));
+    await page.goto(menuUrl("kepce"));
     const pots = page.getByRole("region", { name: daily?.name.tr ?? "" });
     const first = daily?.daily?.weekdays["1"]?.[0] ?? "";
     const row = pots.getByRole("button", { name: new RegExp(itemName(first)) });
@@ -50,21 +52,21 @@ test.describe("Kepçe · tezgâh camı", () => {
     page,
   }) => {
     await page.clock.setFixedTime(nextWeekday(7));
-    await page.goto(venueUrl("kepce"));
+    await page.goto(menuUrl("kepce"));
     const pots = page.getByRole("region", { name: daily?.name.tr ?? "" });
     await expect(pots.getByText(ui.closedNow)).toBeVisible();
     await expect(pots.getByRole("button")).toHaveCount(0);
   });
 
   test("a list without half portions keeps one price at the edge", async ({ page }) => {
-    await page.goto(venueUrl("kepce"));
+    await page.goto(menuUrl("kepce"));
     const drinks = page.getByRole("button", { name: /Ayran/ });
     await expect(drinks).toBeVisible();
     await expect(drinks).not.toContainText(ui.portionColumns.half);
   });
 
   test("Arabic runs right to left with the Arabic names", async ({ page }) => {
-    await page.goto(venueUrl("kepce", "/ar"));
+    await page.goto(menuUrl("kepce", "/ar"));
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { name: daily?.name.ar ?? "" })).toBeVisible();
   });
@@ -72,7 +74,7 @@ test.describe("Kepçe · tezgâh camı", () => {
   test("SCR-001: the category bar marks the section in view and clears it back at the top", async ({
     page,
   }) => {
-    await page.goto(venueUrl("kepce"));
+    await page.goto(menuUrl("kepce"));
     const bar = page.getByRole("navigation", { name: ui.categories });
     const marked = bar.locator('[aria-current="true"]');
     await expect(marked).toHaveCount(0);

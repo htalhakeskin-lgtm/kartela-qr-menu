@@ -3,14 +3,14 @@
   "ekranlar": [
     {
       "dosya": "01-rakim-menu-mobil",
-      "yol": "http://rakim.localhost:3020/",
+      "yol": "http://rakim.localhost:3020/menu",
       "cihaz": "mobil",
       "saat": "2027-01-05T14:00",
       "tamSayfa": true
     },
     {
       "dosya": "02-rakim-ozellestirici-mobil",
-      "yol": "http://rakim.localhost:3020/#urun-latte",
+      "yol": "http://rakim.localhost:3020/menu#urun-latte",
       "cihaz": "mobil",
       "saat": "2027-01-05T14:00",
       "hazirla": [
@@ -34,26 +34,26 @@
     },
     {
       "dosya": "05-rakim-aksam-mobil",
-      "yol": "http://rakim.localhost:3020/",
+      "yol": "http://rakim.localhost:3020/menu",
       "cihaz": "mobil",
       "saat": "2027-01-05T20:30"
     },
     {
       "dosya": "06-kepce-gunun-menusu-mobil",
-      "yol": "http://kepce.localhost:3020/",
+      "yol": "http://kepce.localhost:3020/menu",
       "cihaz": "mobil",
       "saat": "2027-01-05T12:30",
       "tamSayfa": true
     },
     {
       "dosya": "07-kepce-gunun-menusu-ar-mobil",
-      "yol": "http://kepce.localhost:3020/ar",
+      "yol": "http://kepce.localhost:3020/ar/menu",
       "cihaz": "mobil",
       "saat": "2027-01-05T12:30"
     },
     {
       "dosya": "08-kepce-menu-masaustu",
-      "yol": "http://kepce.localhost:3020/",
+      "yol": "http://kepce.localhost:3020/menu",
       "cihaz": "masaustu",
       "saat": "2027-01-05T12:30"
     },
@@ -134,6 +134,42 @@
       "dosya": "16-platform-mobil",
       "yol": "/",
       "cihaz": "mobil",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "17-rakim-ana-sayfa-masaustu",
+      "yol": "http://rakim.localhost:3020/",
+      "cihaz": "masaustu",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "17-rakim-ana-sayfa-mobil",
+      "yol": "http://rakim.localhost:3020/",
+      "cihaz": "mobil",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "18-revak-ana-sayfa-masaustu",
+      "yol": "http://revak.localhost:3020/",
+      "cihaz": "masaustu",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "19-duble-ana-sayfa-masaustu",
+      "yol": "http://duble.localhost:3020/",
+      "cihaz": "masaustu",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "20-peksimet-ana-sayfa-masaustu",
+      "yol": "http://peksimet.localhost:3020/",
+      "cihaz": "masaustu",
+      "saat": "2027-01-05T14:00"
+    },
+    {
+      "dosya": "21-livar-ana-sayfa-masaustu",
+      "yol": "http://livar.localhost:3020/",
+      "cihaz": "masaustu",
       "saat": "2027-01-05T14:00"
     }
   ]

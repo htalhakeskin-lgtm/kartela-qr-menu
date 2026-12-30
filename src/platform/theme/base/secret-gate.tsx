@@ -4,7 +4,7 @@ import { useActionState, useId } from "react";
 
 import { uiText } from "../../i18n/ui";
 import type { MenuView, VenueView } from "../../menu/view";
-import { localeHome, useVenueBase } from "./shell";
+import { localeHome, menuHref, useVenueBase } from "./shell";
 import { SiteFooter } from "./site-footer";
 import type { QuickMenuSlots } from "./slots";
 import { T } from "./text";
@@ -37,7 +37,7 @@ export function SecretGate({
 }) {
   const ui = uiText(venue.locale);
   const base = useVenueBase(venue.slug);
-  const home = localeHome(base, venue.locale, venue.defaultLocale);
+  const home = menuHref(localeHome(base, venue.locale, venue.defaultLocale), venue);
   const errorId = useId();
   const [error, submit, pending] = useActionState(
     async (_previous: string | null, form: FormData): Promise<string | null> => {
@@ -125,7 +125,7 @@ export function BackToMenu({ venue }: { venue: VenueView }) {
   const base = useVenueBase(venue.slug);
   return (
     <a
-      href={localeHome(base, venue.locale, venue.defaultLocale)}
+      href={menuHref(localeHome(base, venue.locale, venue.defaultLocale), venue)}
       className="mt-6 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
     >
       {uiText(venue.locale).secret.back}

@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { fail, type FieldErrors, ok } from "@/lib/result";
 import { CONTEXT_KINDS, type ContextKind } from "@/platform/menu/vocabulary";
-import { getVenue, venueOrigin } from "@/platform/tenant/registry";
+import { getVenue, localeMenuPath, venueOrigin } from "@/platform/tenant/registry";
 import { venueAction, type VenueContext } from "@/server/action";
 import {
   contextById,
@@ -214,8 +214,10 @@ function venueUrlBase(slug: string): string {
 
 /** The address a context's QR carries: the venue's own domain, `?b={code}` (ADR-0005). */
 export function contextUrl(slug: string, code: string | null): string {
+  const record = getVenue(slug);
   const origin = venueUrlBase(slug);
-  return code ? `${origin}/?b=${encodeURIComponent(code)}` : `${origin}/`;
+  if (code) return `${origin}/?b=${encodeURIComponent(code)}`;
+  return `${origin}${record ? localeMenuPath(record, record.defaultLocale) : "/"}`;
 }
 
 export async function contextsView(venueId: string, slug: string) {

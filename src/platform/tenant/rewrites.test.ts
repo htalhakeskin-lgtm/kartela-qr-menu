@@ -27,14 +27,14 @@ async function route(url: string, init: { cookies?: Record<string, string> } = {
 
 describe("tenant routing by host (ADR-0002 v2)", () => {
   it("a venue domain opens the venue's theme tree", async () => {
-    expect(await route("https://rakim-kahve.vercel.app/")).toBe("/tema-rakim/rakim/tr");
+    expect(await route("https://rakim-kahve.vercel.app/")).toBe("/tema-rakim/rakim/tr/ana-sayfa");
     expect(await route("https://rakim-kahve.vercel.app/urun/latte")).toBe(
       "/tema-rakim/rakim/tr/urun/latte",
     );
   });
 
   it("{slug}.localhost works locally, and a ready-made theme is shared", async () => {
-    expect(await route("http://rakim.localhost:3020/")).toBe("/tema-rakim/rakim/tr");
+    expect(await route("http://rakim.localhost:3020/menu")).toBe("/tema-rakim/rakim/tr");
     expect(await route("http://ornek.localhost:3020/")).toBe("/tema-sade/ornek/tr");
   });
 
@@ -110,7 +110,8 @@ describe("tenant routing by host (ADR-0002 v2)", () => {
   });
 
   it("/m/{slug} opens a venue on any host (path-prefixed preview)", async () => {
-    expect(await route("http://localhost:3020/m/rakim")).toBe("/tema-rakim/rakim/tr");
+    expect(await route("http://localhost:3020/m/rakim")).toBe("/tema-rakim/rakim/tr/ana-sayfa");
+    expect(await route("http://localhost:3020/m/rakim/menu")).toBe("/tema-rakim/rakim/tr");
     expect(await route("http://localhost:3020/m/ornek/ar")).toBe("/tema-sade/ornek/ar");
   });
 
@@ -151,9 +152,6 @@ describe("tenant routing by host (ADR-0002 v2)", () => {
 
   it("D-08: the view cookie sends a locale's home to its Keşfet page, and only the home", async () => {
     const kesfet = { cookies: { kartela_gorunum: "kesfet" } };
-    expect(await route("https://rakim-kahve.vercel.app/", kesfet)).toBe(
-      "/tema-rakim/rakim/tr/kesfet",
-    );
     expect(await route("http://ornek.localhost:3020/ar", kesfet)).toBe(
       "/tema-sade/ornek/ar/kesfet",
     );
@@ -164,7 +162,28 @@ describe("tenant routing by host (ADR-0002 v2)", () => {
       "/tema-sade/ornek/tr/urun/menemen",
     );
     expect(
-      await route("https://rakim-kahve.vercel.app/", { cookies: { kartela_gorunum: "hizli" } }),
-    ).toBe("/tema-rakim/rakim/tr");
+      await route("http://ornek.localhost:3020/", { cookies: { kartela_gorunum: "hizli" } }),
+    ).toBe("/tema-sade/ornek/tr");
+  });
+
+  it("K-68: a venue with a business home opens it at /, and its menu at /menu", async () => {
+    const venue = "https://rakim-kahve.vercel.app";
+    expect(await route(`${venue}/en`)).toBe("/tema-rakim/rakim/en/ana-sayfa");
+    expect(await route(`${venue}/menu`)).toBe("/tema-rakim/rakim/tr");
+    expect(await route(`${venue}/en/menu`)).toBe("/tema-rakim/rakim/en");
+    // The view cookie does not hide the home page.
+    const kesfet = { cookies: { kartela_gorunum: "kesfet" } };
+    expect(await route(`${venue}/`, kesfet)).toBe("/tema-rakim/rakim/tr/ana-sayfa");
+    // A venue without one: / stays the menu, and /menu answers too (the shared 404 links it).
+    expect(await route("http://ornek.localhost:3020/")).toBe("/tema-sade/ornek/tr");
+    expect(await route("http://ornek.localhost:3020/menu")).toBe("/tema-sade/ornek/tr");
+  });
+
+  it("K-68: a printed code (/?b=…) still opens the menu, or Keşfet for who chose it", async () => {
+    const venue = "https://rakim-kahve.vercel.app";
+    expect(await route(`${venue}/?b=M3`)).toBe("/tema-rakim/rakim/tr?b=M3");
+    expect(await route(`${venue}/en?b=M3`)).toBe("/tema-rakim/rakim/en?b=M3");
+    const kesfet = { cookies: { kartela_gorunum: "kesfet" } };
+    expect(await route(`${venue}/?b=M3`, kesfet)).toBe("/tema-rakim/rakim/tr/kesfet?b=M3");
   });
 });

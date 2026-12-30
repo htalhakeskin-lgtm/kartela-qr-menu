@@ -187,7 +187,7 @@ Ayrıntı: [arastirma.md](arastirma.md)
 
 | No | Ekran | URL | Şablon | Erişim | İndeks | Öncelik |
 |---|---|---|---|---|---|---|
-| SCR-001 | Hızlı menü | `/` | Menü | Herkes | Evet (canlı) | P0 |
+| SCR-001 | Hızlı menü | `/menu`; ana sayfası olmayan mekânda `/` da (K-68) | Menü | Herkes | Evet (canlı) | P0 |
 | SCR-002 | Keşfet | `/kesfet` | Akış | Herkes | Evet | P0 |
 | SCR-003 | Ürün detayı (alttan panel; doğrudan adresle tam sayfa) | `/urun/{urun}` | Detay | Herkes | Evet | P0 |
 | SCR-004 | Seçtiklerim + garsona göster | panel (adres: `#sectiklerim`) | Katman | Herkes | — | P0 |
@@ -198,6 +198,7 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | SCR-009 | Çevrimdışı | `/cevrimdisi` | Durum | Herkes | Hayır | P0 |
 | SCR-010 | Kapı önü fiyat listesi (yazdırma) | `/yazdir/kapi` | Baskı | Herkes (bağlantısız) | Hayır | P0 |
 | SCR-011 | Masa listesi (yazdırma) | `/yazdir/masa` | Baskı | Herkes (bağlantısız) | Hayır | P0 |
+| SCR-020 | İşletme ana sayfası (K-68) | `/` (`home: true` olan mekân) | Tanıtım | Herkes | Evet (canlı) | P1 |
 | SCR-012 | QR kartları (yazdırma) | `/yazdir/qr` | Baskı | Yönetici oturumu (platform alan adından imzalı bağlantı) | Hayır | P1 |
 
 **Platform alan adı:**
@@ -613,6 +614,31 @@ Rakım'ın açılışı da aynı ölçüte getirildi: raftaki çekirdekler, yeti
 
 **Tekrar denetimi:** aynı düzeni paylaşan iki mekân olmaz. `ornek-mekanlar.spec.ts` her mekânın ayrı tema ve ayrı zemin rengi taşıdığını, `imza.spec.ts` her imzanın çalıştığını, `bundle-isolation.spec.ts` temaların birbirinin paketine girmediğini denetler.
 
+### 11.10 İşletme ana sayfaları (K-68)
+
+Menü masada oturan misafire, ana sayfa henüz gelmemiş olana seslenir: burası neresi, neden gelmeliyim, ne zaman açık, nasıl yer ayırırım. Her sayfada açık / kapalı durumu, adres ve saatler, yol tarifi, telefon ve WhatsApp, menüye geçiş ve o işletmenin gerçekten kullandığı bir istek formu bulunur. Sıralamaları ve anlatım biçimleri ortak değildir.
+
+| Mekân | Sayfanın fikri | Hareket |
+|---|---|---|
+| Rakım | Yükseklik kesiti: Guji'den Moda'ya inen yol ölçekli çizilir | fotoğraflar basamak basamak iner, yol kaydırdıkça çizilir |
+| Merdane | Açılmış makarna kutusu: ön yüz, pişirme tablosu, pazar atölyesi, barkodlu arka yüz | merdane hamuru kaydırdıkça açar |
+| Hasat | Tarla almanağı: bu haftanın sıraları, ürünün yolu, uzun masa | sıralardaki bitkiler tek tek çıkar |
+| Yosun | Tezgâhta bir akşam: on iki tabure, ustanın sırası | tabure seçilir, parçalar sırayla geçer |
+| Perde | Bir gösteri gecesi: program, üç perde, bilet, kapanış jeneriği | perde açılır, perdeler birbirinin üstüne kayar |
+| Livar | Balığın saatleri: ağdan tabağa halat, kiloyla buz tezgâhı, mevsim takvimi | halat kaydırdıkça iner |
+| Makam | Ud telleri, haftanın makamları, meze tepsisi | teller titrer |
+| Kıvılcım | Ateşin karşısı: yukarıdan ocak, saat saat boş sandalye | kıvılcımlar yükselir |
+| İmbik | Açılıştan önce laboratuvar: periyodik tablo, formül gibi alkolsüz içkiler | tüpler dolar, imbik damlar |
+| Peksimet | Fırının gece vardiyası: hamurun on sekiz saati, kesilmiş somun, yarının ekmeği fişi | kadran döner |
+| Sahanda | Yavaş sabah: yumurta ayarı, üreticili kavanozlar, sofradan denize yürüyüş | sahanlar yuvarlanıp oturur |
+| Duble | Tek büyük tabela, üç dakikalık kronometre | burger katmanlarına ayrılır |
+| Şezlong | Koyda bir gün: tente, ay ay deniz sıcaklığı, on dört yatak | güneş sayfayı boydan boya geçer |
+| Revak | Küçük otel: kemerden Ayasofya, önce tarih, odalar, avlu, hamam | kemer açılır |
+| Kökten | Toprağın kesiti: yaprak, kâse, kök, kompost | sayfa indikçe koyulaşır, kök uzar |
+| Kepçe | Tezgâhın uzun günü: 04.30'da ocak, 11.00'de kapaklar; üç dilde | tencereler buğulanır |
+
+Kurucu metinleri, kişi adları, odalar ve program kurgusaldır; demo notu şeritte durur. Yeni ana sayfa eklerken on altı sayfanın temas sayfasına yan yana bakılır: ilk ekranı ya da bölüm sırası başka birine benzeyen sayfa kabul edilmez.
+
 ## 12. Yönetim paneli
 
 | Modül | İçerik | Eylemler | Rol | Öncelik |
@@ -886,6 +912,7 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (Faz 3'te S4'e göre işaretl
 | K-57 | 2026-12-10 | **Çerezsiz istatistik (D-34, REQ-031, BR-IST-001):** (1) Olay ucu `POST /api/olay` (mekân alan adında da aynı köken): `sendBeacon`, metin olarak JSON; her zaman 204. (2) Okutma = sekmede menünün ilk açılışı (`sessionStorage` bayrağı; çerez değil, sunucuya gitmez); ürün görüntüleme = hızlı menüde ürün panelinin açılışı (ürün sayfasına doğrudan gelişler sayılmaz); sonuçsuz arama yazma bittikten 1,5 sn sonra. (3) Tablolar yalnız toplamdır (`venue_id`, yerel gün / saat, bağlam / ürün / dil / terim, `count`); ziyaretçi, IP, tarayıcı ya da tam an tutulmaz. Sayaç satırı olduğu için `created_at` / `updated_at` taşımaz (04-veri sapması; zaman gün / saat sütunudur). (4) Hız sınırı mevcut veritabanı sayacıyla, anahtar tuzlu IP karması ve pencere süresince yaşar (gece işi siler); BR-IST-001'deki "bellekte" sunucusuz ortamda örnekler arası tutulamadığı için böyle. (5) Arama terimi küçük harfe çevrilir; rakam dizisi (≥ 4), @ ya da bağlantı içeren terim atılır. (6) Demo mekânlara 10 haftalık sabit desenli geçmiş; bağlamı olmayan demo mekâna Masa 1–8 | Mevzuat ve tasarım: çerez onayı gerektirmeyen, kişisel veri üretmeyen ölçüm; menünün statik kalması ve JS bütçesi |
 | K-58 | 2026-12-10 | **İstatistik ekranları (D-35, REQ-031, SCR-116, SCR-102):** (1) Aralık yalnız 7 gün / 4 hafta / 10 hafta (`?aralik=`), bugün dahil mekânın yerel günleriyle; varsayılan 4 hafta. (2) Isı haritası haftanın günü × saat; sütunlar aralıkta okutma görmüş ilk ve son saat arası (boş gece sütunu yok); tek renk tonu beş basamak, her hücrede sayı ipucu ve ekran okuyucu metni; tek dizi olduğu için açıklama yok, "Az … Çok" ölçeği var. (3) QR'a göre listede bütün bağlamlar sıfır dahil görünür; hiç okutulmayan "Hiç okutulmadı" yazar ve sayısı başlıkta uyarılır (yeri ya da kartı gözden geçirilsin). (4) CSV: gün × saat × QR satırı, `;` ayraç ve BOM (Excel); yalnız `stats.view`. (5) Pano: `stats.view` olan üyeye bugünkü okutma (dünle), 08–23 saatlik şerit (şimdiki saat koyu, gelmemiş saat boş) ve bugünün sonuçsuz aramaları. (6) P-04: aylık özete devretmek yerine 13 aydan eski satırlar gece işinde silinir (toplamlar zaten küçük; 13 aydan eskisine ekran yok); aynı iş süresi geçmiş hız sınırı pencerelerini (tuzlu IP karmaları) da siler — önceden hiç çağrılmıyordu | Mekân sahibinin sorusu "ne zaman, hangi masa, ne aranıyor"; veri en az, ekran tek bakışta |
 | K-61 | 2026-12-10 | **Platform tanıtımı (D-38, REQ-034, SCR-050):** (1) Sayfa statik: hero (telefonda başlıktan hemen sonra baskın görsel, ardından metin ve tek dolu düğme), vitrin (Rakım akşam, Rakım Keşfet, Sade), vaka çalışması (sorun / yaklaşım / sonuç + dört ölçülebilir olgu), bir isteğin yolu (alan adı → tema ağacı → kiracı kapsamı → RLS). (2) Vitrin görselleri mekânların kendi sayfalarının ekran görüntüleridir; stok görsel olmadıkları için K-16'nın "depoya görsel indirilmez" kuralının dışındadır: `public/vitrin/{ad}/{640,960}.webp`, yükleyici panel yüklemeleriyle aynı genişlik merdivenini kullanır; `portfolyo/araclar/vitrin.mjs` sabit saatle yeniden üretir. (3) Kepçe D-39'da eklenince Sade vitrini Kepçe'nin görüntüsüyle değişir | Gerçek ürünün kendisi en dürüst vitrin; CDN'de olmayan görselin tek kopyası depo |
+| K-68 | 2026-12-30 | **Her mekâna işletme ana sayfası (SCR-020, §11.10):** (1) Mekân kaydında `home: true` olan mekânda `/` işletmenin ana sayfası, `/menu` QR menüdür. `/menu` her mekânda yanıt verir; ana sayfası olmayan mekânda (`ornek`, yeni Sade mekânları) `/` menü kalır. (2) Basılı karekodlar değişmez: `/?b=…` ana sayfası olan mekânda da menüyü açar. Görünüm çerezi ana sayfayı gizlemez. (3) Ana sayfa temanın dosyasıdır (`src/themes/{tema}/home.tsx` + `home.css`): sahneler ortak bileşenden gelmez, ortak olan yalnız çerçeve, saat durumu, fotoğraf ve ürün bağlarıdır. Fiyat ve ürün adı yalnız menü verisinden okunur. (4) Hareket yalnız `transform` / `opacity`; hareket azaltmada ve JavaScript'siz sayfa tam görünür. (5) Rezervasyon ve sipariş formları WhatsApp iletisi hazırlar; sunucuda kişisel veri tutulmaz. (6) Alkollü ürün ana sayfada yer almaz (BR-YSL-004); kurgusal yorum ve puan yoktur. (7) Lighthouse: ana sayfada FCP ≤ 1,8 sn ve CLS ≤ 0,1 hata, performans < 0,90 uyarı; menüde K-40 eşikleri sürer | Kullanıcı isteği: her site gerçek bir işletmenin sitesi gibi kapsamlı olsun; ölçü Golden Börekçilik, Levha, Revnak ve Mehmet Elmas projeleri |
 | K-67 | 2026-12-30 | **Derleme önbelleği kapalı:** `experimental.turbopackFileSystemCacheForBuild: false`. Vercel `.next/cache`'i önceki yayından geri yüklüyor; K-66 yayınında değişen iki tema dosyası (`sade.css`, `rakim.css`) eski içerikle derlendi, Kepçe ve Rakım'ın açılışı stilsiz çıktı | Doğru çıktı derleme süresinden önemli; Next.js bu durumu düzeltince yeniden denenir |
 | K-66 | 2026-12-30 | **Her örnek mekâna özel tema (§11.9):** (1) K-64'teki "hazır temadan 14 görünüm" kararı kalktı: renk ve yazı değişse de mekânlar aynı sitenin varyantı gibi duruyordu. 14 mekânın her birine kendi teması yazıldı; içerik ve menü motoru aynı. (2) Sözleşmeye mekânın iskeletini belirleyen yuvalar eklendi: `Opening`, `ItemList`, `MenuHeading`, `MenuFrame`. (3) Sade'de yalnız `varsayilan` ve `tezgah` görünümleri kaldı; kullanılmayan 14 görünüm ve dört yazı tipi silindi. (4) Temada tek ışık tasarlanır; akşam takımı yalnız Rakım ve Sade'de. (5) Bütçe değişmedi (227 KB; en ağır menü 218 KB) | Kullanıcı geri bildirimi: "hepsi birbirinin aynı varyantı gibi"; rakip taraması arastirma.md §10 |
 | K-65 | 2026-12-30 | **Alkol ve otel ücreti:** (1) 4250 sayılı Kanun md. 6'nın yeni metni alkollü içkinin tüketiciye tanıtımını her biçimiyle yasaklıyor; motor alkolü yalnız fiyat listesi satırı olarak kabul eder (BR-YSL-004), kısıt içerik doğrulamasında. İmbik alkolsüz karışımları öne alır, Şezlong alkolsüzdür. (2) Servis ücreti yasağının (RG 33153, 30.01.2026) otel oda servisini kapsayıp kapsamadığına dair kaynak bulunamadı; Revak'ta da ücret satırı yok | Belirsizlikte en dar yorum; canlı müşteride hukuki inceleme |

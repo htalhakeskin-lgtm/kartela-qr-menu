@@ -7,7 +7,8 @@ import { rememberView } from "../../menu/hooks";
 import type { VenueView } from "../../menu/view";
 import type { ViewMode } from "../contract";
 import { OfflineSupport } from "../offline";
-import { localeHome, pageHref, useVenueBase } from "./shell";
+import { HomeLinks } from "./home-nav";
+import { localeHome, menuHref, pageHref, useVenueBase, viewHref } from "./shell";
 
 /**
  * The working half of a shell (K-66): where the name, Hızlı / Keşfet and the languages lead, the
@@ -26,13 +27,13 @@ export function useShellNav(venue: VenueView, view: ViewMode) {
     infoHref: pageHref(home, "bilgi"),
     views: stories
       ? [
-          { key: "hizli" as const, label: ui.quick, href: home },
+          { key: "hizli" as const, label: ui.quick, href: menuHref(home, venue) },
           { key: "kesfet" as const, label: ui.explore, href: pageHref(home, "kesfet") },
         ]
       : [],
     languages: venue.locales.map((locale) => {
       const target = localeHome(base, locale, venue.defaultLocale);
-      return { locale, href: view === "hizli" ? target : pageHref(target, view) };
+      return { locale, href: viewHref(target, view, venue) };
     }),
   };
 }
@@ -49,7 +50,10 @@ export function ViewLinks({
   className?: string;
   linkClassName: string;
 }) {
-  const { ui, views } = useShellNav(venue, view);
+  const { ui, home, views } = useShellNav(venue, view);
+  if (view === "ana") {
+    return <HomeLinks home={home} className={className} linkClassName={linkClassName} />;
+  }
   if (views.length === 0) return null;
   return (
     <nav aria-label={`${ui.quick} / ${ui.explore}`} className={className}>

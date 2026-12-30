@@ -64,7 +64,7 @@ export function venueSitemap(theme: ThemeId, slug: string): Response {
   if (!venue) return notFound();
   const origin = venueOrigin(venue);
   // Every page in every language, each with its alternates (hreflang + x-default), as on the page.
-  const pages: VenuePage[] = ["menu", "kesfet", "bilgi"];
+  const pages: VenuePage[] = [...(venue.home ? (["ana"] as const) : []), "menu", "kesfet", "bilgi"];
   const urls = pages.flatMap((page) => {
     const alternates = [
       ...venue.locales.map((other) => [other, venuePath(venue, other, page)] as const),

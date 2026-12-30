@@ -1,0 +1,85 @@
+import { defineHome } from "../../../src/platform/theme/home/content";
+import { foto } from "../_yazim";
+
+/** Ana sayfanın adı, açıklaması ve fotoğrafları (K-68); düzen src/themes/livar/home.tsx'te. */
+export default defineHome({
+  title: { tr: "Livar · Rumeli Kavağı balıkçısı", en: "Livar · fish house in Rumeli Kavağı" },
+  description: {
+    tr: "Rumeli Kavağı iskelesinde balıkçı: ağdan tabağa yol, ay ay balık takvimi, tekneyle geliş ve kalabalık masalar.",
+    en: "A fish house on the Rumeli Kavağı quay: from net to plate, the fish calendar, arriving by boat and big tables.",
+  },
+  photos: {
+    hero: foto(
+      "1768099111815-35577be8afdb",
+      3840,
+      2160,
+      "Cemrecan Yurtman",
+      "a-white-boat-sails-on-the-water-BJ0A3BbBZVk",
+      "Boğaz'da balığa çıkan beyaz tekne|A white fishing boat on the Bosphorus",
+      [50, 55],
+    ),
+    sabah: foto(
+      "1739516749964-b1dac5afef63",
+      5728,
+      3819,
+      "Georgii Eletskikh",
+      "a-small-boat-in-the-middle-of-a-large-body-of-water-zJabZ0lhANQ",
+      "Kıyıya dönen küçük balıkçı teknesi|A small fishing boat coming in",
+      [50, 55],
+    ),
+    kaptan: foto(
+      "1640209486559-933178ae74f6",
+      5184,
+      3456,
+      "Tarık Sonverdi",
+      "a-man-standing-next-to-a-wooden-boat-Hw6KzxtdVao",
+      "Ahşap teknesine elini koymuş balıkçı|A fisherman with a hand on his wooden boat",
+      [50, 45],
+    ),
+    buz: foto(
+      "1764813824645-e5dc9e49d8cb",
+      6738,
+      4492,
+      "krzhck",
+      "a-school-of-silver-fish-on-ice-a3se6O3mUMU",
+      "Buzun üstünde dizili gümüş balıklar|Silver fish laid on ice",
+      [50, 50],
+    ),
+    tezgah: foto(
+      "1785219419743-52a4529e7bc3",
+      4918,
+      3278,
+      "Adhitya Sibikumar",
+      "man-in-blue-apron-working-at-a-fish-counter-jGC0nHd2e0c",
+      "Mavi önlüklü balıkçı tezgâhta|A fishmonger in a blue apron at the counter",
+      [50, 45],
+    ),
+    tabak: foto(
+      "1665401015549-712c0dc5ef85",
+      4020,
+      2680,
+      "Keesha's Kitchen",
+      "a-plate-of-fish-and-lemons-KRbF_wsztBE",
+      "Limonla servis edilen balık tabağı|A plate of fish with lemon",
+      [50, 50],
+    ),
+    izgara: foto(
+      "1768322264423-4b0adf0cf31b",
+      2850,
+      3801,
+      "Aleksandar Rusev",
+      "grilled-fish-and-octopus-with-vegetables-and-salad-Kp69hyN0D7Y",
+      "Izgara balık, ahtapot ve salata|Grilled fish and octopus with salad",
+      [50, 50],
+    ),
+    masa: foto(
+      "1772436884020-c5929a7771df",
+      3819,
+      5729,
+      "Eugeniya Belova",
+      "outdoor-cafe-seating-by-the-water-with-city-skyline-3flNXAit9mE",
+      "Su kenarında sandalyeler, karşıda şehir|Chairs by the water with the city opposite",
+      [50, 60],
+    ),
+  },
+});

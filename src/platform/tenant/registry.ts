@@ -96,6 +96,12 @@ export function localeHomePath(venue: VenueRecord, locale: Locale): string {
   return locale === venue.defaultLocale ? "/" : `/${locale}`;
 }
 
+/** Path of a locale's menu: /menu under a business home (K-68), else the home itself. */
+export function localeMenuPath(venue: VenueRecord, locale: Locale): string {
+  const home = localeHomePath(venue, locale);
+  return venue.home ? `${home === "/" ? "" : home}/menu` : home;
+}
+
 /**
  * Short, stable fingerprint of the routed registry; /api/health returns it so a deploy can be
  * checked for the domain map it carries (ADR-0002). FNV-1a: no crypto module in any bundle.

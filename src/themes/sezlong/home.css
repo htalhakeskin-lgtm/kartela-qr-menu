@@ -1,0 +1,474 @@
+@import "../../platform/theme/home/home.css";
+
+/* Şezlong's site: an awning, a sun and the sea (plan §11.10). Sand below, water above. */
+.sz-ana {
+  --deniz: #0f5f86;
+  --cizgi: var(--border);
+  --alan-kose: 999px;
+  --alan-cizgi: var(--foreground);
+  --serit: repeating-linear-gradient(90deg, var(--primary) 0 3rem, #ffffff 3rem 6rem);
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+    color: var(--primary);
+  }
+  h2 {
+    font-size: clamp(2.25rem, 5.4vw, 5.25rem);
+  }
+}
+.sz-kapak {
+  position: relative;
+  overflow: hidden;
+
+  h1 {
+    padding: 0.75rem 1rem 0;
+    font-size: clamp(1.875rem, 9.2vw, 3.25rem);
+    line-height: 0.95;
+  }
+  > div {
+    padding: 1rem 1rem 1.5rem;
+    font-size: 1.125rem;
+  }
+  p:not(.kt-durum) {
+    max-width: 38ch;
+    margin-bottom: 0.75rem;
+  }
+}
+.sz-kapak-foto {
+  height: 54svh;
+  mask: radial-gradient(3rem 1.6rem at 50% 100%, transparent 98%, #000) 0 0 / 6rem 100%;
+}
+/* The awning: stripes with a scalloped hem, swinging a little when the page opens. */
+.sz-tente {
+  position: absolute;
+  inset: 0 -3rem auto -1.5rem;
+  height: 5rem;
+  background: var(--serit);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 3.5rem no-repeat,
+    radial-gradient(circle 1.5rem at 50% 0, #000 98%, transparent) 0 3.45rem / 3rem 1.55rem repeat-x;
+  transform-origin: top;
+}
+.sz-gun {
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem 0;
+  overflow: hidden;
+
+  ol {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+  time {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--primary);
+  }
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+}
+.sz-yay {
+  position: relative;
+  margin-top: 2rem;
+  aspect-ratio: 1000 / 460;
+
+  path {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-dasharray: 3 14;
+    stroke-linecap: round;
+  }
+}
+/* The disc hangs off the arc's centre, so turning it walks the sun from morning to evening. */
+.sz-gunes {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  transform: rotate(38deg);
+  transform-origin: 50% 100%;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(4rem, 13vw, 12rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffb52e;
+    translate: -50% -50%;
+  }
+}
+.sz-deniz {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+  padding: clamp(3rem, 7vw, 6rem) 1rem;
+  background: var(--deniz);
+  color: #ffffff;
+
+  h2 {
+    color: #ffffff;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.25rem;
+    height: 19rem;
+    margin-top: 2rem;
+  }
+  li {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  i {
+    display: block;
+    height: calc(var(--boy) * 15rem);
+    margin: 0.35rem 0;
+    border-radius: 999px 999px 0 0;
+    background: #ffffff;
+    transform-origin: bottom;
+  }
+  li:nth-child(n + 6):nth-child(-n + 10) i {
+    background: #ffb52e;
+  }
+  > p {
+    max-width: 50ch;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+}
+.sz-bar {
+  position: relative;
+  display: grid;
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+
+  > div {
+    padding: 2rem 1rem 0;
+  }
+  ul {
+    margin-top: 1rem;
+  }
+  a {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+.sz-semsiye {
+  aspect-ratio: 4 / 5;
+}
+.sz-limon {
+  position: absolute !important;
+  top: 8vw;
+  right: 1rem;
+  width: 34vw;
+  aspect-ratio: 1;
+  border: 0.35rem solid var(--background);
+  border-radius: 50%;
+}
+.sz-sefer {
+  background: var(--surface-muted);
+
+  > div {
+    padding: 2rem 1rem 3rem;
+  }
+  ul {
+    margin-top: 1rem;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 2px solid var(--foreground);
+  }
+  li time {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    color: var(--primary);
+  }
+  li span:nth-of-type(1) {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+  li span:nth-of-type(2) {
+    grid-row: 1;
+    grid-column: 3;
+    font-weight: 700;
+  }
+  li strong {
+    font-size: 1.25rem;
+  }
+  p {
+    margin-top: 1rem;
+  }
+}
+.sz-sefer-foto {
+  aspect-ratio: 4 / 3;
+}
+.sz-yer {
+  > div {
+    padding: 2rem 1rem clamp(3rem, 7vw, 6rem);
+  }
+  h2 + p {
+    max-width: 44ch;
+    margin: 0.75rem 0 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+.sz-yer-foto {
+  aspect-ratio: 4 / 5;
+}
+.sz-kural {
+  padding: 0 1rem clamp(3.5rem, 8vw, 7rem);
+
+  li {
+    padding: 1.1rem 0;
+    border-bottom: 2px solid var(--border);
+    font-size: clamp(1.375rem, 2.3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+.sz-kural-foto {
+  margin-top: 1.75rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 2rem;
+}
+.sz-son {
+  > div {
+    position: relative;
+    margin: -4rem 0.75rem 2.5rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--background);
+  }
+}
+.sz-son-foto {
+  height: clamp(22rem, 58vw, 52rem);
+}
+@media (min-width: 64rem) {
+  .sz-kapak {
+    height: calc(100svh - 4rem);
+    min-height: 42rem;
+
+    h1 {
+      position: absolute;
+      left: 3.5vw;
+      bottom: 13rem;
+      width: 10.5em;
+      font-size: clamp(5rem, 7.6vw, 8rem);
+      margin: 0;
+      padding: 0;
+      color: #ffffff;
+      text-shadow: 0 0 2.5rem rgb(9 74 104 / 0.55);
+    }
+    > div {
+      position: absolute;
+      left: 3.5vw;
+      bottom: 3.5rem;
+      width: 27rem;
+      padding: 1.25rem 1.75rem;
+      border-radius: 1.75rem;
+      background: var(--background);
+    }
+  }
+  .sz-kapak-foto {
+    height: 100%;
+  }
+  .sz-tente {
+    height: 7rem;
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% 5.5rem no-repeat,
+      radial-gradient(circle 1.5rem at 50% 0, #000 98%, transparent) 0 5.45rem / 3rem 1.55rem
+        repeat-x;
+  }
+  .sz-gun {
+    padding-inline: 3.5vw;
+
+    h2 {
+      max-width: 9em;
+      margin-inline: auto;
+      text-align: center;
+    }
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3vw;
+      margin-top: 3rem;
+    }
+    time {
+      font-size: 3.5rem;
+    }
+  }
+  .sz-yay {
+    width: 72vw;
+    margin: 6rem auto 0;
+  }
+  .sz-deniz {
+    padding-inline: 3.5vw;
+
+    ol {
+      gap: 1rem;
+      height: 30rem;
+      margin-top: 1rem;
+    }
+    li {
+      font-size: 1.125rem;
+    }
+    i {
+      height: calc(var(--boy) * 25rem);
+    }
+  }
+  .sz-bar {
+    grid-template-columns: 42fr 50fr;
+    gap: 8vw;
+    align-items: center;
+    padding-right: 3.5vw;
+    padding-bottom: 0;
+
+    > div {
+      padding: 4rem 0;
+    }
+    a {
+      min-height: 4.25rem;
+      font-size: 1.5rem;
+    }
+  }
+  .sz-semsiye {
+    height: 100%;
+    min-height: 52rem;
+    aspect-ratio: auto;
+  }
+  .sz-limon {
+    top: auto;
+    right: auto;
+    bottom: 4rem;
+    left: 31vw;
+    width: 17vw;
+    border-width: 0.6rem;
+  }
+  .sz-sefer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    > div {
+      order: -1;
+      padding: 5rem 5vw 5rem 3.5vw;
+    }
+  }
+  .sz-sefer-foto {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .sz-yer {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    align-items: center;
+
+    > div {
+      padding: 5rem 7vw;
+    }
+  }
+  .sz-yer-foto {
+    height: 60rem;
+    aspect-ratio: auto;
+  }
+  .sz-kural {
+    display: grid;
+    grid-template-columns: 1fr 38vw;
+    gap: 0 6vw;
+    align-items: center;
+    padding: 7rem 3.5vw;
+  }
+  .sz-kural-foto {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    margin: 0;
+  }
+  .sz-son {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+    > div {
+      justify-self: end;
+      align-self: center;
+      width: 31rem;
+      margin: 3rem 3.5vw;
+      padding: 2.5rem;
+    }
+    h2 {
+      font-size: 3rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sz-tente {
+    animation: sz-sal 1400ms ease-out both;
+  }
+
+  .sz-kapak-foto img {
+    animation: sz-yaklas 6s ease-out both;
+  }
+  @supports (animation-timeline: view()) {
+    .sz-gun {
+      view-timeline: --sz-gun block;
+    }
+    .sz-gunes {
+      animation: sz-don linear both;
+      animation-timeline: --sz-gun;
+      animation-range: entry 60% exit 20%;
+    }
+    .sz-deniz i {
+      animation: sz-dol linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 2%) cover calc(24% + var(--i) * 1.5%);
+    }
+  }
+}
+@keyframes sz-sal {
+  0% {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1.12) skewX(1deg);
+  }
+}
+@keyframes sz-yaklas {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes sz-don {
+  from {
+    transform: rotate(-82deg);
+  }
+  to {
+    transform: rotate(82deg);
+  }
+}
+@keyframes sz-dol {
+  from {
+    transform: scaleY(0);
+  }
+}

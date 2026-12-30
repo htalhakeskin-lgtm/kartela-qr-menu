@@ -27,13 +27,19 @@ export function venueUrl(slug: string, path = "/"): string {
   return `http://${slug}.localhost:${port}${path}`;
 }
 
+/** A venue's menu page: every venue answers it at /menu, a venue with a business home only there (K-68). */
+export function menuUrl(slug: string, path = "/"): string {
+  const [, locale = "", rest = ""] = /^\/([a-z]{2})?(.*)$/.exec(path) ?? [];
+  return venueUrl(slug, `${locale ? `/${locale}` : ""}/menu${rest}`);
+}
+
 /** The same server reached with a venue Host header (APIRequestContext: Node does not resolve *.localhost everywhere). */
 export function venueHost(slug: string): string {
   return `${slug}.localhost:${port}`;
 }
 
 /**
- * The venue matrix (D-22): every venue in the registry × every language × quick menu, Keşfet and
+ * The venue matrix (D-22): every venue in the registry × every language × business home (K-68), quick menu, Keşfet and
  * information, plus its style tile, its own 404 and its offline page. A new venue joins the
  * responsive, accessibility, image and SEO checks without editing this file.
  */
@@ -42,6 +48,7 @@ export const venueRoutes: readonly string[] = venues.flatMap((venue) => [
     const home = locale === venue.defaultLocale ? "" : `/${locale}`;
     return [
       venueUrl(venue.slug, home || "/"),
+      ...(venue.home ? [venueUrl(venue.slug, `${home}/menu`)] : []),
       venueUrl(venue.slug, `${home}/kesfet`),
       venueUrl(venue.slug, `${home}/bilgi`),
     ];

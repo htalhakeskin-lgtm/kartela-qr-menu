@@ -10,4 +10,5 @@ export default defineVenue({
   defaultLocale: "tr",
   domains: ["makam-kartela.vercel.app"],
   mode: "demo",
+  home: true,
 });

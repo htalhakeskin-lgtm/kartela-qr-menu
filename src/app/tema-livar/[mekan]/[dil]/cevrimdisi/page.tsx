@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { uiText } from "@/platform/i18n/ui";
-import { getVenue, isVenueRoute, localeHomePath } from "@/platform/tenant/registry";
+import { getVenue, isVenueRoute, localeMenuPath } from "@/platform/tenant/registry";
 import type { Locale } from "@/platform/tenant/registry-schema";
 import { OfflinePage } from "@/platform/theme/base/offline-page";
 
@@ -24,6 +24,6 @@ export default async function LivarOfflinePage({ params }: Params) {
   if (!venue || !isVenueRoute("livar", mekan, dil)) notFound();
   const locale = dil as Locale;
   return (
-    <OfflinePage locale={locale} venueName={venue.name} homePath={localeHomePath(venue, locale)} />
+    <OfflinePage locale={locale} venueName={venue.name} homePath={localeMenuPath(venue, locale)} />
   );
 }

@@ -156,13 +156,13 @@ test.describe("venue shell (D-11)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist");
     await expect(page.getByRole("link", { name: "Back to the menu" })).toHaveAttribute(
       "href",
-      "/en",
+      "/en/menu",
     );
 
     const turkish = await page.goto(venueUrl("ornek", "/olmayan/bir/yol"));
     expect(turkish?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bu sayfa yok");
-    await expect(page.getByRole("link", { name: "Menüye dön" })).toHaveAttribute("href", "/");
+    await expect(page.getByRole("link", { name: "Menüye dön" })).toHaveAttribute("href", "/menu");
   });
 
   test("the sitemap lists every page in every language with its alternates", async ({

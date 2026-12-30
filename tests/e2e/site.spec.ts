@@ -42,7 +42,7 @@ test("Rakım's quick menu: the featured product and its price are in the server 
 }) => {
   // Read from the content file: the menu changes, the rule (first paint from the HTML) does not.
   const featured = rakimMenu.items.find((item) => item.slug === "gunun-filtresi")!;
-  const html = await (await request.get("/", { headers: { host: venueHost("rakim") } })).text();
+  const html = await (await request.get("/menu", { headers: { host: venueHost("rakim") } })).text();
   expect(html).toContain(featured.name.tr);
   expect(html).toContain(`${featured.prices[0]!.amount} ₺`);
   expect(html).toContain('lang="tr"');

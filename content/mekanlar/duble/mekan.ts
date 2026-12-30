@@ -10,4 +10,5 @@ export default defineVenue({
   defaultLocale: "tr",
   domains: ["duble-kartela.vercel.app"],
   mode: "demo",
+  home: true,
 });

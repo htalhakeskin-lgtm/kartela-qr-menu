@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { venues } from "../../src/platform/tenant/registry";
-import { venueHost, venueUrl } from "./routes";
+import { menuUrl, venueHost, venueUrl } from "./routes";
 
 /**
  * The sample venues of the other kinds (D-41…D-54, K-65): each has its own theme (K-66), and the
@@ -21,7 +21,7 @@ test("K-66: every sample venue has a theme of its own; only the trial venue uses
   expect(real.filter(({ theme }) => theme === "sade").map(({ slug }) => slug)).toEqual(["kepce"]);
   const pages = await Promise.all(
     real.map(async ({ slug, theme }) => {
-      const response = await request.get("/", { headers: { host: venueHost(slug) } });
+      const response = await request.get("/menu", { headers: { host: venueHost(slug) } });
       const html = await response.text();
       const paper = /<meta name="theme-color" content="([^"]+)"/.exec(html)?.[1];
       return { slug, theme, status: response.status(), paper };
@@ -37,14 +37,14 @@ test("K-66: every sample venue has a theme of its own; only the trial venue uses
 test("BR-YSL-004: alcohol is listed with strength, volume and brand, without a photo", async ({
   page,
 }) => {
-  await page.goto(venueUrl("makam"));
+  await page.goto(menuUrl("makam"));
   const row = page.getByRole("button", { name: /Rakı 35 cl/ });
   await expect(row).toContainText("350 ml");
   await expect(row).toContainText("%");
   await expect(row.locator("img")).toHaveCount(0);
   await expect(page.getByText(ALCOHOL_NOTE)).toBeVisible();
 
-  await page.goto(venueUrl("sezlong"));
+  await page.goto(menuUrl("sezlong"));
   await expect(page.getByText(ALCOHOL_NOTE)).toHaveCount(0);
 });
 
@@ -52,7 +52,7 @@ test("Revak: room service follows the clock, breakfast in the morning and the ni
   page,
 }) => {
   await page.clock.setFixedTime(tomorrow("07:30:00"));
-  await page.goto(venueUrl("revak"));
+  await page.goto(menuUrl("revak"));
   await expect(page.getByRole("button", { name: /Tepside kahvaltı/ })).toBeEnabled();
   // The serving order is the server's (D-17); the opening follows the browser's clock.
   const open = page.locator('li[aria-current="time"]');

@@ -1,0 +1,85 @@
+import { defineHome } from "../../../src/platform/theme/home/content";
+import { foto } from "../_yazim";
+
+/** Ana sayfanın adı, açıklaması ve fotoğrafları (K-68); düzen src/themes/hasat/home.tsx'te. */
+export default defineHome({
+  title: { tr: "Hasat · Urla'da tarla sofrası", en: "Hasat · a field table in Urla" },
+  description: {
+    tr: "Urla'da tarladan sofraya akşam yemeği: bu haftanın hasadı, üreticiler, beş duraklık tadım ve uzun masa.",
+    en: "Dinner from field to table in Urla: this week's harvest, the growers, a five-stop tasting and the long table.",
+  },
+  photos: {
+    hero: foto(
+      "1766928538460-582b563fd89e",
+      12218,
+      5399,
+      "Nima Ghazaei",
+      "rows-of-olive-trees-under-a-dramatic-sky-w7M9IvG7HxU",
+      "Dağların önünde uzanan zeytinlik, gün doğarken|An olive grove stretching to the mountains at sunrise",
+      [50, 60],
+    ),
+    zeytinlik: foto(
+      "1785440944109-4021897d9e13",
+      4928,
+      3264,
+      "Lothar Boris Piltz",
+      "olive-grove-with-green-grass-stone-wall-and-blue-sky-k_tUO1kGvxc",
+      "Taş duvarlı yeşil zeytinlik|A green olive grove with a stone wall",
+      [50, 60],
+    ),
+    suru: foto(
+      "1722228097356-bd0202d99367",
+      5760,
+      3840,
+      "Devon MacKay",
+      "a-herd-of-sheep-grazing-on-a-lush-green-field-mczX2pC_iEI",
+      "Akşam ışığında zeytin ağaçları|Olive trees in evening light",
+      [50, 55],
+    ),
+    zeytin: foto(
+      "1758641283518-59ade23743ae",
+      3264,
+      4896,
+      "Kelis",
+      "close-up-of-an-olive-branch-with-green-olives-sgj62wdIsgQ",
+      "Dalında yeşil zeytinler|Green olives on the branch",
+      [50, 50],
+    ),
+    kasa: foto(
+      "1635341083777-5f93a755e916",
+      3024,
+      4032,
+      "Skön Communication",
+      "a-wooden-crate-filled-with-assorted-fruits-and-vegetables-OqXXSSPs4zw",
+      "Karışık sebze dolu ahşap kasa|A wooden crate of mixed vegetables",
+      [50, 50],
+    ),
+    fide: foto(
+      "1611843467160-25afb8df1074",
+      6000,
+      4000,
+      "Sandie Clarke",
+      "hands-planting-seedlings-in-garden-soil-q13Zq1Jufks",
+      "Toprağa fide diken eller|Hands planting seedlings in the soil",
+      [50, 55],
+    ),
+    lahana: foto(
+      "1788122137562-2652146cc1c2",
+      4096,
+      3072,
+      "Bernd Dittrich",
+      "kale-and-cabbage-rows-in-garden-tFDZCJtwBFo",
+      "Bahçede sıra sıra lahana ve kara lahana|Rows of cabbage and kale in the garden",
+      [50, 60],
+    ),
+    tabak: foto(
+      "1659822887922-c1386185cc6b",
+      3145,
+      4718,
+      "Elias Morr",
+      "a-hand-holding-a-plate-of-vegetables-_iPwG1R984o",
+      "Mısır, biber, domates ve patlıcan dolu sepet|A basket of corn, peppers, tomatoes and aubergine",
+      [50, 50],
+    ),
+  },
+});

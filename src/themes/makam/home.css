@@ -1,0 +1,408 @@
+@import "../../platform/theme/home/home.css";
+
+/* Makam's site: strings, copper and lamp light on teal (plan §11.10). */
+.mk-ana {
+  --cizgi: var(--border);
+  --alan-cizgi: var(--muted-foreground);
+  color-scheme: dark;
+
+  h1,
+  h2 {
+    font-weight: 400;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: clamp(2.375rem, 5.5vw, 5rem);
+    color: var(--primary);
+  }
+}
+.mk-tel {
+  fill: none;
+  stroke: var(--primary);
+
+  path {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+}
+.mk-kapak {
+  position: relative;
+  overflow: hidden;
+
+  h1 {
+    font-size: clamp(3.25rem, 7.4vw, 8rem);
+    line-height: 0.98;
+  }
+  > div {
+    position: relative;
+    padding: 1.5rem 1rem 3rem;
+  }
+  > div > p:not(.kt-durum) {
+    max-width: 38ch;
+    margin: 1.25rem 0 1rem;
+    font-size: 1.125rem;
+  }
+}
+.mk-kapak-foto {
+  height: 46svh;
+  min-height: 18rem;
+}
+.mk-kapak-tel {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 46svh;
+  min-height: 18rem;
+  opacity: 0.55;
+}
+.mk-defter {
+  padding: clamp(3rem, 8vw, 7rem) 1rem;
+
+  ol {
+    margin-top: 2rem;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+  }
+  li > p {
+    grid-column: 1 / -1;
+    max-width: 48ch;
+    color: var(--muted-foreground);
+  }
+  h3 {
+    grid-row: 2;
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+  .mk-gun {
+    color: var(--muted-foreground);
+  }
+  .mk-saat {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: end;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--primary);
+  }
+  > p {
+    max-width: 52ch;
+    margin-top: 1.5rem;
+  }
+}
+.mk-fasil h3 {
+  color: var(--primary);
+}
+.mk-satir-tel {
+  position: absolute;
+  inset: auto 0 -0.55rem;
+  width: 100%;
+  height: 1.1rem;
+}
+.mk-tepsi-bolum {
+  display: grid;
+  gap: 2rem;
+  padding: 0 1rem clamp(4rem, 8vw, 7rem);
+
+  h2 + p {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+  ul {
+    margin-top: 1.25rem;
+  }
+  li a {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px dotted var(--muted-foreground);
+    font-size: 1.1875rem;
+  }
+  li a:hover {
+    color: var(--primary);
+  }
+}
+/* The tray: round, with a copper rim. */
+.mk-tepsi {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 0.9rem solid #a8622f;
+  outline-offset: -0.4rem;
+}
+.mk-dugme {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 0 1.75rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+.mk-uzun {
+  blockquote {
+    position: relative;
+    padding: 2rem 1rem 0;
+  }
+  p {
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+    line-height: 1.15;
+  }
+  footer {
+    margin-top: 1rem;
+    color: var(--muted-foreground);
+  }
+}
+.mk-uzun-foto {
+  height: clamp(20rem, 46vw, 44rem);
+}
+.mk-heyet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1rem;
+  padding: clamp(4rem, 9vw, 8rem) 1rem;
+
+  > div {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  dl {
+    margin: 1.5rem 0;
+  }
+  dl > div {
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--border);
+  }
+  dt {
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+  }
+  dd {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+  }
+}
+.mk-heyet-foto,
+.mk-heyet-eller {
+  aspect-ratio: 3 / 4;
+}
+.mk-heyet-eller {
+  margin-top: 3rem;
+}
+.mk-gece {
+  --alan-cizgi: var(--primary-foreground);
+  --dugme-zemin: var(--background);
+  --dugme-yazi: var(--foreground);
+
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 7vw, 6rem) 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  color-scheme: light;
+
+  h2 {
+    color: inherit;
+  }
+  h2 + p {
+    max-width: 50ch;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+}
+.mk-adres {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+
+  > div {
+    padding: 0 1rem;
+  }
+  h2 + p {
+    max-width: 46ch;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+}
+.mk-sokak {
+  aspect-ratio: 4 / 5;
+}
+.mk-pencere {
+  width: 60%;
+  aspect-ratio: 2 / 3;
+  margin-inline-start: auto;
+}
+@media (min-width: 64rem) {
+  .mk-kapak {
+    display: grid;
+    min-height: calc(100svh - 4.2rem);
+    align-items: center;
+
+    > div {
+      width: 49%;
+      margin-inline-start: auto;
+      padding: 3rem 4vw 3rem 0;
+    }
+  }
+  .mk-kapak-foto {
+    position: absolute !important;
+    inset: 0 auto 0 0;
+    width: 47%;
+    height: auto;
+  }
+  .mk-kapak-tel {
+    top: 50%;
+    left: 38%;
+    width: 62%;
+    height: 60%;
+    opacity: 0.35;
+    translate: 0 -50%;
+  }
+  .mk-defter {
+    padding-inline: 6vw;
+
+    li {
+      grid-template-columns: 9rem 1fr 1.2fr 5rem;
+      align-items: baseline;
+      gap: 2rem;
+      padding: 1.6rem 0;
+    }
+    li > p,
+    li h3,
+    .mk-saat {
+      grid-row: auto;
+      grid-column: auto;
+      align-self: auto;
+    }
+    h3 {
+      font-size: 3.5rem;
+    }
+    .mk-saat {
+      text-align: end;
+    }
+  }
+  .mk-tepsi-bolum {
+    grid-template-columns: 40fr 50fr;
+    gap: 8vw;
+    align-items: center;
+    padding-inline: 6vw;
+
+    ul {
+      columns: 2;
+      column-gap: 3rem;
+    }
+    li {
+      break-inside: avoid;
+    }
+  }
+  .mk-uzun {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+    blockquote {
+      align-self: end;
+      justify-self: end;
+      max-width: 44rem;
+      margin-bottom: -4rem;
+      padding: 3rem;
+      background: var(--background);
+    }
+  }
+  .mk-heyet {
+    grid-template-columns: 26fr 38fr 26fr;
+    gap: 5vw;
+    align-items: center;
+    padding: 12rem 6vw 8rem;
+
+    > div {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+  .mk-heyet-foto {
+    aspect-ratio: 9 / 16;
+  }
+  .mk-gece {
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+    padding-inline: 6vw;
+  }
+  .mk-adres {
+    grid-template-columns: 34fr 34fr 20fr;
+    gap: 6vw;
+    align-items: center;
+    padding: 0 6vw 0 0;
+  }
+  .mk-sokak {
+    height: 100%;
+    min-height: 54rem;
+    aspect-ratio: auto;
+  }
+  .mk-pencere {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mk-tel[data-acik] path {
+    animation: mk-titre 2600ms calc(var(--i) * 130ms) ease-out infinite;
+  }
+  .mk-kapak h1 {
+    animation: mk-gel 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .mk-tepsi-bolum .mk-tepsi {
+    @supports (animation-timeline: view()) {
+      animation: mk-don linear both;
+      animation-timeline: view();
+    }
+  }
+}
+/* A plucked string: wide at first, still by the end. */
+@keyframes mk-titre {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  6% {
+    transform: scaleY(-3.2);
+  }
+  14% {
+    transform: scaleY(2.6);
+  }
+  24% {
+    transform: scaleY(-1.6);
+  }
+  36% {
+    transform: scaleY(1.4);
+  }
+  48% {
+    transform: scaleY(0.6);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+}
+@keyframes mk-gel {
+  from {
+    transform: translateY(2rem);
+  }
+}
+@keyframes mk-don {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}

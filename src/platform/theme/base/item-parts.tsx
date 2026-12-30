@@ -47,6 +47,7 @@ export function FillPhoto({
   sizes,
   ratio = [4, 3],
   priority = false,
+  eager = false,
   className = "",
   quality = 60,
 }: {
@@ -54,6 +55,7 @@ export function FillPhoto({
   sizes: string;
   ratio?: readonly [number, number];
   priority?: boolean;
+  eager?: boolean;
   className?: string;
   quality?: number;
 }) {
@@ -65,6 +67,7 @@ export function FillPhoto({
       fill
       sizes={sizes}
       priority={priority}
+      {...(eager ? { loading: "eager" as const } : {})}
       quality={quality}
       className={`object-cover ${className}`}
       style={{ objectPosition: `${String(image.focalX)}% ${String(image.focalY)}%` }}
