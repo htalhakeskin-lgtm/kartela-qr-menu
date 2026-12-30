@@ -121,6 +121,7 @@ async function main() {
       slug: record.slug,
       timeZone: row?.timezone ?? "Europe/Istanbul",
       locales: record.locales,
+      kind: record.kind,
     });
     if (result.written) console.log(`✓ ${record.slug}: ${String(result.days)} günlük istatistik`);
   }

@@ -68,6 +68,8 @@ export type ShellProps = {
   view: ViewMode;
   /** The top bar's middle: the menu being served now (client state of the page). */
   headerCenter?: ReactNode;
+  /** "Masa 3" / "Oda 101" from the scanned code: for shells whose center is hidden on phones. */
+  place?: string | null | undefined;
   children: ReactNode;
 };
 export type CategoryBarProps = { sections: Pick<SectionView, "id" | "name">[]; venue: VenueView };

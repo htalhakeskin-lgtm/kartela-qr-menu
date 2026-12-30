@@ -28,6 +28,7 @@
     "db:reset": "tsx --conditions=react-server scripts/reset.ts",
     "prepare": "lefthook install || exit 0",
     "venues:export": "tsx --conditions=react-server scripts/venues-export.mts",
+    "sade:gorunum": "tsx scripts/sade-gorunum.mts && prettier --write src/themes/sade/sade.css",
     "mekan:yeni": "tsx scripts/mekan-yeni.mts",
     "tema:yeni": "tsx scripts/tema-yeni.mts"
   },

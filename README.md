@@ -1,6 +1,6 @@
 # Kartela — çok mekânlı QR menü platformu
 
-Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
+Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **14 örnek mekân** (makarnacıdan otel oda servisine, platform ana sayfasında) · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
 
 ![Kartela: platform tanıtımı ve Kepçe'nin günün menüsü](portfolyo/mockup/01-kapak.png)
 

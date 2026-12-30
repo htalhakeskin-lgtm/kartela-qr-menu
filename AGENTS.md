@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Proje
 
-Kafe, restoran ve bar gibi mekânlar için QR ile açılan dijital menü. Tek Next.js uygulaması; her mekân kendi alan adında, kendi temasıyla bağımsız bir site gibi görünür (alan adına göre kiracı). Asıl çıktı altyapıdır: menü motoru, tema sözleşmesi, kiracı yalıtımı ve `pnpm mekan:yeni`. İlk mekân üçüncü dalga kahveci **Rakım** (özel tema "Demleme Defteri"); deneme mekânı **Kepçe** esnaf lokantası (hazır tema Sade, TR + EN + AR).
+Kafe, restoran ve bar gibi mekânlar için QR ile açılan dijital menü. Tek Next.js uygulaması; her mekân kendi alan adında, kendi temasıyla bağımsız bir site gibi görünür (alan adına göre kiracı). Asıl çıktı altyapıdır: menü motoru, tema sözleşmesi, kiracı yalıtımı ve `pnpm mekan:yeni`. İlk mekân üçüncü dalga kahveci **Rakım** (özel tema "Demleme Defteri"); deneme mekânı **Kepçe** esnaf lokantası (hazır tema Sade, TR + EN + AR). Kalan 14 mekân türünün örnekleri hazır temada (D-41…D-54).
 
 - Plan (tek doğru kaynak): [docs/proje-plani.md](docs/proje-plani.md)
 - İlerleme ve sıradaki dilim: [docs/ilerleme.md](docs/ilerleme.md)
@@ -38,6 +38,7 @@ Kafe, restoran ve bar gibi mekânlar için QR ile açılan dijital menü. Tek Ne
 | `pnpm olcum:js <adres> <yol…>` · `--mekan <ad…>` | Rota başına ilk yük JS; `--mekan` her mekânın sayfalarını 227 KB bütçesiyle (Git Bash'te `MSYS_NO_PATHCONV=1`) |
 | `pnpm gorsel:kontrol <klasör>` | Görsel boyut raporu + temas sayfası; seçim yaparken görüntüye bak |
 | `pnpm check` | CI'daki denetimlerin e2e dışındaki tamamı |
+| `pnpm sade:gorunum` | Sade görünümlerinin renklerini `look-colors.ts`'ten `sade.css`'e yazar (K-64) |
 | `pnpm screenshots` · `pnpm mockup` | Portfolyo / inceleme ekran görüntüleri · cihaz mockup'ları |
 
 ## Klasörler

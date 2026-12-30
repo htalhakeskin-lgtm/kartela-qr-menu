@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { venues } from "../../src/platform/tenant/registry";
+
 /**
  * The platform introduction (D-38; REQ-034, SCR-050): the case study page on the platform host.
  * Overflow, accessibility, image sharpness and SEO run in the shared matrices.
@@ -20,13 +22,22 @@ test("REQ-034: the phone shows the dominant image in the first screen (GK-01)", 
 
 test("REQ-034: showcase, case study and the request's path are on the page", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["Aynı motor, ayrı mekânlar", "Vaka çalışması", "Bir isteğin yolu"]) {
+  for (const name of [
+    "Aynı motor, ayrı mekânlar",
+    "On dört mekân türü daha",
+    "Vaka çalışması",
+    "Bir isteğin yolu",
+  ]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
+  // Every venue of the registry is shown, except the test fixture ("ornek").
+  const samples = venues.filter(({ slug }) => !["rakim", "kepce", "ornek"].includes(slug));
+  expect(samples).toHaveLength(14);
   await expect(page.getByRole("heading", { level: 3 })).toHaveText([
     "Rakım · akşam",
     "Rakım · Keşfet",
     "Kepçe · hazır tema Sade",
+    ...samples.map(({ name }) => name),
   ]);
   await expect(page.getByRole("link", { name: "Rakım'ın menüsünü açın" })).toHaveAttribute(
     "href",

@@ -43,7 +43,7 @@ export function pageHref(home: string, segment: string): string {
  * "Çevrimdışı" note. A theme that replaces the shell renders <OfflineSupport> itself; here it
  * shares the shell's chunk instead of adding a request to the first load.
  */
-export function BaseShell({ venue, view, children, headerCenter }: ShellProps) {
+export function BaseShell({ venue, view, children, headerCenter, place }: ShellProps) {
   const base = useVenueBase(venue.slug);
   const ui = uiText(venue.locale);
   const home = localeHome(base, venue.locale, venue.defaultLocale);
@@ -92,9 +92,14 @@ export function BaseShell({ venue, view, children, headerCenter }: ShellProps) {
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background px-4">
         <a
           href={localeHome(base, venue.locale, venue.defaultLocale)}
-          className="flex min-h-11 min-w-0 items-center truncate text-base font-semibold tracking-tight"
+          className="flex min-h-11 min-w-11 flex-col justify-center text-base font-semibold tracking-tight"
         >
-          {venue.name}
+          <span className="truncate">{venue.name}</span>
+          {place ? (
+            <span className="truncate text-xs font-medium tracking-normal text-muted-foreground sm:hidden">
+              {place}
+            </span>
+          ) : null}
         </a>
         <span className="hidden min-w-0 flex-1 truncate text-center text-sm text-muted-foreground sm:block">
           {headerCenter}

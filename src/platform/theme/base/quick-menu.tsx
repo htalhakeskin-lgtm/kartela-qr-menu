@@ -469,6 +469,7 @@ export function QuickMenu({
     <slots.Shell
       venue={venue}
       view="hizli"
+      place={place}
       headerCenter={
         serving || place ? (
           <>

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { getVenue, isRtl, themeLocaleParams } from "@/platform/tenant/registry";
 import { PrePaint } from "@/platform/theme/pre-paint";
 import { sadeFontFiles } from "@/themes/sade/fonts";
+import { SADE_LOOK_COLORS } from "@/themes/sade/look-colors";
 import { sadeLook, sadeLookName } from "@/themes/sade/looks";
 
 /**
@@ -29,7 +30,10 @@ export async function generateViewport({
   params: Promise<{ mekan: string }>;
 }): Promise<Viewport> {
   const { mekan } = await params;
-  return { themeColor: sadeLook(getVenue(mekan)?.look).colors?.light.background ?? "#ffffff" };
+  const name = sadeLookName(getVenue(mekan)?.look);
+  return {
+    themeColor: name === "varsayilan" ? "#ffffff" : SADE_LOOK_COLORS[name].light.background,
+  };
 }
 
 export default async function SadeRootLayout({
@@ -44,7 +48,7 @@ export default async function SadeRootLayout({
   return (
     <html lang={dil} dir={isRtl(dil) ? "rtl" : "ltr"} data-gorunum={sadeLookName(look)}>
       <head>
-        {sadeFontFiles(sadeLook(look).type, dil).map((href) => (
+        {sadeFontFiles(sadeLook(look), dil).map((href) => (
           <link
             key={href}
             rel="preload"

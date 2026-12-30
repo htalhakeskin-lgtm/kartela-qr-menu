@@ -25,6 +25,17 @@ const SHARES_PLATFORM_TYPEFACE = new Set(["sade"]);
 
 type Assets = { fonts: Set<string>; scripts: string[] };
 
+/** Venues share most chunks: each file is downloaded once per worker. */
+const files = new Map<string, Promise<string>>();
+function fileText(request: APIRequestContext, url: string): Promise<string> {
+  let text = files.get(url);
+  if (!text) {
+    text = request.get(url).then((response) => response.text());
+    files.set(url, text);
+  }
+  return text;
+}
+
 async function assetsOf(
   request: APIRequestContext,
   host: string | null,
@@ -35,17 +46,16 @@ async function assetsOf(
   const fonts = new Set<string>();
   for (const match of html.matchAll(/href="([^"]+\.woff2)"/g)) fonts.add(match[1]!);
   for (const match of html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)) {
-    const css = await (await request.get(match[1]!)).text();
+    const css = await fileText(request, match[1]!);
     for (const font of css.matchAll(/url\(([^)]+\.woff2)\)/g)) {
       fonts.add(
         font[1]!.replace(/^["']|["']$/g, "").replace(/^.*\/media\//, "/_next/static/media/"),
       );
     }
   }
-  const scripts: string[] = [];
-  for (const match of html.matchAll(/<script[^>]+src="([^"]+)"/g)) {
-    scripts.push(await (await request.get(match[1]!)).text());
-  }
+  const scripts = await Promise.all(
+    [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => fileText(request, match[1]!)),
+  );
   return { fonts, scripts };
 }
 

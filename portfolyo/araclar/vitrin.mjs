@@ -46,9 +46,29 @@ const SHOTS = [
   },
 ];
 
+/** The sample venues (D-41…D-54): the first screen of the menu, one per kind of place. */
+const SAMPLES =
+  "merdane hasat yosun perde livar makam kivilcim imbik peksimet sahanda duble sezlong revak kokten";
+for (const slug of SAMPLES.split(" ")) {
+  SHOTS.push({
+    name: slug,
+    url: `http://${slug}.localhost:${PORT}/`,
+    at: "2026-12-15T09:30:00Z",
+  });
+}
+
+/** `node vitrin.mjs merdane revak` retakes only the named shots; no name = all. */
+const only = process.argv.slice(2);
+const queue = SHOTS.filter((shot) => only.length === 0 || only.includes(shot.name));
+
 const browser = await chromium.launch();
 try {
-  for (const shot of SHOTS) {
+  async function worker() {
+    for (let shot = queue.shift(); shot; shot = queue.shift()) await take(shot);
+  }
+  await Promise.all([worker(), worker(), worker(), worker()]);
+
+  async function take(shot) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       deviceScaleFactor: 3,

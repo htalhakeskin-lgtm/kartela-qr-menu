@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { themeMeta } from "@/themes/meta";
-import { SADE_LOOKS } from "@/themes/sade/looks";
+import { SADE_LOOK_COLORS } from "@/themes/sade/look-colors";
 
 import { contrastRatio } from "./contrast";
 
@@ -18,10 +18,10 @@ describe("WCAG contrast ratio", () => {
   it.each(Object.values(themeMeta).map((meta) => [meta.id, meta] as const))(
     "08-erisilebilirlik: %s text tokens reach AA on their backgrounds, day and dark",
     (_id, meta) => {
-      const looks = meta.id === "sade" ? Object.values(SADE_LOOKS) : [];
-      const lookColors = looks.flatMap((look) =>
-        "colors" in look ? [look.colors.light, look.colors.dark] : [],
-      );
+      const lookColors =
+        meta.id === "sade"
+          ? Object.values(SADE_LOOK_COLORS).flatMap((look) => [look.light, look.dark])
+          : [];
       for (const colors of [meta.tokens.color, meta.tokenVariants?.dark, ...lookColors].filter(
         Boolean,
       )) {
@@ -32,7 +32,7 @@ describe("WCAG contrast ratio", () => {
           expect(contrastRatio(c.soldOut, surface)).toBeGreaterThanOrEqual(4.5);
         }
         expect(contrastRatio(c.primaryForeground, c.primary)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(c.accent, c.background)).toBeGreaterThanOrEqual(3);
+        expect(contrastRatio(c.accent, c.background)).toBeGreaterThanOrEqual(4.5);
       }
     },
   );

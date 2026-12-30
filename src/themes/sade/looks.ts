@@ -1,63 +1,66 @@
-import type { QuickLayout, ThemeTokens } from "@/platform/theme/contract";
+import type { QuickLayout } from "@/platform/theme/contract";
 
 /**
- * Sade's per-venue looks (D-39, K-62). A venue picks one with `look` in its registry record; the
- * root layout writes it to <html data-gorunum> and sade.css carries the same colours (the
- * conformance test compares them). A look changes tokens, type, corners and a few slots; it never
- * adds a route or a dependency, so a new Sade venue still needs no code.
+ * Sade's per-venue looks (D-39, K-62; the sample venues' looks D-41…D-54, K-64). A venue picks one
+ * with `look` in its registry record; the root layout writes it to <html data-gorunum>. A look
+ * changes tokens, type, corners and a few slots; it never adds a route or a dependency, so a new
+ * Sade venue still needs no code.
  *
- * - varsayilan: Inter, white paper, one green accent (plan §11.8).
- * - tezgah ("Tezgâh camı", Kepçe): cream paper, navy ink, one tomato accent; IBM Plex Sans with
- *   Plex Sans Arabic, square corners, tight rows, full and half portion in two price columns and
- *   the menu of the day sliding in sideways like a tray.
+ * Colours live in look-colors.ts, apart from this file: the client imports this one, and no page
+ * should download every look's palette. `pnpm sade:gorunum` writes them into sade.css.
  */
 export type SadeLook = {
   type: "inter" | "plex";
+  /** A heading face over the text face (public/fonts/sade). */
+  display?: "fraunces" | "barlow" | "bricolage" | "playfair";
   layout: QuickLayout;
   /** Full / half portion side by side in the list rows, with a column caption over each list. */
   priceColumns: boolean;
-  colors?: { light: ThemeTokens["color"]; dark: ThemeTokens["color"] };
+  /** Opens the menu with the first story's cover (the phone's dominant picture, GK-01). */
+  showcase: boolean;
 };
 
+const look = (display: SadeLook["display"], layout: QuickLayout): SadeLook => ({
+  type: "inter",
+  display,
+  layout,
+  priceColumns: false,
+  showcase: true,
+});
+
 export const SADE_LOOKS = {
-  varsayilan: { type: "inter", layout: "liste", priceColumns: false },
-  tezgah: {
-    type: "plex",
-    layout: "liste",
-    priceColumns: true,
-    colors: {
-      // Contrast on #f6f1e7: ink 13.8:1, muted 6.0:1, tomato 5.3:1; white on tomato 5.9:1.
-      light: {
-        background: "#f6f1e7",
-        surface: "#ede6d8",
-        surfaceMuted: "#e3dac8",
-        foreground: "#1d2433",
-        mutedForeground: "#555b69",
-        border: "#d9cfbc",
-        primary: "#1d2433",
-        primaryForeground: "#f6f1e7",
-        accent: "#b23a2b",
-        accentForeground: "#ffffff",
-        soldOut: "#555b69",
-        focus: "#1d2433",
-      },
-      // Contrast on #151a26: ink 14.3:1, muted 7.7:1, tomato 7.1:1; button text 7.3:1.
-      dark: {
-        background: "#151a26",
-        surface: "#1e2433",
-        surfaceMuted: "#272e3f",
-        foreground: "#efe8da",
-        mutedForeground: "#a7adbb",
-        border: "#2f3748",
-        primary: "#efe8da",
-        primaryForeground: "#151a26",
-        accent: "#ee8a78",
-        accentForeground: "#2a0e09",
-        soldOut: "#a7adbb",
-        focus: "#efe8da",
-      },
-    },
-  },
+  /** Inter, white paper, one green accent (plan §11.8). */
+  varsayilan: { type: "inter", layout: "liste", priceColumns: false, showcase: false },
+  /** "Tezgâh camı", Kepçe: cream, navy, tomato; Plex; two price columns; tray motion. */
+  tezgah: { type: "plex", layout: "liste", priceColumns: true, showcase: true },
+  /** Merdane: flour paper, basil. */
+  hamur: look("fraunces", "liste"),
+  /** Hasat: linen, beetroot. */
+  pancar: look("playfair", "liste"),
+  /** Yosun: rice paper, seaweed; two-column tiles. */
+  nori: look(undefined, "izgara"),
+  /** Perde: programme paper, curtain red. */
+  kadife: look("playfair", "liste"),
+  /** Livar: harbour morning, navy. */
+  liman: look("barlow", "liste"),
+  /** Makam: glazed tile white, cobalt. */
+  cini: look("fraunces", "liste"),
+  /** Kıvılcım: ash, ember. */
+  kor: look("barlow", "liste"),
+  /** İmbik: parchment, copper; its dark set is the bar at night. */
+  bakir: look("playfair", "liste"),
+  /** Peksimet: crumb, crust. */
+  kabuk: look("fraunces", "kart"),
+  /** Sahanda: butter, olive. */
+  zeytin: look("bricolage", "kart"),
+  /** Duble: mustard paper, black ink; tiles. */
+  hardal: look("barlow", "izgara"),
+  /** Şezlong: sand, deep turquoise. */
+  kumsal: look("bricolage", "kart"),
+  /** Revak: hotel stationery, bronze. */
+  avlu: look("playfair", "liste"),
+  /** Kökten: pale leaf, forest; tiles. */
+  filiz: look("bricolage", "izgara"),
 } as const satisfies Record<string, SadeLook>;
 
 export type SadeLookName = keyof typeof SADE_LOOKS;

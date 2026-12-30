@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { formatNumber } from "../../../lib/format";
 import { uiText } from "../../i18n/ui";
 import type { AvailabilityStatus } from "../../menu/availability";
 import type { ItemView, VenueView } from "../../menu/view";
@@ -24,6 +25,9 @@ function dataParts(item: ItemView, venue: VenueView): string[] {
   const parts: string[] = [];
   if (item.portionG !== null) parts.push(`${String(item.portionG)} g`);
   if (item.volumeMl !== null) parts.push(`${String(item.volumeMl)} ml`);
+  if (item.alcohol) {
+    parts.push(`%${formatNumber(item.alcohol.abvTenths / 10)}`, item.alcohol.brand); // BR-YSL-004
+  }
   if (item.spiceLevel > 0) parts.push(ui.spiceLevels[item.spiceLevel]);
   return parts;
 }
@@ -204,7 +208,13 @@ export function BaseItemCard({ item, variant, venue, status, onOpen }: ItemCardP
           src={item.image.src}
           alt={item.image.alt.text}
           fill
-          sizes={featured ? "(min-width: 768px) 720px, 100vw" : "(min-width: 768px) 360px, 50vw"}
+          sizes={
+            featured
+              ? "(min-width: 768px) 720px, 100vw"
+              : variant === "kart" // one column under 640 px (quick-menu.tsx)
+                ? "(min-width: 768px) 360px, (min-width: 640px) 50vw, 100vw"
+                : "(min-width: 768px) 360px, 50vw"
+          }
           className="object-cover"
           style={{ objectPosition: `${String(item.image.focalX)}% ${String(item.image.focalY)}%` }}
           priority={featured}
