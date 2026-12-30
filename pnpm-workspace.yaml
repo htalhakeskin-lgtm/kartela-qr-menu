@@ -25,3 +25,4 @@ allowBuilds:
 overrides:
   cross-spawn: ">=7.1.2" # GHSA-w3gc-668g-rf8f / GHSA-m6qr-m48x-3xhh via eslint (dev only), 2026-12-09
   "@vercel/cli-config>zod": ">=4.6.6 <5" # zod memory exhaustion advisory via @vercel/blob > @vercel/oidc (server), 2026-12-10
+  vite: ">=8.3.7 <9" # GHSA-p4f5-76q4-ffq7 (dev server exposure) via vitest (dev only), 2026-12-30
