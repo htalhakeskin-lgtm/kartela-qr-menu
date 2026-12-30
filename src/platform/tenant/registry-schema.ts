@@ -14,7 +14,24 @@ import { type Locale, LOCALES, RTL_LOCALES } from "./locales";
 export { type Locale, LOCALES, RTL_LOCALES };
 
 /** One entry per theme tree under src/app/tema-{theme}/ (ADR-0003). */
-export const THEMES = ["rakim", "sade"] as const;
+export const THEMES = [
+  "rakim",
+  "sade",
+  "merdane",
+  "hasat",
+  "yosun",
+  "perde",
+  "livar",
+  "makam",
+  "kivilcim",
+  "imbik",
+  "peksimet",
+  "sahanda",
+  "duble",
+  "sezlong",
+  "revak",
+  "kokten",
+] as const;
 export type ThemeId = (typeof THEMES)[number];
 
 /** The 16 venue types the menu engine serves (brief); stored in venues.kind. */

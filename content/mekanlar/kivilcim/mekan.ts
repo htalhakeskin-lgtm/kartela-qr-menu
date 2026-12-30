@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "kivilcim",
   name: "Kıvılcım Ocakbaşı",
   kind: "ocakbasi",
-  theme: "sade",
+  theme: "kivilcim",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["kivilcim-kartela.vercel.app"],
   mode: "demo",
-  look: "kor",
 });

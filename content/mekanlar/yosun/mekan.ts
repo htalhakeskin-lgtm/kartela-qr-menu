@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "yosun",
   name: "Yosun Sushi",
   kind: "sushi",
-  theme: "sade",
+  theme: "yosun",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["yosun-kartela.vercel.app"],
   mode: "demo",
-  look: "nori",
 });

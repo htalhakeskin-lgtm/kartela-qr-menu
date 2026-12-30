@@ -46,7 +46,12 @@ export default async function SadeRootLayout({
   const { mekan, dil } = await params;
   const look = getVenue(mekan)?.look;
   return (
-    <html lang={dil} dir={isRtl(dil) ? "rtl" : "ltr"} data-gorunum={sadeLookName(look)}>
+    <html
+      lang={dil}
+      suppressHydrationWarning
+      dir={isRtl(dil) ? "rtl" : "ltr"}
+      data-gorunum={sadeLookName(look)}
+    >
       <head>
         {sadeFontFiles(sadeLook(look), dil).map((href) => (
           <link

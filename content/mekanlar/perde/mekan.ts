@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "perde",
   name: "Perde",
   kind: "concept",
-  theme: "sade",
+  theme: "perde",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["perde-kartela.vercel.app"],
   mode: "demo",
-  look: "kadife",
 });

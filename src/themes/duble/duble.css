@@ -1,0 +1,169 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Sac sesi” — poster yellow and black, extra-wide type; the burger stacks as you choose.
+ */
+:root {
+  --background: #ffd400;
+  --surface: #ffffff;
+  --surface-muted: #ffe45c;
+  --foreground: #0b0b0b;
+  --muted-foreground: #3b3300;
+  --border: #0b0b0b;
+  --primary: #0b0b0b;
+  --primary-foreground: #ffd400;
+  --accent: #a3120b;
+  --accent-foreground: #ffffff;
+  --sold-out: #3b3300;
+  --focus: #0b0b0b;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  color-scheme: light;
+}
+
+.duble-dev {
+  font-size: clamp(2.5rem, 12.5vw, 8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+@media (min-width: 64rem) {
+  section > div > .duble-dev {
+    font-size: 6.5vw;
+  }
+}
+@media (min-width: 90rem) {
+  section > div > .duble-dev {
+    font-size: 5.8rem;
+  }
+}
+.duble-bant :focus-visible {
+  outline-color: var(--primary-foreground);
+}
+.duble-burger {
+  display: block;
+  width: min(100%, 21rem);
+  height: auto;
+  margin-inline: auto;
+}
+@media (min-width: 64rem) {
+  .duble-burger {
+    width: min(100%, 36rem);
+  }
+}
+.duble-kat {
+  transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duble-kat > g {
+    animation: duble-dus 280ms cubic-bezier(0.4, 0, 0.6, 1.4) both;
+  }
+}
+@keyframes duble-dus {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+.duble-satir {
+  display: block;
+}
+.duble-satir:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.duble-foto {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  background: var(--surface);
+}
+@media (min-width: 64rem) {
+  main ul:has(> li > .duble-satir) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  main ul:has(> li > .duble-satir) > li:nth-child(odd) {
+    border-inline-end: 4px solid var(--primary);
+  }
+  .duble-satir {
+    height: 100%;
+    min-height: 12rem;
+  }
+}
+.kt-kesfet h1 {
+  font-size: clamp(2.5rem, 11vw, 8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.kt-hikaye h2 {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+/* The page runs edge to edge; what follows the menu keeps the text margin. */
+main > #yasal,
+main > footer {
+  margin-inline: 1rem;
+}
+/* Keşfet: poster bands, every second one printed in reverse. */
+.kt-hikaye h2 {
+  font-size: clamp(2.25rem, 10vw, 3.75rem);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.kt-kesfet > div > * {
+  margin-inline: calc(50% - 50vw);
+  border: 0;
+  padding-inline: max(1rem, calc(50vw - 29rem));
+}
+.kt-kesfet > div > :nth-child(even) {
+  --background: #0b0b0b;
+  --foreground: #ffd400;
+  --muted-foreground: #ffe88a;
+  --border: #ffd400;
+  --focus: #ffd400;
+  background: var(--background);
+  color: var(--foreground);
+}
+body:has(.kt-kesfet) {
+  overflow-x: clip;
+}
+.kt-hikaye li a {
+  border-width: 2px;
+  border-radius: 0;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3.5rem, 18vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.kt-bilgi > section h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.kt-bilgi > section {
+  border-top-width: 3px;
+}
+.kt-bilgi > section[aria-labelledby="saatler"] {
+  --foreground: #ffd400;
+  --muted-foreground: #ffe88a;
+  --border: #ffd400;
+  --focus: #ffd400;
+  background: #0b0b0b;
+  color: var(--foreground);
+  padding: 2rem 1rem;
+}
+.kt-bilgi > section[aria-labelledby="saatler"] + section {
+  border-top: 0;
+}

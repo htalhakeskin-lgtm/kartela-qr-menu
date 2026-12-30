@@ -1,0 +1,215 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Kemer altı” — hotel stationery under an arcade whose sky follows the clock.
+ */
+:root {
+  --background: #f3eee4;
+  --surface: #fbf8f2;
+  --surface-muted: #e4dccc;
+  --foreground: #16302a;
+  --muted-foreground: #50625a;
+  --border: #ccc2ae;
+  --primary: #1d4a3e;
+  --primary-foreground: #f9f5ec;
+  --accent: #7a5a1c;
+  --accent-foreground: #ffffff;
+  --sold-out: #50625a;
+  --focus: #16302a;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  color-scheme: light;
+}
+
+/* Five round arches; on a phone only the middle one is whole. */
+.revak-kemerler {
+  display: grid;
+  grid-template-columns: 1fr 1fr 3.4fr 1fr 1fr;
+  gap: clamp(0.4rem, 1.4vw, 1.1rem);
+  height: clamp(17rem, 46svh, 28rem);
+  margin-inline: -1rem;
+  border-bottom: 0.6rem solid var(--border);
+  overflow: hidden;
+}
+.revak-kemer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+.revak-kemer > svg {
+  width: 100%;
+  height: 100%;
+}
+.revak-saat {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.revak-cetvel {
+  position: relative;
+  height: 1.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.revak-cetvel > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.revak-cetvel > span:first-child {
+  transform: none;
+}
+.revak-cetvel > span:last-child {
+  transform: translateX(-100%);
+}
+.revak-saat li {
+  padding-block: 0.4rem;
+}
+.revak-bant {
+  position: relative;
+  display: block;
+  height: 0.6rem;
+  margin-top: 0.25rem;
+  background: var(--surface-muted);
+}
+.revak-bant > i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--muted-foreground);
+}
+.revak-saat li[data-acik] {
+  color: var(--primary);
+}
+.revak-saat li[data-acik] .revak-bant > i {
+  background: var(--primary);
+}
+.revak-simdi {
+  position: absolute;
+  inset-block: 1.4rem 0;
+  width: 2px;
+  background: var(--accent);
+}
+.revak-simdi::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: "";
+}
+.revak-tepelik {
+  display: block;
+  width: 3.5rem;
+  height: 1.75rem;
+  margin: 0 auto 1.25rem;
+  border: 2px solid var(--accent);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+.revak-kapi {
+  position: relative;
+  display: block;
+  width: min(66vw, 18rem);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+/* The door hanger: a slot for the handle at the top. */
+.revak-aski {
+  position: relative;
+  padding: 6.5rem 1.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 7rem 7rem 4px 4px;
+  background: var(--surface);
+}
+.revak-aski::before {
+  position: absolute;
+  inset-block-start: 1.4rem;
+  inset-inline-start: 50%;
+  width: 4.75rem;
+  height: 4.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  content: "";
+  transform: translateX(-50%);
+}
+.revak-kutu {
+  width: 1.6rem;
+  height: 1.6rem;
+  accent-color: var(--primary);
+}
+.kt-kesfet h1 {
+  color: var(--primary);
+  font-weight: 600;
+}
+.kt-hikaye img {
+  border-radius: 999px 999px 0 0;
+}
+section[aria-labelledby^="menu-"] > p {
+  text-align: center;
+}
+/* Keşfet: a letter from the house, set under its arch. */
+.kt-kesfet h1,
+.kt-hikaye {
+  text-align: center;
+}
+.kt-kesfet h1 {
+  font-size: clamp(3.5rem, 15vw, 6rem);
+}
+.kt-hikaye {
+  display: block;
+}
+.kt-hikaye figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+.kt-hikaye figure + div {
+  margin-top: 1.5rem;
+}
+.kt-hikaye div {
+  margin-inline: auto;
+}
+.kt-hikaye h2 {
+  font-size: 2.75rem;
+  font-weight: 600;
+}
+.kt-hikaye ul {
+  justify-content: center;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(4rem, 19vw, 7rem);
+  line-height: 0.95;
+  color: var(--primary);
+  text-align: center;
+}
+.kt-bilgi > section h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--primary);
+  text-align: center;
+}
+/* The card on the desk, under one arch. */
+.kt-bilgi > h1 + p,
+.kt-bilgi > section[aria-labelledby="adres"] {
+  text-align: center;
+}
+.kt-bilgi > p + section {
+  border: 1px solid var(--border);
+  border-radius: 50vw 50vw 0 0;
+  background: var(--surface);
+  padding: 6rem 1.5rem 2rem;
+}

@@ -50,15 +50,15 @@ describe("REQ-023: a new venue in one command", () => {
   });
 
   it("a new theme joins THEMES, the ESLint boundaries and the meta map", () => {
-    expect(addTheme(read("../src/platform/tenant/registry-schema.ts"), "kepce")).toContain(
-      'export const THEMES = ["rakim", "sade", "kepce"] as const;',
+    expect(addTheme(read("../src/platform/tenant/registry-schema.ts"), "kepce")).toMatch(
+      /export const THEMES = \[\s*"rakim",\s*"sade",[^\]]*"kepce",?\s*\] as const;/,
     );
-    expect(addTheme(read("../eslint.config.mjs"), "kepce")).toContain(
-      'const THEMES = ["rakim", "sade", "kepce"];',
+    expect(addTheme(read("../eslint.config.mjs"), "kepce")).toMatch(
+      /const THEMES = \[\s*"rakim",\s*"sade",[^\]]*"kepce",?\s*\];/,
     );
     const meta = addThemeMeta(read("../src/themes/meta.ts"), "kepce");
     expect(meta).toContain('import kepce from "./kepce/meta";');
-    expect(meta).toContain("{ rakim, sade, kepce }");
+    expect(meta).toMatch(/\{\s*rakim,\s*sade,[^}]*kepce,?\s*\}/);
   });
 
   it("renames Sade's identifiers but not Turkish words that contain them", () => {

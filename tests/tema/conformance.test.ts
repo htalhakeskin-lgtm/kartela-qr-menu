@@ -5,14 +5,17 @@ import { describe, expect, it } from "vitest";
 import type { AvailabilityStatus } from "@/platform/menu/availability";
 import type { MenuItem, VenueMenu } from "@/platform/menu/types";
 import { buildVenueView, itemIndex, type VenueView } from "@/platform/menu/view";
-import type { Locale } from "@/platform/tenant/registry-schema";
+import type { Locale, ThemeId } from "@/platform/tenant/registry-schema";
 import { THEMES } from "@/platform/tenant/registry-schema";
 import { baseExploreSlots } from "@/platform/theme/base/explore-slots";
 import { baseSlots } from "@/platform/theme/base/slots";
-import type { ItemCardVariant, StoryProps, ThemeSlots } from "@/platform/theme/contract";
+import type {
+  ItemCardVariant,
+  StoryProps,
+  ThemeModule,
+  ThemeSlots,
+} from "@/platform/theme/contract";
 import { resolveSlot } from "@/platform/theme/lazy-slot";
-import rakim from "@/themes/rakim";
-import sade from "@/themes/sade";
 
 /**
  * BR-TMA-002 (ADR-0003 §4): every theme renders the edge-case fixture without failing and without
@@ -219,13 +222,56 @@ async function loaded(slots: ThemeSlots): Promise<ThemeSlots> {
   return Object.fromEntries(entries) as unknown as ThemeSlots;
 }
 
-const themes: Record<string, ThemeSlots> = {
-  sade: await loaded({ ...baseSlots, ...baseExploreSlots, ...sade.slots }),
-  rakim: await loaded({ ...baseSlots, ...baseExploreSlots, ...rakim.slots }),
-};
+/** Every theme in the registry joins on its own (K-66: one per sample venue). */
+const themes = Object.fromEntries(
+  await Promise.all(
+    THEMES.map(async (id) => {
+      const theme = (await import(`../../src/themes/${id}/index.ts`)) as {
+        default: ThemeModule;
+      };
+      return [
+        id,
+        await loaded({ ...baseSlots, ...baseExploreSlots, ...theme.default.slots }),
+      ] as const;
+    }),
+  ),
+) as Record<ThemeId, ThemeSlots>;
 
 describe.each(THEMES)("BR-TMA-002: theme %s on the edge-case fixture", (id) => {
-  const slots = themes[id]!;
+  const slots = themes[id];
+
+  it("K-66: the theme's own list shows every name and price, and says what is sold out", () => {
+    if (!slots.ItemList) return;
+    const venue = view("tr");
+    const list = (alcohol: boolean, status: AvailabilityStatus | null) =>
+      html(slots.ItemList!, {
+        entries: venue.items
+          .filter((product) => (product.alcohol !== null) === alcohol)
+          .map((product) => ({ item: product, featured: false, status })),
+        section: venue.menus[0]!.sections[0]!,
+        venue,
+        onOpenItem: () => undefined,
+      });
+    for (const product of venue.items) {
+      const out = list(product.alcohol !== null, null);
+      expect(out, product.slug).toContain(product.name.text);
+      expect(out, product.slug).toContain(product.defaultPrice!.amount);
+    }
+    expect(list(false, soldOut).match(/Tükendi/g)).toHaveLength(venue.items.length - 1);
+  });
+
+  it("BR-YSL-004: the theme's opening never carries an alcoholic drink", () => {
+    if (!slots.Opening) return;
+    const out = html(slots.Opening, {
+      venue: view("tr"),
+      now: null,
+      place: null,
+      serving: null,
+      statusOf: () => null,
+      onOpenItem: () => undefined,
+    });
+    expect(out).not.toContain("Kırmızı şarap");
+  });
 
   it.each(["tr", "ar"] as const)(
     "every product card variant shows the name and the price (%s)",

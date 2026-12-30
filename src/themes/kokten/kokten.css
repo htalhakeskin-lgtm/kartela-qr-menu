@@ -1,0 +1,199 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Yapraktan köke” — the page grows downwards: leaf green at the top, soil at the end.
+ */
+:root {
+  --background: #d6ef62;
+  --surface: #f3fbcf;
+  --surface-muted: #c2de42;
+  --foreground: #1c2a0a;
+  --muted-foreground: #3d4d14;
+  --border: #a0be2e;
+  --primary: #1c2a0a;
+  --primary-foreground: #d6ef62;
+  --accent: #234d0f;
+  --accent-foreground: #ffffff;
+  --sold-out: #3d4d14;
+  --focus: #1c2a0a;
+  --radius-sm: 999px;
+  --radius-md: 24px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
+  color-scheme: light;
+}
+
+/*
+ * The page goes down into the ground: each section is a layer with its own set of tokens. The
+ * last layer (and whatever follows the menu) is soil.
+ */
+.kokten-toprak {
+  --background: #2a1a10;
+  --surface: #3b271a;
+  --surface-muted: #4a3322;
+  --foreground: #fdf0dc;
+  --muted-foreground: #e6d2b5;
+  --border: #6b4c35;
+  --primary: #d6ef62;
+  --primary-foreground: #1c2a0a;
+  --accent: #d6ef62;
+  --sold-out: #e6d2b5;
+  --focus: #fdf0dc;
+  background: var(--background);
+  color: var(--foreground);
+}
+.kokten-toprak > * {
+  padding-inline: max(1rem, calc(50vw - 39rem));
+}
+.kokten-toprak > section:not(#yasal) {
+  padding-inline: 0;
+}
+.kokten-toprak .kt-bolum {
+  background: var(--background);
+  color: var(--foreground);
+  padding-inline: max(1rem, calc(50vw - 39rem));
+  padding-bottom: 2.5rem;
+}
+.kt-bolum:nth-of-type(-n + 2) {
+  --foreground: #1c2a0a;
+  --muted-foreground: #2c3a10;
+  --border: #6d9020;
+  --primary: #1c2a0a;
+  --primary-foreground: #d6ef62;
+  --accent: #1c2a0a;
+  --sold-out: #2c3a10;
+  --focus: #1c2a0a;
+}
+.kt-bolum:nth-of-type(1) {
+  --background: #bfe04a;
+}
+.kt-bolum:nth-of-type(2) {
+  --background: #93bf3c;
+}
+.kt-bolum:nth-of-type(3) {
+  --background: #35591c;
+  --border: #5c8638;
+}
+.kt-bolum:nth-of-type(4) {
+  --background: #4d3421;
+  --border: #7d5a3e;
+}
+.kokten-kase {
+  display: block;
+  width: min(100%, 23rem);
+  height: auto;
+  margin: 0.75rem auto 0;
+}
+@media (min-width: 64rem) {
+  .kokten-kase {
+    width: min(100%, 34rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kokten-dus {
+    animation: kokten-dus 300ms ease-out;
+  }
+}
+@keyframes kokten-dus {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+.kokten-yaprak {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  border-radius: 50% 0 50% 0 / 60% 0 60% 0;
+}
+li:nth-child(even) .kokten-yaprak {
+  border-radius: 0 50% 0 50% / 0 60% 0 60%;
+}
+.kokten-sap > li {
+  border-top: 2px solid var(--border);
+}
+@media (min-width: 48rem) {
+  .kokten-sap {
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .kokten-sap > li {
+    break-inside: avoid;
+  }
+  .kokten-sap:has(> li:only-child) {
+    columns: 1;
+    max-width: 38rem;
+  }
+}
+.kt-kesfet h1 {
+  letter-spacing: -0.03em;
+}
+.kt-hikaye img {
+  border-radius: 28% 0 28% 0;
+}
+/* Keşfet: the same way down, one layer per story. */
+.kt-kesfet {
+  overflow-x: clip;
+}
+.kt-kesfet h1 {
+  padding-bottom: 1.5rem;
+  font-size: clamp(3rem, 15vw, 8rem);
+}
+.kt-kesfet > div > * {
+  margin-inline: calc(50% - 50vw);
+  border: 0;
+  padding-inline: max(1rem, calc(50vw - 29rem));
+}
+.kt-kesfet > div > :nth-child(1) {
+  background: #bfe04a;
+}
+.kt-kesfet > div > :nth-child(n + 2) {
+  --background: #35591c;
+  --foreground: #fdf0dc;
+  --muted-foreground: #e6d2b5;
+  --border: #5c8638;
+  --focus: #fdf0dc;
+  background: var(--background);
+  color: var(--foreground);
+}
+.kt-hikaye h2 {
+  font-size: 2.25rem;
+  line-height: 1.05;
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3rem, 15vw, 6rem);
+  line-height: 0.95;
+}
+.kt-bilgi > section h2 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+/* Down through the soil, like the bowl. */
+.kt-bilgi > section {
+  margin-top: 0;
+  border: 0;
+  background: var(--surface-muted);
+  padding: 1.75rem 1.25rem;
+}
+.kt-bilgi > p + section {
+  margin-top: 2rem;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface);
+}
+.kt-bilgi > section[aria-labelledby="iletisim"] {
+  background: #93bf3c;
+}
+.kt-bilgi > section:last-of-type {
+  border-radius: 0 0 28px 28px;
+}

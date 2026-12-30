@@ -46,7 +46,24 @@ const platformScopeImport = {
 };
 
 /** BR-TMA-001 (ADR-0003): a theme never imports another theme, nor the server layer. */
-const THEMES = ["rakim", "sade"]; // pnpm tema:yeni appends (D-21)
+const THEMES = [
+  "rakim",
+  "sade",
+  "merdane",
+  "hasat",
+  "yosun",
+  "perde",
+  "livar",
+  "makam",
+  "kivilcim",
+  "imbik",
+  "peksimet",
+  "sahanda",
+  "duble",
+  "sezlong",
+  "revak",
+  "kokten",
+]; // pnpm tema:yeni appends (D-21)
 const themeBoundaries = THEMES.map((theme) => ({
   files: [`src/themes/${theme}/**/*.{ts,tsx}`],
   rules: {

@@ -7,7 +7,6 @@ Sade'nin tek kök düzeni bütün Sade mekânlarına hizmet eder; `next/font` ö
 | `inter-tr.woff2` | `varsayilan` | [google/fonts `ofl/inter/Inter[opsz,wght].ttf`](https://github.com/google/fonts/tree/main/ofl/inter): `opsz` 14'e sabit, ağırlık 400–700 | SIL OFL 1.1 (`OFL-inter.txt`) |
 | `plex-sans-tr.woff2` | `tezgah` | [google/fonts `ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf`](https://github.com/google/fonts/tree/main/ofl/ibmplexsans): `wdth` 100'e sabit, ağırlık 400–600 | SIL OFL 1.1 (`OFL-ibm-plex-sans.txt`) |
 | `plex-sans-arabic-regular.woff2`, `-semibold.woff2` | `tezgah`, yalnız Arapça sayfa | [google/fonts `ofl/ibmplexsansarabic`](https://github.com/google/fonts/tree/main/ofl/ibmplexsansarabic) Regular / SemiBold | SIL OFL 1.1 (`OFL-ibm-plex-sans.txt`) |
-| `fraunces-tr.woff2`, `playfair-tr.woff2`, `bricolage-tr.woff2`, `barlow-condensed-tr.woff2` | Örnek mekânların başlık yazısı (`display`, K-64); yalnız o mekânda ön yüklenir | google/fonts `ofl/fraunces`, `ofl/playfairdisplay`, `ofl/bricolagegrotesque`, `ofl/barlowcondensed`; aynı `$U` alt kümesi | SIL OFL 1.1 (`OFL-fraunces.txt`, `OFL-playfair.txt`, `OFL-bricolage.txt`, `OFL-barlow.txt`) |
 
 Latin karakterler Rakım'ınkiyle aynı (`src/themes/rakim/fonts/README.md`), `₺` dahil (Inter ve Plex'te doğru çizim). Arapça: temel Arapça harfler, harekeler, Arapça rakamlar ve noktalama, sunum biçimleri B.
 

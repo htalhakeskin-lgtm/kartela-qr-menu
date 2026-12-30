@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "sahanda",
   name: "Sahanda",
   kind: "breakfast",
-  theme: "sade",
+  theme: "sahanda",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["sahanda-kartela.vercel.app"],
   mode: "demo",
-  look: "zeytin",
 });

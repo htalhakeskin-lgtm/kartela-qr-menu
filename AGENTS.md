@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Proje
 
-Kafe, restoran ve bar gibi mekânlar için QR ile açılan dijital menü. Tek Next.js uygulaması; her mekân kendi alan adında, kendi temasıyla bağımsız bir site gibi görünür (alan adına göre kiracı). Asıl çıktı altyapıdır: menü motoru, tema sözleşmesi, kiracı yalıtımı ve `pnpm mekan:yeni`. İlk mekân üçüncü dalga kahveci **Rakım** (özel tema "Demleme Defteri"); deneme mekânı **Kepçe** esnaf lokantası (hazır tema Sade, TR + EN + AR). Kalan 14 mekân türünün örnekleri hazır temada (D-41…D-54).
+Kafe, restoran ve bar gibi mekânlar için QR ile açılan dijital menü. Tek Next.js uygulaması; her mekân kendi alan adında, kendi temasıyla bağımsız bir site gibi görünür (alan adına göre kiracı). Asıl çıktı altyapıdır: menü motoru, tema sözleşmesi, kiracı yalıtımı ve `pnpm mekan:yeni`. İlk mekân üçüncü dalga kahveci **Rakım** (özel tema "Demleme Defteri"); deneme mekânı **Kepçe** esnaf lokantası (hazır tema Sade, TR + EN + AR). Kalan 14 mekân türünün örneklerinin her biri kendi özel temasında (D-41…D-54, K-66, plan §11.9).
 
 - Plan (tek doğru kaynak): [docs/proje-plani.md](docs/proje-plani.md)
 - İlerleme ve sıradaki dilim: [docs/ilerleme.md](docs/ilerleme.md)
@@ -62,6 +62,7 @@ tests/e2e/ · tests/integration/     Playwright · Vitest + PostgreSQL (kiracı 
 - **Mekân yönlendirmesi:** `proxy.ts` DEĞİL; `next.config.ts` `rewrites.beforeFiles` alan adı koşullu kuralları (`src/platform/tenant/rewrites.ts`), derleme anında `content/mekanlar/index.ts` kaydından (ADR-0002 v2, K-39). Kurallar zincirlenir: sıra ve `tema-` dışlaması korunur. Yeni mekân kaydı: `content/mekanlar/{ad}/mekan.ts` + `index.ts`. Önizleme: `?mekan={ad}` / `?mekan=platform`, ya da `/m/{ad}/`.
 - **Kiracı:** her mekân sorgusu `withVenue()` kapsamında (`@/server/db/tenant`; işlem içinde `app_rw` rolü + `app.venue_id`, K-41); kiracı tabloları `src/server/db/tenant/tables/`'ta, başka yerden içe aktarılamaz (ESLint). RLS (ENABLE + FORCE) ve `(venue_id, id)` bileşik FK (ADR-0004). Yeni kiracı tablosu `tests/integration/tenant/fixtures.ts`'e fikstür ister. Önbellek etiketleri mekân önekli: `menu:{mekan}`.
 - **Kip:** `DEMO_MODE` yok. Platform işlemleri `PLATFORM_DEMO` ile; ziyaretçi davranışı (noindex, demo notu) mekânın `venues.mode` alanıyla (K-06).
+- **Tekrar yok (K-66):** her mekânın iskeleti (`Opening`, `ItemList`, `MenuHeading`, `MenuFrame`) ve imza etkileşimi kendine ait; aynı düzenin renk değiştirmiş hâli kabul edilmez. Alkollü ürün açılışa ve imzaya girmez.
 - **Temalar birbirine dokunmaz:** bir tema başka temanın klasöründen içe aktaramaz. Her rotanın girişine giren dosyalar (`global-not-found`, `global-error`) hiçbir paylaşılan CSS ya da `next/font` içe aktarmaz; aktarırsa o yazı tipi bütün mekânlarda ön yüklenir (Faz 3 ölçümü, K-35). Rota grubundaki meta görsel dosyaları karmalı adres alır; sabit adres gerekiyorsa rota işleyicisi ya da `public/` kullanılır.
 - **Menü sayfaları statik:** saat, bağlam (`?b=`), Seçtiklerim istemcide (ADR-0005). Statik CSP `'unsafe-inline'` taşır; betik özeti EKLENMEZ (K-33).
 - **Görseller:** stok görsel Unsplash / Pexels CDN'inden özel yükleyiciyle (`src/lib/image-loader.ts`); Vercel görsel optimizasyonu kullanılmaz (K-16).

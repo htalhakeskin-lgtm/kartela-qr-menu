@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "livar",
   name: "Livar Balık",
   kind: "fish",
-  theme: "sade",
+  theme: "livar",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["livar-kartela.vercel.app"],
   mode: "demo",
-  look: "liman",
 });

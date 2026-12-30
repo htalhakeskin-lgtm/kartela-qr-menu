@@ -97,14 +97,17 @@ Ardından adları değiştirir ve `THEMES`, ESLint tema sınırları ile `src/th
 
 - token'lar ve akşam takımı `{id}.css`'te,
 - yazı tipi `fonts.ts`'te,
-- yuvalar `slots/`'ta (örnek: `src/themes/rakim`).
+- iskelet: `Opening` (açılış ve imza etkileşimi), `ItemList`, `MenuHeading`, `MenuFrame` yuvalarında,
+- yuvalar `slots/`'ta (örnek: `src/themes/duble`, `src/themes/revak`).
+
+Konsept "misafir ilk neyi yapıyor" sorusuyla başlar (plan §11.9'daki on dört örnek). İmza için `tests/e2e/imza.spec.ts`'e bir test, `bundle-isolation.spec.ts`'e temanın işareti eklenir.
 
 Bir tema başka temanın klasöründen içe aktarma yapamaz. Rota girişindeki dosyalar paylaşılan CSS ya da yazı tipi içe aktarmaz (K-35).
 
 Mekânı yeni temaya almak için `mekan.ts`'te `theme: "{id}"` yazın; yeni mekânda da `pnpm mekan:yeni --tema {id}` kullanabilirsiniz.
 
-## Görünüm seçmek ve yeni görünüm eklemek (K-64)
+## Görünüm seçmek ve yeni görünüm eklemek (K-62)
 
-Var olan görünümler `src/themes/sade/looks.ts` içindedir; mekân kaydına `look: "…"` yazmak yeter. Yeni görünüm için: `looks.ts`'e başlık yazısı ve yerleşimi, `look-colors.ts`'e açık ve koyu renkleri yazın, `pnpm sade:gorunum` ile `sade.css`'i üretin, `pnpm test` ile kontrast ve uyum testini koşun.
+Hazır tema Sade'nin iki görünümü var (`varsayilan`, `tezgah`); `src/themes/sade/looks.ts` içindedir; mekân kaydına `look: "…"` yazmak yeter. Yeni görünüm için: `looks.ts`'e başlık yazısı ve yerleşimi, `look-colors.ts`'e açık ve koyu renkleri yazın, `pnpm sade:gorunum` ile `sade.css`'i üretin, `pnpm test` ile kontrast ve uyum testini koşun.
 
 Kısa içerik dosyası için `content/mekanlar/_yazim.ts` yardımcıları: `yemek`, `icecek`, `alkol`, `boy`, `foto`, `saat`, `sss`. Metin `"Türkçe|English"` biçimindedir. Örnek: `content/mekanlar/merdane/`.

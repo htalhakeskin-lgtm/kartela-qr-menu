@@ -1,8 +1,8 @@
 # Kartela — çok mekânlı QR menü platformu
 
-Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **14 örnek mekân** (makarnacıdan otel oda servisine, platform ana sayfasında) · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
+Kafe, restoran ve barlar için QR ile açılan, her mekânın kendi alan adında ve kendi temasıyla çalışan dijital menü altyapısı. **Platform:** https://kartela-platform.vercel.app · **Rakım** (özel tema): https://rakim-kahve.vercel.app · **Kepçe** (hazır tema Sade, TR / EN / AR): https://kepce-lokanta.vercel.app · **14 örnek mekân** (makarnacıdan otel oda servisine; her biri kendi özel temasıyla, platform ana sayfasında) · **Panel:** https://kartela-platform.vercel.app/panel (giriş sayfasındaki demo hesap düğmeleriyle)
 
-![Kartela: platform tanıtımı ve Kepçe'nin günün menüsü](portfolyo/mockup/01-kapak.png)
+![Kartela: on altı mekânın vitrini ve Duble Burger'in menüsü](portfolyo/mockup/01-kapak.png)
 
 > Gösterim amaçlı demo. Platform, mekânlar, kişiler ve fiyatlar kurgusaldır.
 
@@ -26,7 +26,7 @@ Planın tamamı: [docs/proje-plani.md](docs/proje-plani.md). Vaka çalışması:
 
 ![Rakım: gündüz menüsü, kahve özelleştirici, akşam takımı](portfolyo/mockup/02-rakim-uclu.png)
 
-![Aynı motor, iki mekân: Rakım, Kepçe ve Kepçe Arapça](portfolyo/mockup/03-iki-mekan.png)
+![On altı mekânın menüsü yan yana](portfolyo/mockup/04-on-alti-mekan.png)
 
 Telefon kayıtları: [Rakım](portfolyo/video/rakim-telefon.webm) · [Kepçe](portfolyo/video/kepce-telefon.webm). Bütün ekranlar `pnpm db:reset && pnpm screenshots` ile `portfolyo/screenshot/`'a üretilir.
 

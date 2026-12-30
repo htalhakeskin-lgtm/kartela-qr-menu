@@ -20,30 +20,23 @@ const PORT = process.env.PORT ?? "3020";
 const WIDTHS = [640, 960];
 const SHOTS = [
   // 10:30 in Istanbul: the morning menu is open, Rakım's day set.
-  { name: "rakim-gunduz", url: `http://rakim.localhost:${PORT}/`, at: "2026-12-08T07:30:00Z" },
+  { name: "rakim-gunduz", url: `http://rakim.localhost:${PORT}/`, at: "2027-01-05T07:30:00Z" },
   // 21:30: Rakım's evening set ("Gece defteri"), scrolled to the espresso bar so it does not
   // repeat the day shot's opening frame.
   {
     name: "rakim-aksam",
     url: `http://rakim.localhost:${PORT}/`,
-    at: "2026-12-08T18:30:00Z",
+    at: "2027-01-05T18:30:00Z",
     scrollTo: "Espresso",
   },
   {
     name: "rakim-kesfet",
     url: `http://rakim.localhost:${PORT}/kesfet`,
-    at: "2026-12-08T11:00:00Z",
+    at: "2027-01-05T11:00:00Z",
   },
-  // Kepçe on Sade's "tezgah" look (D-39): a Tuesday 12:30, scrolled to today's pots. The menu of
-  // the day holds the 14 business days after the seed: the day must fall inside that window.
-  {
-    name: "kepce-tezgah",
-    url: `http://kepce.localhost:${PORT}/`,
-    at: "2026-12-15T09:30:00Z",
-    scrollTo: "Günün tenceresi",
-    scrollLevel: 2,
-    offset: 96,
-  },
+  // Kepçe on Sade's tray opening (K-66): a Tuesday 12:30. The menu of the day holds the 14 business
+  // days after the seed: the day must fall inside that window.
+  { name: "kepce-tezgah", url: `http://kepce.localhost:${PORT}/`, at: "2027-01-05T09:30:00Z" },
 ];
 
 /** The sample venues (D-41…D-54): the first screen of the menu, one per kind of place. */
@@ -53,7 +46,7 @@ for (const slug of SAMPLES.split(" ")) {
   SHOTS.push({
     name: slug,
     url: `http://${slug}.localhost:${PORT}/`,
-    at: "2026-12-15T09:30:00Z",
+    at: "2027-01-05T09:30:00Z",
   });
 }
 

@@ -11,7 +11,7 @@ test("REQ-034: the phone shows the dominant image in the first screen (GK-01)", 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const hero = page.getByRole("img", { name: /Rakım'ın telefonda açılan menüsü/ });
+  const hero = page.getByRole("img", { name: /^Rakım.* menüsünün telefondaki ilk ekranı/ });
   await expect(hero).toBeVisible();
   const box = await hero.boundingBox();
   expect(box).not.toBeNull();
@@ -20,25 +20,16 @@ test("REQ-034: the phone shows the dominant image in the first screen (GK-01)", 
   expect(Math.min(box!.y + box!.height, 844) - box!.y).toBeGreaterThan(844 * 0.5);
 });
 
-test("REQ-034: showcase, case study and the request's path are on the page", async ({ page }) => {
+test("REQ-034: the venues, case study and the request's path are on the page", async ({ page }) => {
   await page.goto("/");
-  for (const name of [
-    "Aynı motor, ayrı mekânlar",
-    "On dört mekân türü daha",
-    "Vaka çalışması",
-    "Bir isteğin yolu",
-  ]) {
+  for (const name of ["Tasarım ilk ekranda bitmez", "Vaka çalışması", "Bir isteğin yolu"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   // Every venue of the registry is shown, except the test fixture ("ornek").
-  const samples = venues.filter(({ slug }) => !["rakim", "kepce", "ornek"].includes(slug));
-  expect(samples).toHaveLength(14);
-  await expect(page.getByRole("heading", { level: 3 })).toHaveText([
-    "Rakım · akşam",
-    "Rakım · Keşfet",
-    "Kepçe · hazır tema Sade",
-    ...samples.map(({ name }) => name),
-  ]);
+  const shown = venues.filter(({ slug }) => slug !== "ornek").map(({ name }) => name);
+  expect(shown).toHaveLength(16);
+  const cards = page.getByRole("list", { name: "Mekânlar" }).getByRole("heading", { level: 2 });
+  expect((await cards.allTextContents()).sort()).toEqual(shown.sort());
   await expect(page.getByRole("link", { name: "Rakım'ın menüsünü açın" })).toHaveAttribute(
     "href",
     /rakim/,

@@ -15,6 +15,21 @@ import { venueHost } from "./routes";
  */
 const THEME_MARKERS: Record<string, readonly string[]> = {
   rakim: ["rakim-urun-gorseli"],
+  // The sample venues' own openings (K-66).
+  merdane: ["merdane-kesim"],
+  hasat: ["hasat-takvim"],
+  yosun: ["yosun-ray"],
+  perde: ["perde-sahne"],
+  livar: ["livar-terazi"],
+  makam: ["makam-tepsi"],
+  kivilcim: ["kivilcim-izgara"],
+  imbik: ["imbik-harita"],
+  peksimet: ["peksimet-tahta"],
+  sahanda: ["sahanda-sofra"],
+  duble: ["duble-burger"],
+  sezlong: ["sezlong-semsiye"],
+  revak: ["revak-kemerler"],
+  kokten: ["kokten-kase"],
 };
 
 /**

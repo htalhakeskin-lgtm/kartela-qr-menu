@@ -138,6 +138,19 @@ Karar mantığı §4: (1) Ziyaretçi büyüyen kişisel veriyi tekrar görmüyor
 
 **Deneme mekânı riski:** Türk ev yemekleri (kuru fasulye, karnıyarık, sütlaç) için tek seri stok fotoğraf bulmak zordur. Hazır temanın fotoğrafsız ürün görünümü bu yüzden birinci sınıf tasarlanır; deneme mekânı fotoğrafı az bir mekân olarak kurgulanabilir (konsept önerisinde netleşir).
 
+## 10. Örnek mekân temaları için tarama (2026-12-30, K-66)
+
+| Bakılan | Görülen | Kullanıldığı yer |
+|---|---|---|
+| [American Bar, Gleneagles](https://www.theworlds50best.com/stories/News/the-american-bar-gleneagles-best-cocktail-menu-2023.html) ve [sekiz kokteyl menüsü](https://www.theworlds50best.com/stories/News/8-outstanding-cocktail-menus-from-around-the-world.html) | Menü bir liste değil, bir fikrin etrafında kurulan nesne; tat ve doku haritaları | İmbik tat haritası, Perde oyun programı |
+| [Freytag Anderson, burger kimliği](https://www.creativeboom.com/work/freytag-andersons-bold-confident-and-minimalist-identity-for-a-no-nonsense-burger/) · MEATliquor | Tek düz renk, tabela yazısı, süs yok | Duble |
+| [Crumbwell ve fırın siteleri](https://insidea.com/website-design-examples/cafe-and-bakery/crumbwell) · Poilâne | Ürün ve saat önde; ekmeğin günlük ritmi | Peksimet kalkış panosu |
+| [Tarladan sofraya menüler](https://pos.toasttab.com/blog/on-the-line/farm-to-table-menu) · noma | Menü mevsime ve üreticiye bağlı | Hasat takvimi |
+| [Otel QR menüleri](https://en.qrcode-gen.com/blog/impress-your-guests-customize-qr-code-menus-to-match-your-hotel-s-theme-and-style) · sketch | Otelin mimari dili menüye taşınıyor | Revak kemerleri |
+| Sushi Noz · Padella · Dishoom · Scorpios · Develi · Smokestak · Mildreds · Tayēr | Sırasıyla: karanlıkta tek fotoğraf; iki renk baskı; hikâyeli tipografi; kum tonu ve yer duygusu; ocak kültürü; kömür ve kor; renkli bitkisel mutfak; malzeme odaklı kokteyl | Yosun, Merdane, Makam, Şezlong, Kıvılcım, Kökten, İmbik |
+
+**Ortak eksik:** İncelenen dijital menülerin çoğu bir PDF'in ya da tek bir listenin ekrana taşınmış hâli; konuya özgü tek bir etkileşim taşıyan az. Fark bu yüzden imza etkileşimine kondu. Referanslardan görsel, metin ya da marka öğesi alınmadı.
+
 ## Kaynaklar
 
 - Fiyat Etiketi Yönetmeliğinde Değişiklik (RG 33044, 11.10.2025) — https://ozay.av.tr/publication/fiyat-etiketi-yonetmeligi-nde-yapilan-onemli-degisiklikler — 2026-11-04

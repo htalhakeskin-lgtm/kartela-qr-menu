@@ -38,7 +38,7 @@ export function BaseStory({ story, venue, layout, headingLevel, index }: StoryPr
   return (
     <article
       aria-labelledby={`hikaye-${story.id}`}
-      className={`py-10 md:py-16 ${magazine ? "md:grid md:grid-cols-2 md:items-start md:gap-10" : ""}`}
+      className={`kt-hikaye py-10 md:py-16 ${magazine ? "md:grid md:grid-cols-2 md:items-start md:gap-10" : ""}`}
     >
       {story.cover ? (
         <figure className={magazine && index % 2 === 1 ? "md:order-2" : undefined}>

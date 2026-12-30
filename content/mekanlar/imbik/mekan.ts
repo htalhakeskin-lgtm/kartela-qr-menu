@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "imbik",
   name: "İmbik",
   kind: "cocktail_bar",
-  theme: "sade",
+  theme: "imbik",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["imbik-kartela.vercel.app"],
   mode: "demo",
-  look: "bakir",
 });

@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "peksimet",
   name: "Peksimet Fırın",
   kind: "bakery",
-  theme: "sade",
+  theme: "peksimet",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["peksimet-kartela.vercel.app"],
   mode: "demo",
-  look: "kabuk",
 });

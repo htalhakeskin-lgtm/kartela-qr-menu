@@ -9,8 +9,8 @@ Bir QR menü altyapısı, birbirine hiç benzemeyen mekânlara (üçüncü dalga
 ## Yaklaşım
 
 1. **Görünümsüz çekirdek.** Menü motoru (pencereler, fiyat türleri, ürün kurucu, alerjenler, çeviri ve düşme, müsaitlik, ilişkiler) hiçbir tema bileşeni içermez. Temalar çekirdekten görünüm modeli alır ve sözleşmedeki yuvaları doldurur.
-2. **Tema başına rota ağacı.** `tema-rakim/` ve `tema-sade/` ayrı kök düzenlerdir. Alan adı, derleme anında üretilen yeniden yazma kurallarıyla doğru ağaca gider; ara katman çalışmaz. Böylece bir mekânın sayfası başka temanın kodunu ve yazı tipini taşımaz.
-3. **İki tema türü.** Özel tema (Rakım "Demleme Defteri": kendi bileşenleri, imza etkileşimleri) ve hazır tema (Sade). Hazır temanın mekâna özel ayarı serbest renk seçimi değil, temanın tanımladığı adlı görünümlerdir (Kepçe: `tezgah`); her görünüm kontrast testinden geçer.
+2. **Tema başına rota ağacı.** Her tema (`tema-rakim/`, `tema-duble/`, `tema-sade/` …) ayrı kök düzendir. Alan adı, derleme anında üretilen yeniden yazma kurallarıyla doğru ağaca gider; ara katman çalışmaz. Böylece bir mekânın sayfası başka temanın kodunu ve yazı tipini taşımaz.
+3. **İki tema türü.** Özel tema (kendi iskeleti, bileşenleri ve imza etkileşimi) ve hazır tema (Sade). On altı mekânın on beşi özel temada: burger kat kat kurulur, balık terazide tartılır, plajda şemsiye haritadan seçilir. İlk denemede on dört mekân hazır temanın renk değiştirmiş hâliydi ve hepsi aynı siteye benziyordu; fark ancak iskelet ve ilk dokunuş değişince ortaya çıktı. Hazır temanın mekâna özel ayarı serbest renk seçimi değil, temanın tanımladığı adlı görünümlerdir (Kepçe: `tezgah`); her görünüm kontrast testinden geçer.
 4. **Kiracı yalıtımı.** Kapsamlı sorgu (`withVenue`), bileşik yabancı anahtar, satır düzeyi güvenlik; önbellek etiketleri mekân önekli.
 5. **Statik menü.** Menü sayfaları önceden üretilir; saat, masa bağlamı ve seçimler tarayıcıda çözülür. Değişiklikte yalnızca o mekânın etiketi yenilenir.
 
@@ -26,7 +26,7 @@ Bir QR menü altyapısı, birbirine hiç benzemeyen mekânlara (üçüncü dalga
 | Paket yalıtımı | Başka temanın modülü ve yazı tipi: 0 bayt (e2e) |
 | Lighthouse (mobil, ortanca) | Menü sayfaları 0,92–0,96 performans; erişilebilirlik ve iyi uygulamalar 1,00 |
 | Kiracı tabloları | 31, hepsi RLS altında; sızıntı takımı her tabloyu dener |
-| Test | 471 birim + entegrasyon, 748 uçtan uca |
+| Test | 691 birim + entegrasyon; uçtan uca takım her mekânı mobil ve masaüstünde dener |
 
 ## Öğrenilenler
 

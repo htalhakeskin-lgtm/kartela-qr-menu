@@ -1,0 +1,159 @@
+@import "tailwindcss" source(none);
+@import "../../platform/theme/base/base.css";
+@import "../../platform/theme/base/theme.css";
+
+/* Only the classes this theme can render: another theme's never reach its stylesheet (K-66). */
+@source "../../platform/theme";
+@source "../../components";
+@source "./";
+
+/*
+ * “Lezzet haritası” — a flavour lab: lilac paper, aubergine ink, drinks plotted on two axes.
+ */
+:root {
+  --background: #ebe4f4;
+  --surface: #f8f4fc;
+  --surface-muted: #dbd0ea;
+  --foreground: #241233;
+  --muted-foreground: #594770;
+  --border: #c2b2d8;
+  --primary: #5a1f8a;
+  --primary-foreground: #ffffff;
+  --accent: #5a1f8a;
+  --accent-foreground: #ffffff;
+  --sold-out: #594770;
+  --focus: #241233;
+  --radius-sm: 24px;
+  --radius-md: 24px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  color-scheme: light;
+}
+
+/* Graph paper with two axes; the drinks are drops on it. */
+.imbik-harita {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 40rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    linear-gradient(var(--foreground) 0 0) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(var(--foreground) 0 0) 50% 50% / 2px 100% no-repeat,
+    linear-gradient(var(--border) 1px, transparent 1px) 50% 50% / 12.5% 12.5%,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 50% 50% / 12.5% 12.5%,
+    var(--surface);
+}
+.imbik-eksen {
+  position: absolute;
+  padding: 0.1rem 0.6rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.imbik-sol {
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+}
+.imbik-sag {
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}
+.imbik-alt {
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+.imbik-ust {
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+.imbik-damla {
+  position: absolute;
+  display: grid;
+  max-width: 11rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0.4rem;
+  font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  transform: translate(-50%, 50%);
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.imbik-damla[aria-pressed="true"] {
+  z-index: 1;
+  outline: 3px solid var(--foreground);
+  outline-offset: 4px;
+  transform: translate(-50%, 50%) scale(1.1);
+}
+.kt-hikaye img {
+  border-radius: 28px;
+}
+@media (min-width: 64rem) {
+  .imbik-harita {
+    aspect-ratio: 3 / 2;
+  }
+  .imbik-damla {
+    max-width: 8.5rem;
+  }
+}
+/* Keşfet: tasting notes on rounded cards. */
+.kt-kesfet h1 {
+  font-size: clamp(3rem, 14vw, 7rem);
+  font-weight: 800;
+}
+.kt-kesfet > div {
+  border: 0;
+}
+.kt-hikaye {
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface);
+  padding: 1rem 1rem 1.75rem;
+}
+.kt-hikaye h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+@media (min-width: 48rem) {
+  .kt-hikaye {
+    padding: 2rem;
+  }
+}
+
+/* Bilgi: the same facts in this venue's hand. */
+.kt-bilgi h1 {
+  font-size: clamp(3rem, 15vw, 6rem);
+  line-height: 0.95;
+}
+.kt-bilgi > section h2 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.kt-bilgi > section {
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface);
+  padding: 1.5rem;
+}
+.kt-bilgi a {
+  border-radius: 999px;
+}
+@media (min-width: 48rem) {
+  .kt-bilgi {
+    max-width: 60rem;
+  }
+  .kt-bilgi > section {
+    padding: 2rem 2.5rem;
+  }
+}

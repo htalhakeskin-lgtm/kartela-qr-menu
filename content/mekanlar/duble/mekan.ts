@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "duble",
   name: "Duble Burger",
   kind: "burger",
-  theme: "sade",
+  theme: "duble",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["duble-kartela.vercel.app"],
   mode: "demo",
-  look: "hardal",
 });

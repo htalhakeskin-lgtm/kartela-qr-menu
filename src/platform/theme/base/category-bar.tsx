@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { uiText } from "../../i18n/ui";
 import type { CategoryBarProps } from "../contract";
+import { useActiveSection } from "./active-section";
 import { T } from "./text";
 
 /**
@@ -11,47 +12,15 @@ import { T } from "./text";
  * of the section in view is marked and kept visible. Plain anchor links: works without JavaScript.
  */
 export function BaseCategoryBar({ sections, venue }: CategoryBarProps) {
-  const [active, setActive] = useState<string | null>(null);
+  const active = useActiveSection(sections);
   const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const targets = sections
-      .map((section) => document.getElementById(`bolum-${section.id}`))
-      .filter((element): element is HTMLElement => element !== null);
-    // The marked section is the last one whose top has passed 40 % of the screen; above the
-    // first section (the page's opening, the daily menu) none is marked. Worked out from the
-    // scroll position on every frame that scrolls, so scrolling back up clears a stale mark — an
-    // intersection observer only reports sections entering its band, never "none any more".
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.4;
-      let current: string | null = null;
-      // At the foot of the page a short last section never reaches the line: the last one on
-      // screen is marked instead.
-      const atEnd =
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const limit = atEnd ? window.innerHeight : line;
-      for (const target of targets) {
-        if (target.getBoundingClientRect().top <= limit) current = target.id.replace("bolum-", "");
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-    };
-  }, [sections]);
-
-  useEffect(() => {
-    if (!active) return;
+    // Above the first section nothing is marked: the bar goes back to its start.
+    if (!active) {
+      bar.current?.scrollTo({ left: 0, top: 0 });
+      return;
+    }
     bar.current
       ?.querySelector(`[data-bolum="${active}"]`)
       ?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });

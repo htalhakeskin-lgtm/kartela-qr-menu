@@ -5,14 +5,14 @@
       "dosya": "01-rakim-menu-mobil",
       "yol": "http://rakim.localhost:3020/",
       "cihaz": "mobil",
-      "saat": "2026-12-14T14:00",
+      "saat": "2027-01-05T14:00",
       "tamSayfa": true
     },
     {
       "dosya": "02-rakim-ozellestirici-mobil",
       "yol": "http://rakim.localhost:3020/#urun-latte",
       "cihaz": "mobil",
-      "saat": "2026-12-14T14:00",
+      "saat": "2027-01-05T14:00",
       "hazirla": [
         {
           "bekle": "role=dialog"
@@ -24,45 +24,45 @@
       "yol": "http://rakim.localhost:3020/kesfet",
       "cihaz": "masaustu",
       "tamSayfa": true,
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     },
     {
       "dosya": "04-rakim-kesfet-mobil",
       "yol": "http://rakim.localhost:3020/kesfet",
       "cihaz": "mobil",
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     },
     {
       "dosya": "05-rakim-aksam-mobil",
       "yol": "http://rakim.localhost:3020/",
       "cihaz": "mobil",
-      "saat": "2026-12-14T20:30"
+      "saat": "2027-01-05T20:30"
     },
     {
       "dosya": "06-kepce-gunun-menusu-mobil",
       "yol": "http://kepce.localhost:3020/",
       "cihaz": "mobil",
-      "saat": "2026-12-14T12:30",
+      "saat": "2027-01-05T12:30",
       "tamSayfa": true
     },
     {
       "dosya": "07-kepce-gunun-menusu-ar-mobil",
       "yol": "http://kepce.localhost:3020/ar",
       "cihaz": "mobil",
-      "saat": "2026-12-14T12:30"
+      "saat": "2027-01-05T12:30"
     },
     {
       "dosya": "08-kepce-menu-masaustu",
       "yol": "http://kepce.localhost:3020/",
       "cihaz": "masaustu",
-      "saat": "2026-12-14T12:30"
+      "saat": "2027-01-05T12:30"
     },
     {
       "dosya": "09-panel-musaitlik-mobil",
       "yol": "/panel/rakim/musaitlik",
       "cihaz": "mobil",
       "hesap": "Rakım · sahip",
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     },
     {
       "dosya": "10-panel-toplu-fiyat-masaustu",
@@ -98,7 +98,7 @@
           "git": "a:has-text('Kartları aç')"
         }
       ],
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     },
     {
       "dosya": "12-kapi-onu-listesi-masaustu",
@@ -128,13 +128,13 @@
       "yol": "/",
       "cihaz": "masaustu",
       "tamSayfa": true,
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     },
     {
       "dosya": "16-platform-mobil",
       "yol": "/",
       "cihaz": "mobil",
-      "saat": "2026-12-14T14:00"
+      "saat": "2027-01-05T14:00"
     }
   ]
 }

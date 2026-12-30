@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "hasat",
   name: "Hasat",
   kind: "restaurant",
-  theme: "sade",
+  theme: "hasat",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["hasat-kartela.vercel.app"],
   mode: "demo",
-  look: "pancar",
 });

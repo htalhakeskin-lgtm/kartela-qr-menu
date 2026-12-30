@@ -5,10 +5,9 @@ export default defineVenue({
   slug: "revak",
   name: "Revak Otel",
   kind: "room_service",
-  theme: "sade",
+  theme: "revak",
   locales: ["tr", "en"],
   defaultLocale: "tr",
   domains: ["revak-kartela.vercel.app"],
   mode: "demo",
-  look: "avlu",
 });
