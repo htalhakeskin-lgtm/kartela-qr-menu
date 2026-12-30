@@ -79,7 +79,9 @@ export function HomeMotion() {
           if (target.dataset.say !== undefined) count(target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      // Everything above the screen counts as reached: a fast scroll on a slow phone skips frames,
+      // and what it jumped over must not stay hidden.
+      { rootMargin: "1000000px 0px -8% 0px" },
     );
     for (const element of below) entering.observe(element);
     const staging = new IntersectionObserver((entries) => {
