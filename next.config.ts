@@ -81,6 +81,9 @@ const nextConfig: NextConfig = {
     // Panel photo uploads (D-28, plan K-51): under Vercel's 4.5 MB request body limit; the
     // browser scales a larger file to 2560 px before it sends it.
     serverActions: { bodySizeLimit: "4mb" },
+    // Off on purpose (K-67): Vercel restores .next/cache, and a warm build shipped the previous
+    // sade.css and rakim.css beside the new markup. A cold build is about a minute longer.
+    turbopackFileSystemCacheForBuild: false,
   },
   typedRoutes: true,
   // Pages read content/ (legal texts now; venue content from D-04) with "use cache"; a
