@@ -13,6 +13,7 @@ export default defineVenue({
   defaultLocale: "tr",
   domains: ["kepce-lokanta.vercel.app"],
   mode: "demo",
+  home: true,
   // Sade'nin "Tezgâh camı" görünümü (D-39, K-62): krem, lacivert, domates; IBM Plex; iki fiyat sütunu.
   look: "tezgah",
 });

@@ -11,8 +11,8 @@ const demo = process.env.PLATFORM_DEMO !== "false";
 const port = process.env.LHCI_PORT ?? "3020";
 const base = `http://localhost:${port}`;
 
-// Platform home + legal text template + the venue matrix (D-22): every venue's quick menu and
-// Keşfet on its own host (ADR-0002 v2; Chrome resolves *.localhost). The fixture venue runs Sade
+// Platform home + legal text template + the venue matrix (D-22): every venue's quick menu, Keşfet
+// and, where it has one, its home page (K-68) on its own host (ADR-0002 v2; Chrome resolves *.localhost). The fixture venue runs Sade
 // (the e2e job seeds it). A venue added with `pnpm mekan:yeni` is added to this list.
 const venueSlugs = [
   "rakim",
@@ -33,11 +33,14 @@ const venueSlugs = [
   "revak",
   "kokten",
 ];
+// Venues without a home page: their menu is "/" itself.
+const menuAtRoot = ["ornek"];
 const allUrls = [
   `${base}/`,
   `${base}/kvkk`,
   ...venueSlugs.flatMap((slug) => [
     `http://${slug}.localhost:${port}/`,
+    ...(menuAtRoot.includes(slug) ? [] : [`http://${slug}.localhost:${port}/menu`]),
     `http://${slug}.localhost:${port}/kesfet`,
   ]),
 ];
@@ -67,6 +70,10 @@ const shared = {
     : {}),
 };
 
+// A venue's menu: /menu, or "/" where the venue has no home page.
+const MENU = "^https?://(ornek\\.localhost(:\\d+)?/$|[a-z0-9-]+\\.localhost(:\\d+)?/menu$)";
+const HOME = "^https?://(?!ornek\\.)[a-z0-9-]+\\.localhost(:\\d+)?/$";
+
 module.exports = {
   ci: {
     collect: {
@@ -80,7 +87,7 @@ module.exports = {
       assertMatrix: [
         {
           // Venue menu pages (K-17: the hard gate).
-          matchingUrlPattern: "^https?://[a-z0-9-]+\\.localhost(:\\d+)?/(?!kesfet).*$",
+          matchingUrlPattern: MENU,
           assertions: {
             ...shared,
             "categories:performance": ["error", { minScore: 0.9, ...median }],
@@ -89,8 +96,19 @@ module.exports = {
         },
         {
           // Same venue pages: the 0.95 target stays visible as a warning (ADR-0006).
-          matchingUrlPattern: "^https?://[a-z0-9-]+\\.localhost(:\\d+)?/(?!kesfet).*$",
+          matchingUrlPattern: MENU,
           assertions: { "categories:performance": ["warn", { minScore: 0.95, ...median }] },
+        },
+        {
+          // Home pages (K-68): the first paint is gated like the menu's, with the web fonts of a
+          // photographic page in mind; the opening photo is the LCP, so the score warns.
+          matchingUrlPattern: HOME,
+          assertions: {
+            ...shared,
+            "categories:performance": ["warn", { minScore: 0.9, ...median }],
+            "first-contentful-paint": ["error", { maxNumericValue: 1800, ...median }],
+            "cumulative-layout-shift": ["error", { maxNumericValue: 0.1, ...median }],
+          },
         },
         {
           // Keşfet (D-22): the first paint is gated, the score warns. Its opening photo is the

@@ -24,24 +24,29 @@ const PHONE = { width: 960, height: 2077 } as const;
 const rakim = getVenue("rakim");
 const rakimUrl = rakim ? venueOrigin(rakim) : null;
 
-/** Every venue, one per kind of place (K-66): slug, shot, kind, what only this menu does. */
+/** Every venue, one per kind of place (K-66): slug, shot of its home page (K-68), kind, what only this site does. */
 const VENUES = [
-  ["rakim", "rakim-gunduz", "Üçüncü dalga kahveci", "Çekirdekler yetiştiği yüksekliğe dizilir"],
-  ["merdane", "merdane", "Taze makarna", "Önce hamurun şekli seçilir, sosu yanına gelir"],
-  ["sezlong", "sezlong", "Plaj barı", "Koyun haritası; karekod şemsiyenizi bilir"],
-  ["kivilcim", "kivilcim", "Ocakbaşı", "Şişler mangalda; bir ya da bir buçuk porsiyon"],
-  ["duble", "duble", "Burger", "Burger kat kat kurulur, fiyatı anında yazar"],
-  ["yosun", "yosun", "Sushi", "Tezgâhtan seçilir, sipariş fişi kendini doldurur"],
-  ["sahanda", "sahanda", "Kahvaltı", "Sofra kişi sayısına göre donanır"],
-  ["perde", "perde", "Konsept restoran", "Yemek üç perdede; parolalı bir liste de var"],
-  ["livar", "livar", "Balıkçı", "Balığın gramını seçin, tutarı terazide görün"],
-  ["revak", "revak", "Otel oda servisi", "Kemerlerin ardındaki gök otelin saatini gösterir"],
-  ["kepce", "kepce-tezgah", "Esnaf lokantası", "Günün tencereleri tepsiye dizilir"],
-  ["makam", "makam", "Meyhane", "Mezeler bakır tepside, masa büyüdükçe çoğalır"],
-  ["peksimet", "peksimet", "Fırın", "Ekmeğin çıkış saati kalkış panosunda"],
-  ["imbik", "imbik", "Kokteyl barı", "Karışımlar tat haritasında aranır"],
-  ["hasat", "hasat", "Mevsim restoranı", "Mevsim takvimi neyin olduğunu ay ay söyler"],
-  ["kokten", "kokten", "Bitkisel mutfak", "Kâse yapraktan toprağa kat kat kurulur"],
+  [
+    "rakim",
+    "rakim-gunduz",
+    "Üçüncü dalga kahveci",
+    "Site bir yükseklik kesiti: tepeden Moda'ya iner",
+  ],
+  ["merdane", "merdane", "Taze makarna", "Sayfa, açılmış bir makarna kutusu gibi okunur"],
+  ["sezlong", "sezlong", "Plaj barı", "Kaydırdıkça güneş koyun üstünden geçer"],
+  ["kivilcim", "kivilcim", "Ocakbaşı", "Açılışta kor; hangi saatte sandalye boş, yazıyor"],
+  ["duble", "duble", "Burger", "Burger kaydırdıkça katmanlarına ayrılır"],
+  ["yosun", "yosun", "Sushi", "On iki tabure, parçalar ustanın sırasıyla geçer"],
+  ["sahanda", "sahanda", "Kahvaltı", "Yumurtanın kıvamını siz ayarlarsınız"],
+  ["perde", "perde", "Konsept restoran", "Perde açılır, akşam üç perdede oynar"],
+  ["livar", "livar", "Balıkçı", "Balığın tekneden tabağa saat saat yolu"],
+  ["revak", "revak", "Otel oda servisi", "Kemerden Ayasofya görünür, önce tarih sorulur"],
+  ["kepce", "kepce-tezgah", "Esnaf lokantası", "Ocağın 04.30'da başlayan günü, üç dilde"],
+  ["makam", "makam", "Meyhane", "Ud telleri titrer, haftanın programı makam makam"],
+  ["peksimet", "peksimet", "Fırın", "Hamurun on sekiz saati bir kadranda döner"],
+  ["imbik", "imbik", "Kokteyl barı", "Barın periyodik tablosu ve formül gibi içkiler"],
+  ["hasat", "hasat", "Mevsim restoranı", "Tarla almanağı: sıralar, yol ve uzun masa"],
+  ["kokten", "kokten", "Bitkisel mutfak", "Sayfa yapraktan köke doğru kazılır"],
 ].flatMap(([slug = "", image = "", kind = "", text = ""]) => {
   const venue = getVenue(slug);
   return venue ? [{ slug, image, kind, text, name: venue.name, href: venueOrigin(venue) }] : [];
@@ -54,7 +59,7 @@ const INSIDE = [
     alt: "Rakım'ın menüsü akşam takımında: koyu zeminde espresso bölümü, ürün adları, fiyatlar ve küçük fotoğraflar",
     title: "Rakım · akşam",
     text: 'Saat 19:00\'dan sonra aynı menü "Gece defteri" takımına geçer. Renkler sayfa boyanmadan önce seçilir; ekran yanıp sönmez.',
-    href: rakimUrl,
+    href: rakimUrl ? `${rakimUrl}/menu` : null,
   },
   {
     image: "rakim-kesfet",
@@ -116,11 +121,12 @@ export default function PlatformHome() {
       {/* Phone: title, then the venues' own screens to swipe through, then the text (GK-01). */}
       <section className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 pt-8 pb-16 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-y-14 lg:pt-16">
         <h1 className="px-4 text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:px-0 md:text-6xl">
-          Her mekâna kendi menüsü, tek altyapıdan.
+          Her mekâna kendi sitesi ve menüsü, tek altyapıdan.
         </h1>
         <div className="order-last px-4 md:px-0 lg:order-none">
           <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
-            {platformDefaults.description} Aşağıdaki on altı mekân kurgusal, menüleri canlı.
+            {platformDefaults.description} Aşağıdaki on altı mekân kurgusal, siteleri ve menüleri
+            canlı.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             {rakimUrl ? (
@@ -128,7 +134,7 @@ export default function PlatformHome() {
                 href={rakimUrl}
                 className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground"
               >
-                Rakım&apos;ın menüsünü açın
+                Rakım&apos;ın sitesini açın
               </a>
             ) : null}
             <Link
@@ -153,7 +159,7 @@ export default function PlatformHome() {
                     height={PHONE.height}
                     priority={index === 0}
                     sizes="(min-width: 1024px) 254px, (min-width: 768px) 30vw, 74vw"
-                    alt={`${venue.name} menüsünün telefondaki ilk ekranı`}
+                    alt={`${venue.name} sitesinin telefondaki ilk ekranı`}
                     className="aspect-[390/660] w-full object-cover object-top"
                   />
                 </span>

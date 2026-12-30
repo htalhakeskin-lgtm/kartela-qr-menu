@@ -1,0 +1,415 @@
+@import "../../platform/theme/home/home.css";
+
+/* Sahanda's site: gingham, copper and a blue morning (plan §11.10). Round things on cloth. */
+.sh-ana {
+  --cizgi: var(--primary);
+  --alan-kose: 0.75rem;
+  --alan-cizgi: var(--primary);
+  --kareli:
+    repeating-linear-gradient(90deg, rgb(31 92 154 / 0.16) 0 2rem, transparent 2rem 4rem),
+    repeating-linear-gradient(rgb(31 92 154 / 0.16) 0 2rem, transparent 2rem 4rem);
+
+  h1,
+  h2 {
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  h2 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+  }
+}
+.sh-kapak {
+  position: relative;
+  overflow: hidden;
+  background: var(--kareli) var(--background);
+
+  h1 {
+    font-size: clamp(3rem, 6.8vw, 7rem);
+    line-height: 0.95;
+  }
+}
+/* The copper pan with its two handles, larger than the phone's width. */
+.sh-tava {
+  position: relative;
+  width: 104vw;
+  margin: -14vw -8vw 0 auto;
+  padding: 4vw;
+  border-radius: 50%;
+  background: #b8672f;
+  box-shadow: inset 0 0 0 0.35rem #8f4b1d;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 42%;
+    width: 12%;
+    height: 16%;
+    border: 1rem solid #8f4b1d;
+    border-radius: 40%;
+  }
+  &::before {
+    left: -8%;
+  }
+  &::after {
+    right: -8%;
+  }
+}
+.sh-yuvarlak {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.sh-kapak-yazi {
+  position: relative;
+  margin-top: -3.5rem;
+  padding: 1.5rem 1rem 2rem;
+  background: var(--background);
+
+  p:not(.kt-durum) {
+    max-width: 44ch;
+    margin: 1rem 0;
+    font-size: 1.125rem;
+  }
+}
+.sh-yumurta {
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+
+  ul {
+    margin-top: 2rem;
+  }
+  li a {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px dotted var(--primary);
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+}
+.sh-ocak {
+  display: grid;
+  gap: 1rem;
+
+  svg {
+    width: 100%;
+  }
+  label span {
+    display: block;
+    margin-top: 1.25rem;
+    font-weight: 700;
+  }
+  input {
+    width: 100%;
+    height: 3rem;
+    accent-color: var(--primary);
+  }
+  .sh-dakika strong {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--primary);
+  }
+}
+.sh-sap {
+  stroke: #8f4b1d;
+  stroke-width: 22;
+  stroke-linecap: round;
+}
+.sh-bakir {
+  fill: #b8672f;
+}
+.sh-dip {
+  fill: #d99a63;
+}
+.sh-ak {
+  fill: #ffffff;
+}
+.sh-sari {
+  fill: #ff9d0a;
+}
+.sh-pismis {
+  fill: #ffdf8a;
+  transition: opacity 300ms;
+}
+.sh-parlak {
+  fill: #ffffff;
+  transition: opacity 300ms;
+}
+.sh-serpme {
+  > div {
+    padding: 1.75rem 1rem 0;
+  }
+  p {
+    max-width: 44ch;
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+  .sh-fiyat {
+    font-weight: 700;
+
+    .tabular-nums {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      color: var(--primary);
+    }
+  }
+}
+.sh-serpme-foto {
+  height: clamp(20rem, 56vw, 50rem);
+}
+.sh-kavanoz {
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+
+  h2 {
+    padding: 0 1rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem 0.75rem;
+    margin-top: 1.5rem;
+    padding: 0 1rem 1.25rem;
+    border-bottom: 1rem solid #b8672f;
+  }
+  svg {
+    width: 100%;
+    max-width: 11rem;
+  }
+  h3 {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  p {
+    font-size: 0.9375rem;
+  }
+}
+.sh-kapakcik {
+  fill: var(--primary);
+}
+.sh-cam {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+.sh-icerik {
+  fill: #e9a13b;
+}
+.sh-kavanoz li:nth-child(2) .sh-icerik {
+  fill: #a9ab2d;
+}
+.sh-kavanoz li:nth-child(3) .sh-icerik {
+  fill: #8f1d34;
+}
+.sh-kavanoz li:nth-child(4) .sh-icerik {
+  fill: #ffffff;
+}
+.sh-kavanoz li:nth-child(5) .sh-icerik {
+  fill: #5f7a2f;
+}
+.sh-yuruyus {
+  position: relative;
+  padding: 0 1rem clamp(3.5rem, 8vw, 7rem);
+
+  > svg {
+    display: none;
+  }
+  ol {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 4px dotted var(--primary);
+  }
+  li > .relative {
+    aspect-ratio: 4 / 3;
+    border-radius: 1rem;
+  }
+  li:first-child > .relative {
+    aspect-ratio: 3 / 4;
+  }
+  h3 {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  h3 span {
+    color: var(--primary);
+  }
+}
+.sh-sofra {
+  display: grid;
+  background: var(--kareli) var(--background);
+
+  > div {
+    margin: -2rem 0.75rem 2rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--background);
+  }
+  h2 + p {
+    margin: 0.75rem 0 1.25rem;
+  }
+  > div {
+    position: relative;
+  }
+}
+.sh-sofra-foto {
+  aspect-ratio: 5 / 3;
+}
+.sh-adres {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(3rem, 7vw, 6rem) 1rem 3rem;
+}
+.sh-adres-foto {
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+}
+@media (min-width: 64rem) {
+  .sh-kapak {
+    display: grid;
+    height: calc(100svh - 4rem);
+    min-height: 42rem;
+    align-items: center;
+  }
+  .sh-tava {
+    position: absolute;
+    right: -7vw;
+    top: 50%;
+    width: min(58vw, 54rem);
+    margin: 0;
+    padding: 1.75rem;
+    translate: 0 -50%;
+  }
+  .sh-kapak-yazi {
+    width: 48vw;
+    margin: 0;
+    padding: 3rem 2rem 3rem 4vw;
+    border-radius: 0 2rem 2rem 0;
+  }
+  .sh-yumurta {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 5vw;
+    align-items: center;
+    padding-inline: 4vw;
+
+    ul {
+      margin: 0;
+    }
+  }
+  .sh-ocak {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3vw;
+    align-items: center;
+
+    h2 {
+      font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+    }
+  }
+  .sh-serpme {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+    > div {
+      position: relative;
+      align-self: end;
+      width: 38rem;
+      margin: 0 0 3rem 4vw;
+      padding: 2.25rem;
+      border-radius: 1.5rem;
+      background: var(--background);
+    }
+  }
+  .sh-kavanoz {
+    padding-inline: 4vw;
+
+    h2 {
+      padding: 0;
+    }
+    ul {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3vw;
+      margin-top: 3rem;
+      padding-inline: 2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+    }
+  }
+  .sh-yuruyus {
+    padding-inline: 4vw;
+
+    > svg {
+      position: absolute;
+      inset: 6rem 4vw auto;
+      display: block;
+      width: 92vw;
+      height: 34rem;
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 6;
+      stroke-dasharray: 1 18;
+      stroke-linecap: round;
+    }
+    ol {
+      position: relative;
+      grid-template-columns: 26fr 32fr 32fr;
+      gap: 5vw;
+      margin-top: 3rem;
+      padding: 0;
+      border: 0;
+    }
+    li:nth-child(2) {
+      margin-top: 11rem;
+    }
+    li:nth-child(3) {
+      margin-top: 4rem;
+    }
+  }
+  .sh-sofra {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    > div {
+      margin: 4rem 4vw;
+      padding: 3rem;
+      border-radius: 1.5rem;
+    }
+  }
+  .sh-sofra-foto {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .sh-adres {
+    grid-template-columns: 26fr 32fr 32fr;
+    gap: 5vw;
+    align-items: center;
+    padding-inline: 4vw;
+  }
+  .sh-adres-foto {
+    aspect-ratio: 3 / 4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The pan rolls in from the side and settles. */
+  .sh-tava {
+    animation: sh-yuvarlan 1700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sh-kavanoz [data-gir] {
+    --gelis: translateY(-3.5rem);
+  }
+}
+@keyframes sh-yuvarlan {
+  from {
+    transform: translateX(70vw) rotate(230deg);
+  }
+}

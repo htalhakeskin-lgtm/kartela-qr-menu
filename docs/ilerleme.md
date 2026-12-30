@@ -5,7 +5,8 @@
 ## Şu an
 
 - **Etkin dilim:** — (Faz 5 kalite kapıları ve Faz 7 portfolyo bitti; demo yayında)
-- **Son yapılan:** K-66 (2026-12-30): 14 örnek mekânın her birine özel tema (plan §11.9), Kepçe'ye tepsi, Rakım'a yükseklik kesiti, platform ana sayfası 16 menünün vitrini. Sözleşmeye `Opening`, `ItemList`, `MenuHeading`, `MenuFrame` eklendi.
+- **Son yapılan:** K-68 (2026-12-30): on altı mekânın her birine kapsamlı, hareketli işletme ana sayfası (plan §11.10). `/` ana sayfa, `/menu` QR menü; basılı karekodlar menüyü açmaya devam eder. Platform vitrini yeni ana sayfaları gösterir.
+- **Önceki:** K-66 (2026-12-30): 14 örnek mekânın her birine özel tema (plan §11.9), Kepçe'ye tepsi, Rakım'a yükseklik kesiti, platform ana sayfası 16 menünün vitrini. Sözleşmeye `Opening`, `ItemList`, `MenuHeading`, `MenuFrame` eklendi.
 - **Önceki:** D-41…D-54 (2026-12-30): kalan 14 mekân türünün örnek siteleri, Sade'ye 14 görünüm, alkol kuralı (K-65), telefonda konum bilgisi düzeltmesi, CI'da parçalı e2e ve Lighthouse (K-64).
 - **Önceki:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
 - **Sıradaki adım:** Proje demo olarak tamam. Kalanlar yalnızca canlı müşteri yayınında anlamlı (16 §8): alan adı, e-posta alan adı, hukuki inceleme, izleme, Search Console, gerçek cihaz denemesi.
@@ -267,6 +268,10 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-30 | K-66 / 14 örnek mekân, menü + Keşfet + Bilgi (390, 1440) | GK-01, GK-05, GK-11 | Önceki hâl: tek iskelet, on dört renk. Şimdi açılış, gezinme, liste ve başlık düzeni mekâna ait; on dört ekran yan yana konduğunda ikisi aynı düzende değil. Bilgi sayfaları aynı kalıpta kalmıştı: her temanın diliyle ayrıldı | ✅ düzeltildi |
 | 2026-12-30 | K-66 / üst çubuk 360 (İmbik, Sahanda, EN) | GK-13 | İngilizce bağlantı adları çubuğu 9–13 px taşırıyordu; telefonda iç boşluk azaltıldı | ✅ düzeltildi |
 | 2026-12-30 | K-66 / platform `/` (390, 1440) | GK-01, GK-11 | Tek telefon ve küçük kare ızgarası yerine on altı menü ilk ekranda başlıyor; telefonda yana kayan sıra | ✅ |
+| 2026-12-30 | K-68 / 16 ana sayfa 1440 ve 390 | GK-01, GK-11, GK-13 | On altı sayfa temas sayfasında yan yana görüldü: ilk ekran ve bölüm sırası tekrar etmiyor; telefonda ilk ekranda baskın görsel ya da çizim var. Kepçe Arapça (RTL) ayrıca görüldü | ✅ |
+| 2026-12-30 | K-68 / Kökten, Rakım görselleri | GK görsel | İki Kökten fotoğrafında balık ve peynir vardı, bitkisel mutfağa uymuyordu; Rakım salonunda duvar yazıları görünüyordu → görseller değişti, kadraj daraltıldı | ✅ düzeltildi |
+| 2026-12-30 | K-68 / Merdane 390 | A11y | Yana kayan yapım adımları klavyeyle erişilemiyordu → telefonda alt alta fotoğraflı adım listesi | ✅ düzeltildi |
+| 2026-12-30 | K-68 / dokuz ana sayfanın açılışı 390 | GK-04, LCP | Yatay fotoğraf dikey kutuda gereğinden büyük ya da bulanık iniyordu (Livar 3840 px) → telefona ayrı kırpım (`Photo` `phone`); Revak performansı 0,82 → 0,95 | ✅ düzeltildi |
 
 ## Kalite kapısı raporu
 
@@ -382,3 +387,4 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-30 · D-41…D-54 · Mekân matrisi mekân sayısıyla çarpılarak büyür; CI'da e2e ve Lighthouse'u dörder parçaya bölmek denetimi eksiltmeden süreyi tuttu.
 - 2026-12-30 · K-66 · (1) Renk, yazı ve kart / liste seçimi bir siteyi ayırt ettirmez; ayırt ettiren iskelet ve misafirin ilk dokunuşudur. Yeni mekânın konsepti "ne renk" değil "misafir ilk neyi yapıyor" sorusuyla başlar; bütün mekânlar tek temas sayfasında yan yana görülmeden dilim kapanmaz. (2) Bir dokunuşta birkaç ürün ekleyen imza, `usePicks`'teki bir hatayı gösterdi: her ekleme eski listeden yazdığı için yalnız sonuncusu kalıyordu; liste artık yazmadan önce depodan okunur. (3) Satırın kendisini çeviren giriş hareketi satırın yüksekliğini de küçültüyor ve dokunma hedefi denetimini rastgele düşürüyor; hareket içteki öğeye verilir. (4) İki dilli çubuk İngilizcede daha uzun: 360 px denetimi iki dilde de koşar.
 - 2026-12-30 · K-67 · CI soğuk, Vercel sıcak önbellekle derler: CI yeşilken canlıda eski CSS çıkabiliyor. Yayından sonra yalnız durum kodu değil ekran görüntüsü de denetlenir; bu hata ancak on yedi canlı adresin görüntüsüne bakınca görüldü.
+- 2026-12-30 · K-68 · (1) Ana sayfa ile menü ayrı işlerdir: masadaki misafir ürünü, evdeki misafir mekânı arar. Karekodun hedefi (`?b=`) bu yüzden adresten bağımsız tutuldu; basılı kartlar değişmeden ana sayfa eklendi. (2) Ortak "bölüm" bileşeni yazmamak on altı sayfanın benzeşmesini önledi; ortak kalan yalnız veri ve çerçeve. (3) Stok fotoğrafın adresi içeriğini garanti etmiyor: her görsel açılıp bakılmadan, özellikle beslenme iddiası taşıyan mekânda, kullanılmaz. (4) Yana kayan listede odaklanabilir öğe yoksa axe yakalar; telefonda alt alta düzen çoğu kez daha iyi okunur.

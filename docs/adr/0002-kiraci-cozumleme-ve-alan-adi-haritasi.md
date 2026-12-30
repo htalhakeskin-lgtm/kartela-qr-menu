@@ -29,6 +29,8 @@ Her istekte hangi mekânın açılacağı belirlenmeli: üretimde alan adına g�
 
 **Görünüm hatırlama** (Hızlı ↔ Keşfet, D-08) aynı yolla: `kartela_gorunum=kesfet` çerezi koşullu bir kural `/`'i Keşfet rotasına yeniden yazar. Arama motoru çerez taşımadığı için `/` her zaman hızlı menüdür.
 
+**Ana sayfa ve menü (K-68, 2026-12-30).** Kaydında `home: true` olan mekânda `/` işletme ana sayfasına (`ana-sayfa`), `/menu` hızlı menüye yazılır. `/?b=…` (basılı karekod) menüyü, görünüm çerezi `kesfet` ise Keşfet'i açar; çerez tek başına ana sayfayı değiştirmez. Ana sayfası olmayan mekânda `/` menü kalır, `/menu` de yanıt verir.
+
 ## Sonuçlar
 
 - **Olumlu:** Menü isteğinde fonksiyon çağrısı yok; soğuk veritabanı ve soğuk fonksiyon menüyü bekletmez; yerel, önizleme ve üretim aynı kurallarla çalışır; kurallar Next.js'in kendi test aracıyla (`unstable_getResponseFromNextConfig`) birim testinden ve çalışan sunucuda e2e'den geçer.

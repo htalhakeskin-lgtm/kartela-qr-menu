@@ -66,6 +66,15 @@ pnpm check && pnpm test:e2e
 4. Mekân sahibini davet edin: **Panel → mekân → Ekip → Ekibe davet**, rol "Sahip".
 5. Canlıya almak için: **Mekân yönetimi → Kip: Canlıya al**, ardından yeniden yayın. Robots.txt ve dizine eklenme bir sonraki yayınla açılır (K-50).
 
+## Ana sayfa (isteğe bağlı, K-68)
+
+Yeni mekânda `/` menüyü açar. İşletme ana sayfası eklemek için:
+
+1. Fotoğrafları `content/mekanlar/{slug}/ana-sayfa.ts`'e `defineHome` ile yazın; her birini açıp bakın.
+2. Temaya `home.tsx` ve `home.css` ekleyin, `src/app/tema-{tema}/[mekan]/[dil]/ana-sayfa/page.tsx` rotasını açın (örnek: `src/themes/duble`).
+3. `mekan.ts`'te `home: true` yazın. `/` ana sayfa, `/menu` menü olur; basılı karekodlar değişmez.
+4. `lighthouserc.js`'teki `menuAtRoot` listesinden mekânı çıkarın. Ortak denetimler ana sayfayı kendiliğinden kapsar.
+
 ## Ölçüm: Kepçe (D-39, REQ-035)
 
 Kabul ölçütü: hazır temayla yeni bir mekân bir iş gününde yayında. Kepçe Esnaf Lokantası, 2026-12-10, saatler yaklaşıktır (oturum kaydından).

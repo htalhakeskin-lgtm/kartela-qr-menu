@@ -4,8 +4,9 @@ import { useSyncExternalStore } from "react";
 
 import { uiText } from "../../i18n/ui";
 import { rememberView } from "../../menu/hooks";
-import type { ShellProps } from "../contract";
+import type { ShellProps, ViewMode } from "../contract";
 import { OfflineSupport } from "../offline";
+import { HomeLinks } from "./home-nav";
 
 const LANGUAGE_NAMES: Record<string, string> = {
   tr: "TR",
@@ -35,6 +36,17 @@ export function pageHref(home: string, segment: string): string {
   return `${home === "/" ? "" : home}/${segment}`;
 }
 
+/** The menu's address: /menu under a business home (K-68), else the locale's home. */
+export function menuHref(home: string, venue: { home: boolean }): string {
+  return venue.home ? pageHref(home, "menu") : home;
+}
+
+/** A view's address in one language. */
+export function viewHref(home: string, view: ViewMode, venue: { home: boolean }): string {
+  if (view === "ana") return home;
+  return view === "hizli" ? menuHref(home, venue) : pageHref(home, view);
+}
+
 /**
  * Shell slot (SCR-001): a 56 px top bar — the venue's name, the menu being served, the language
  * links — above the page. The bottom action bar belongs to the page (it drives the sheets).
@@ -49,8 +61,7 @@ export function BaseShell({ venue, view, children, headerCenter, place }: ShellP
   const home = localeHome(base, venue.locale, venue.defaultLocale);
   /** The same view in another language: Keşfet stays Keşfet, Bilgi stays Bilgi. */
   const viewHome = (locale: string) => {
-    const target = localeHome(base, locale, venue.defaultLocale);
-    return view === "hizli" ? target : pageHref(target, view);
+    return viewHref(localeHome(base, locale, venue.defaultLocale), view, venue);
   };
   const languageLinks = venue.locales.map((locale) => (
     <a
@@ -73,7 +84,7 @@ export function BaseShell({ venue, view, children, headerCenter, place }: ShellP
   const views =
     venue.stories.length > 0
       ? ([
-          ["hizli", ui.quick, home],
+          ["hizli", ui.quick, menuHref(home, venue)],
           ["kesfet", ui.explore, pageHref(home, "kesfet")],
         ] as const)
       : null;
@@ -105,7 +116,13 @@ export function BaseShell({ venue, view, children, headerCenter, place }: ShellP
           {headerCenter}
         </span>
         <span className="flex-1 sm:hidden" aria-hidden="true" />
-        {views ? (
+        {view === "ana" ? (
+          <HomeLinks
+            home={home}
+            className="flex"
+            linkClassName="px-3 text-sm font-medium hover:text-primary"
+          />
+        ) : views ? (
           <nav
             aria-label={`${ui.quick} / ${ui.explore}`}
             className="flex shrink-0 items-center rounded-full border border-border p-0.5"

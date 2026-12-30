@@ -13,4 +13,5 @@ export default defineVenue({
   defaultLocale: "tr",
   domains: ["rakim-kahve.vercel.app"],
   mode: "demo",
+  home: true,
 });

@@ -1,0 +1,85 @@
+import { defineHome } from "../../../src/platform/theme/home/content";
+import { foto } from "../_yazim";
+
+/** Ana sayfanın adı, açıklaması ve fotoğrafları (K-68); düzen src/themes/merdane/home.tsx'te. */
+export default defineHome({
+  title: { tr: "Merdane Makarna · Moda", en: "Merdane Fresh Pasta · Moda" },
+  description: {
+    tr: "Moda'da her sabah açılan taze makarna: hamurun yolu, sofradaki tabaklar, eve taze makarna ve pazar atölyesi.",
+    en: "Fresh pasta rolled every morning in Moda: how it is made, what is on the table, pasta to take home and Sunday classes.",
+  },
+  photos: {
+    hero: foto(
+      "1652834683398-e82493e73d43",
+      4000,
+      6000,
+      "Raphael Renter",
+      "a-man-in-an-apron-sprinkles-pasta-from-a-bowl-cjzUO2rDXlU",
+      "Önlüklü usta elindeki makarnayı unlu tezgâha serpiyor|A cook in an apron scattering pasta over a floured bench",
+      [50, 55],
+    ),
+    oklava: foto(
+      "1628169822580-ca53b886cdc9",
+      4055,
+      6082,
+      "Anima Visual",
+      "person-holding-brown-wooden-stick-RAw5_TwkaBI",
+      "Yuva yapılmış taze tagliatelle ve onları dizen eller|Nests of fresh tagliatelle and the hands laying them out",
+      [50, 60],
+    ),
+    makine: foto(
+      "1642354571956-d77dfd9596bb",
+      2565,
+      3781,
+      "Vincent Dörig",
+      "a-person-is-using-a-pasta-machine-to-make-pasta-mciRIMaxiAM",
+      "Unlu tezgâhta taze makarnayı ayıran eller|Hands separating fresh pasta on a floured bench",
+      [50, 55],
+    ),
+    serit: foto(
+      "1692640911594-d6d8da5e05a2",
+      3284,
+      4926,
+      "Giusi Borrasi",
+      "a-person-holding-a-string-of-string-in-their-hand-c-eipLL9dac",
+      "Elde tutulan yeni kesilmiş ince makarna|Freshly cut thin pasta held in a hand",
+      [50, 50],
+    ),
+    yuva: foto(
+      "1771360873707-f435ef9732ea",
+      3712,
+      5568,
+      "Ahmet Safa Türkyılmaz",
+      "fresh-pasta-nests-and-rolling-pin-dusted-with-flour-Tq6vWULIsSg",
+      "Unlanmış makarna yuvaları ve merdane|Floured pasta nests beside a rolling pin",
+      [50, 55],
+    ),
+    tabak: foto(
+      "1611270629569-8b357cb88da9",
+      3117,
+      4676,
+      "Nicholas Grande",
+      "pasta-dish-on-black-ceramic-bowl-d9jcPTRD9fo",
+      "Siyah kâsede soslu makarna|Sauced pasta in a black bowl",
+      [50, 55],
+    ),
+    catal: foto(
+      "1546549032-9571cd6b27df",
+      3035,
+      4552,
+      "Bruna Branco",
+      "pasta-on-plate-with-fork-t8hTmte4O_g",
+      "Üstten görünen iki tabak spagetti, peynir ve zeytinyağı|Two plates of spaghetti from above with cheese and olive oil",
+      [50, 50],
+    ),
+    salon: foto(
+      "1722587539644-03164d2d327b",
+      2488,
+      4416,
+      "Thimotius Timmy",
+      "a-dining-room-table-with-chairs-and-a-potted-plant-2L_FKjWEk6M",
+      "Pencere önünde hasır sandalyeler ve uzun masa|Cane chairs at a long table by the window",
+      [50, 60],
+    ),
+  },
+});

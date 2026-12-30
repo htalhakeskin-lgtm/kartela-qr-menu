@@ -1,0 +1,403 @@
+@import "../../platform/theme/home/home.css";
+
+/* Peksimet's site: kraft paper, soot and typewriter (plan §11.10). */
+.pk-ana {
+  --cizgi: var(--foreground);
+
+  h1,
+  h2 {
+    font-weight: 400;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: clamp(2.125rem, 5vw, 4.75rem);
+  }
+  h3 {
+    font-weight: 400;
+  }
+}
+.pk-kapak {
+  position: relative;
+  background: #14090a;
+  color: var(--surface);
+
+  h1 {
+    font-size: clamp(2.75rem, 7.6vw, 7.75rem);
+  }
+  > div {
+    padding: 0 1rem 2.5rem;
+  }
+  p:not(.kt-durum) {
+    max-width: 40ch;
+    margin: 1.25rem 0 1rem;
+  }
+  /* The bag's saw-tooth edge. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 0.9rem;
+    background: var(--background);
+    clip-path: polygon(
+      0 100%,
+      0 40%,
+      2.5% 0,
+      5% 40%,
+      7.5% 0,
+      10% 40%,
+      12.5% 0,
+      15% 40%,
+      17.5% 0,
+      20% 40%,
+      22.5% 0,
+      25% 40%,
+      27.5% 0,
+      30% 40%,
+      32.5% 0,
+      35% 40%,
+      37.5% 0,
+      40% 40%,
+      42.5% 0,
+      45% 40%,
+      47.5% 0,
+      50% 40%,
+      52.5% 0,
+      55% 40%,
+      57.5% 0,
+      60% 40%,
+      62.5% 0,
+      65% 40%,
+      67.5% 0,
+      70% 40%,
+      72.5% 0,
+      75% 40%,
+      77.5% 0,
+      80% 40%,
+      82.5% 0,
+      85% 40%,
+      87.5% 0,
+      90% 40%,
+      92.5% 0,
+      95% 40%,
+      97.5% 0,
+      100% 40%,
+      100% 100%
+    );
+  }
+}
+.pk-kapak-foto {
+  height: 50svh;
+  min-height: 19rem;
+  mask: linear-gradient(#000 78%, transparent);
+}
+.pk-vardiya {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 8vw, 7rem) 1rem;
+
+  ol {
+    margin-top: 1.5rem;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0 1rem;
+    padding: 1rem 0;
+    border-top: 2px solid var(--foreground);
+  }
+  li span {
+    grid-row: 1 / 3;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+}
+.pk-saat {
+  svg {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+  text {
+    font-family: var(--font-display);
+    font-size: 26px;
+  }
+}
+.pk-kadran {
+  fill: var(--surface);
+  stroke: var(--foreground);
+  stroke-width: 6;
+}
+.pk-yay {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+}
+.pk-cizik {
+  stroke: var(--foreground);
+  stroke-width: 3;
+}
+.pk-nokta {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.pk-yelkovan {
+  fill: var(--foreground);
+  transform: rotate(112.5deg);
+  transform-origin: 200px 200px;
+}
+.pk-eller {
+  display: grid;
+
+  > * {
+    aspect-ratio: 3 / 2;
+  }
+}
+.pk-kesit {
+  position: relative;
+  background: #17191b;
+  color: var(--surface);
+
+  > div {
+    padding: 1.75rem 1rem 3rem;
+  }
+  dl > div {
+    padding: 1rem 0;
+    border-top: 1px dashed var(--border);
+  }
+  dl {
+    margin-top: 1.5rem;
+  }
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+}
+.pk-kesit-foto {
+  height: 24rem;
+}
+.pk-sayilar {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 8vw, 7rem) 1rem;
+
+  p {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+  }
+}
+.pk-ayirt {
+  display: grid;
+  gap: 3rem;
+  padding: 0 1rem clamp(3rem, 8vw, 7rem);
+}
+/* The order slip. */
+.pk-fis {
+  padding: 1.75rem 1.25rem 2.5rem;
+  background: var(--surface);
+  filter: drop-shadow(0 0.5rem 0 var(--surface-muted));
+
+  h2 {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+  }
+  ul {
+    margin: 1.25rem 0 1.75rem;
+    border-block: 2px dashed var(--foreground);
+  }
+  li a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+}
+.pk-iki {
+  display: grid;
+  gap: 2rem;
+
+  article {
+    padding-top: 1rem;
+    border-top: 6px solid var(--foreground);
+  }
+  h3 {
+    font-size: 1.75rem;
+  }
+  p {
+    max-width: 48ch;
+    margin-top: 0.75rem;
+  }
+  a {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    margin-top: 0.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+.pk-adres {
+  padding: clamp(3rem, 7vw, 6rem) 1rem 3rem;
+  background: var(--surface);
+
+  > div {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .pk-kapak {
+    min-height: calc(100svh - 3.5rem);
+
+    > div {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 0 4vw 4rem;
+    }
+    h1 {
+      max-width: 13ch;
+    }
+  }
+  .pk-kapak-foto {
+    position: absolute !important;
+    inset: 0;
+    height: auto;
+  }
+  .pk-vardiya {
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    padding-inline: 4vw;
+
+    li {
+      grid-template-columns: 7rem 1fr;
+      padding: 2.25rem 0;
+    }
+    li span {
+      font-size: 1.5rem;
+    }
+    h3 {
+      font-size: 2rem;
+    }
+  }
+  .pk-saat svg {
+    position: sticky;
+    top: 7rem;
+    width: min(100%, 36rem, calc(100svh - 10rem));
+  }
+  .pk-eller {
+    grid-template-columns: 1fr 1fr;
+
+    > * {
+      height: 38rem;
+      aspect-ratio: auto;
+    }
+  }
+  .pk-kesit-foto {
+    height: 54rem;
+    max-height: 100svh;
+    margin-inline-start: 26%;
+    mask: linear-gradient(90deg, transparent, #000 24%);
+  }
+  .pk-kesit > div {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 34%;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 0 4vw;
+  }
+  .pk-sayilar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    padding-inline: 4vw;
+
+    > :nth-child(2) {
+      margin-top: 5rem;
+    }
+  }
+  .pk-ayirt {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 7vw;
+    align-items: center;
+    padding-inline: 4vw;
+  }
+  .pk-fis {
+    padding: 3rem;
+    transform: rotate(-1deg);
+  }
+  .pk-iki {
+    gap: 4rem;
+
+    h3 {
+      font-size: 2.5rem;
+    }
+  }
+  .pk-adres {
+    padding-inline: 4vw;
+
+    > div {
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 5vw;
+      margin-top: 2.5rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pk-kapak-foto img {
+    animation: pk-harla 6s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .pk-vardiya {
+      view-timeline: --pk-vardiya block;
+    }
+    /* From half past one in the afternoon to half past seven the next morning. */
+    .pk-yelkovan {
+      animation: pk-don linear both;
+      animation-timeline: --pk-vardiya;
+      animation-range: entry 60% exit 20%;
+    }
+    .pk-kesit-foto img {
+      animation: pk-yaklas linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes pk-harla {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+@keyframes pk-don {
+  from {
+    transform: rotate(-157.5deg);
+  }
+  to {
+    transform: rotate(112.5deg);
+  }
+}
+@keyframes pk-yaklas {
+  from {
+    transform: scale(1.2);
+  }
+}

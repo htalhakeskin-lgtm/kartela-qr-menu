@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 import { findOverflow } from "./checks";
 import { ownClientAddress } from "./panel-users";
-import { venueHost, venueUrl } from "./routes";
+import { menuUrl, venueHost, venueUrl } from "./routes";
 
 /**
  * Special cases (D-37; REQ-033, SCR-006, BR-GZL-001, BR-BGL-001) on Rakım's demo data: the
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 test("BR-GZL-001: the static menu names the password menu and carries none of its content", async ({
   request,
 }) => {
-  const html = await (await request.get("/", { headers: { host: venueHost("rakim") } })).text();
+  const html = await (await request.get("/menu", { headers: { host: venueHost("rakim") } })).text();
   expect(html).toContain("Barista defteri");
   expect(html).not.toContain("Cascara");
   expect(html).not.toContain("Bu hafta denediklerimiz");
@@ -27,7 +27,7 @@ test("BR-GZL-001: the gate refuses a wrong password and opens the menu with the 
   page,
   browser,
 }) => {
-  await page.goto(venueUrl("rakim"));
+  await page.goto(menuUrl("rakim"));
   const locked = page.getByRole("region", { name: "Barista defteri" });
   await locked.getByRole("link", { name: "Şifreyi girin" }).click();
   await expect(page).toHaveURL(/\/gizli\/barista-defteri$/);

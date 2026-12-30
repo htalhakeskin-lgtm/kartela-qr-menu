@@ -1,0 +1,85 @@
+import { defineHome } from "../../../src/platform/theme/home/content";
+import { foto } from "../_yazim";
+
+/** Ana sayfanın adı, açıklaması ve fotoğrafları (K-68); düzen src/themes/yosun/home.tsx'te. */
+export default defineHome({
+  title: { tr: "Yosun · Karaköy suşi tezgâhı", en: "Yosun · a sushi counter in Karaköy" },
+  description: {
+    tr: "Karaköy'de on iki tabureli suşi tezgâhı: taburenizi seçin, ustanın sırasını izleyin, pirincin ısısını öğrenin.",
+    en: "A twelve-stool sushi counter in Karaköy: pick your stool, follow the chef's order, learn the temperature of rice.",
+  },
+  photos: {
+    hero: foto(
+      "1502364271109-0a9a75a2a9df",
+      6000,
+      4000,
+      "Thomas Marban",
+      "man-in-chef-suit-EHK-EH1SRzQ",
+      "Karanlık tezgâhta işine eğilmiş suşi ustası|A sushi chef bent over his work at a dark counter",
+      [50, 35],
+    ),
+    yerlestirme: foto(
+      "1681270496598-13c5365730c8",
+      7008,
+      4109,
+      "Lucas Law",
+      "a-person-holding-a-chopstick-over-a-plate-of-food-KDVGz-qnHfc",
+      "Küçük tabaklara çubukla yemek yerleştiren usta|A chef arranging small plates with chopsticks",
+      [50, 50],
+    ),
+    tezgah: foto(
+      "1787462160120-9d018028c245",
+      5120,
+      2125,
+      "Michael Pointner",
+      "sushi-chefs-preparing-food-in-restaurant-I55URoqDTz0",
+      "Tezgâh arkasında çalışan suşi ustaları|Sushi chefs working behind the counter",
+      [50, 45],
+    ),
+    bir: foto(
+      "1562707786-7d2b807961c4",
+      5184,
+      3456,
+      "Jose Ruales",
+      "rice-wrapped-with-fresh-fish-with-garnish-on-top-F7lk3ju2ifQ",
+      "Üstü yeşillikli üç ton nigiri|Three tuna nigiri with a green garnish",
+      [50, 55],
+    ),
+    iki: foto(
+      "1637074930269-089fde202b57",
+      6000,
+      4000,
+      "Felippe Lopes",
+      "two-pieces-of-sushi-on-a-black-plate-with-chopsticks-EUf-J5PDIcI",
+      "Siyah tahtada iki somon nigiri|Two salmon nigiri on a black board",
+      [50, 55],
+    ),
+    uc: foto(
+      "1711480023277-9f27496f10e6",
+      3105,
+      4657,
+      "Alexandra Tran",
+      "a-person-holding-chopsticks-over-a-piece-of-food-iZWP45_IovY",
+      "Beyaz balık nigirisine fırçayla soya süren usta|A chef brushing soy onto white-fish nigiri",
+      [50, 50],
+    ),
+    dort: foto(
+      "1783192485640-7f3b9cec167e",
+      7728,
+      5152,
+      "Stephen Pontes",
+      "chef-preparing-food-with-chopsticks-in-small-bowls-z3ismH00Y9Q",
+      "Loş tezgâhta küçük kâseleri dolduran usta|A chef filling small bowls at a dim counter",
+      [50, 50],
+    ),
+    kutu: foto(
+      "1635452065566-9c89471bb86c",
+      2048,
+      3072,
+      "Airam Dato-on",
+      "a-wooden-box-filled-with-different-types-of-sushi-WMjCjmkGL2k",
+      "Ahşap kutuda dilimlenmiş taze balıklar|Slices of fresh fish in a wooden box",
+      [50, 50],
+    ),
+  },
+});

@@ -85,11 +85,13 @@ test("NFR-05: no venue loads another theme's fonts or modules, nor the platform'
 
   const byVenue = new Map<string, { theme: string; fonts: Set<string>; scripts: string[] }>();
   for (const venue of venues) {
-    const assets = await assetsOf(request, venueHost(venue.slug));
+    const pages = await Promise.all(
+      ["/", "/menu"].map((path) => assetsOf(request, venueHost(venue.slug), path)),
+    );
     byVenue.set(venue.slug, {
       theme: venue.theme,
-      fonts: media(assets.fonts),
-      scripts: assets.scripts,
+      fonts: media(new Set(pages.flatMap(({ fonts }) => [...fonts]))),
+      scripts: pages.flatMap(({ scripts }) => scripts),
     });
   }
 
@@ -117,7 +119,7 @@ test("the signature markers are real: each theme's own pages contain them", asyn
   for (const venue of venues) {
     const markers = THEME_MARKERS[venue.theme];
     if (!markers) continue;
-    const { scripts } = await assetsOf(request, venueHost(venue.slug));
+    const { scripts } = await assetsOf(request, venueHost(venue.slug), "/menu");
     for (const marker of markers) {
       expect(
         scripts.some((body) => body.includes(marker)),

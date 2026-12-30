@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { uiText } from "../../src/platform/i18n/ui";
 import { ownClientAddress, signInAsDemo } from "./panel-users";
-import { venueUrl } from "./routes";
+import { menuUrl } from "./routes";
 
 /**
  * Keyboard tour (08-erisilebilirlik, kalite kapısı C-4): every venue's menu and the panel are used
@@ -40,7 +40,7 @@ test.beforeEach(() => {
 
 for (const venue of ["rakim", "kepce"] as const) {
   test(`${venue}: skip link, a product opens and closes from the keyboard`, async ({ page }) => {
-    await page.goto(venueUrl(venue));
+    await page.goto(menuUrl(venue));
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: ui.skipToContent });
     await expect(skip).toBeFocused();

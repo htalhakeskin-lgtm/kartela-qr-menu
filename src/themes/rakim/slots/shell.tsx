@@ -2,7 +2,14 @@
 
 import { uiText } from "@/platform/i18n/ui";
 import { rememberView } from "@/platform/menu/hooks";
-import { localeHome, pageHref, useVenueBase } from "@/platform/theme/base/shell";
+import { HomeLinks } from "@/platform/theme/base/home-nav";
+import {
+  localeHome,
+  menuHref,
+  pageHref,
+  useVenueBase,
+  viewHref,
+} from "@/platform/theme/base/shell";
 import type { ShellProps } from "@/platform/theme/contract";
 import { OfflineSupport } from "@/platform/theme/offline";
 
@@ -18,13 +25,12 @@ export function RakimShell({ venue, view, children, headerCenter }: ShellProps) 
   const ui = uiText(venue.locale);
   const home = localeHome(base, venue.locale, venue.defaultLocale);
   const viewHome = (locale: string) => {
-    const target = localeHome(base, locale, venue.defaultLocale);
-    return view === "hizli" ? target : pageHref(target, view);
+    return viewHref(localeHome(base, locale, venue.defaultLocale), view, venue);
   };
   const views =
     venue.stories.length > 0
       ? ([
-          ["hizli", ui.quick, home],
+          ["hizli", ui.quick, menuHref(home, venue)],
           ["kesfet", ui.explore, pageHref(home, "kesfet")],
         ] as const)
       : null;
@@ -54,7 +60,14 @@ export function RakimShell({ venue, view, children, headerCenter }: ShellProps) 
           <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
             {headerCenter}
           </span>
-          {views ? (
+          {view === "ana" ? (
+            <HomeLinks
+              home={home}
+              className="flex"
+              linkClassName="px-2 text-sm text-muted-foreground hover:text-foreground"
+            />
+          ) : null}
+          {views && view !== "ana" ? (
             <nav aria-label={`${ui.quick} / ${ui.explore}`} className="hidden items-center sm:flex">
               {views.map(([key, label, href]) => (
                 <a
@@ -95,7 +108,7 @@ export function RakimShell({ venue, view, children, headerCenter }: ShellProps) 
           ) : null}
         </div>
       </header>
-      {views ? (
+      {views && view !== "ana" ? (
         // Phone: Hızlı / Keşfet as two tabs under the bar; not sticky, so the bar stays 56 px
         // and the category bar sticks right under it.
         <nav

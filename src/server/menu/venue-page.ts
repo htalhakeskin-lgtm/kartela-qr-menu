@@ -19,17 +19,20 @@ export async function venuePageMetadata(
   slug: string,
   dil: string,
   page: VenuePage,
+  own: { title?: string; description?: string } = {},
 ): Promise<Metadata> {
   const venue = getVenue(slug);
   if (!venue || !isVenueRoute(theme, slug, dil)) return {};
   const locale = dil as Locale;
   const view = await getVenueView(slug, locale);
   const ui = uiText(locale);
-  const label = page === "menu" ? ui.menu : page === "kesfet" ? ui.explore : ui.info;
+  const label =
+    page === "menu" || page === "ana" ? ui.menu : page === "kesfet" ? ui.explore : ui.info;
   return venueMetadata({
     venue,
     locale,
     page,
-    description: view?.info?.description?.text ?? `${venue.name} · ${label}`,
+    ...(own.title ? { title: own.title } : {}),
+    description: own.description ?? view?.info?.description?.text ?? `${venue.name} · ${label}`,
   });
 }

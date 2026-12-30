@@ -156,6 +156,8 @@ export type VenueView = {
   timeZone: string;
   /** Host names the venue answers on: its service worker registers only there (D-13). */
   hosts: string[];
+  /** The venue has a business home page: the menu is at /menu (K-68). */
+  home: boolean;
   menus: MenuView[];
   /** Every published product once, menu order first. */
   items: ItemView[];
@@ -177,6 +179,7 @@ export type VenueFacts = {
   locales: Locale[];
   timeZone: string;
   hosts?: string[];
+  home?: boolean;
 };
 
 export type VenueViewInput = {
@@ -299,6 +302,7 @@ export function buildVenueView(
     dir: options.rtl ? "rtl" : "ltr",
     timeZone: venue.timeZone,
     hosts: venue.hosts ?? [],
+    home: venue.home ?? false,
     menus: input.menu.menus.map((menu) => ({
       id: menu.id,
       slug: menu.slug,

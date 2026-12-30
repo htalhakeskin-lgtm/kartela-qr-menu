@@ -16,7 +16,9 @@ import type { VenueRecord } from "./registry-schema";
  *   3. /m/{slug}/… on any other host       → same tree (path-prefixed preview, noindex header)
  *   4. ?mekan={slug} on any other host     → /api/onizleme (sets the cookie; ?mekan=platform clears)
  *   5. kartela_onizleme cookie              → same tree as 2 (panel stays reachable)
- *   (2, 3, 5 each start with the view cookie rule: kartela_gorunum=kesfet → the locale's Keşfet)
+ *   (2, 3, 5 each start with the view cookie rule: kartela_gorunum=kesfet → the locale's Keşfet;
+ *   in a venue with a business home (K-68) that rule, and the menu itself, answer only a scanned
+ *   code (/?b=…): "/" is the home page and /menu the menu)
  *   6. unknown host                         → 404
  */
 
@@ -25,6 +27,10 @@ export const PREVIEW_COOKIE = "kartela_onizleme";
 /** Hızlı ↔ Keşfet memory (D-08): "kesfet" sends the venue's home to its Keşfet page. */
 export const VIEW_COOKIE = "kartela_gorunum";
 export const EXPLORE_SEGMENT = "kesfet";
+
+/** A venue with a business home (K-68): its public menu address, and the home's folder in the tree. */
+export const MENU_SEGMENT = "menu";
+export const HOME_FOLDER = "ana-sayfa";
 
 /** Internal destination with no route: renders the global 404 (app/global-not-found.tsx). */
 export const NOT_FOUND_PATH = "/bilinmeyen-alan-adi";
@@ -80,14 +86,31 @@ function venuePathRules(
   // The view cookie only changes a locale's home page; search engines carry no cookie and always
   // get the quick menu (ADR-0002 v2). These rules come first: the plain home rules would match too.
   const explore: HasCondition = { type: "cookie", key: VIEW_COOKIE, value: EXPLORE_SEGMENT };
+  const scanned: HasCondition[] = venue.home ? [{ type: "query", key: "b" }] : [];
   for (const locale of venue.locales) {
     const home = locale === venue.defaultLocale ? prefix || "/" : `${prefix}/${locale}`;
     rules.push({
       source: home,
       destination: `${tree}/${locale}/${EXPLORE_SEGMENT}`,
       ...conditions,
-      has: [...(conditions.has ?? []), explore],
+      has: [...(conditions.has ?? []), ...scanned, explore],
     });
+    // /menu answers in every venue, so shared pages (the 404) can link the menu unseen.
+    rules.push({
+      source: `${home === "/" ? "" : home}/${MENU_SEGMENT}`,
+      destination: `${tree}/${locale}`,
+      ...conditions,
+    });
+    if (!venue.home) continue;
+    rules.push(
+      {
+        source: home,
+        destination: `${tree}/${locale}`,
+        ...conditions,
+        has: [...(conditions.has ?? []), ...scanned],
+      },
+      { source: home, destination: `${tree}/${locale}/${HOME_FOLDER}`, ...conditions },
+    );
   }
   for (const locale of venue.locales) {
     if (locale === venue.defaultLocale) continue;

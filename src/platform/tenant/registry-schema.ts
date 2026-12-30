@@ -97,6 +97,11 @@ export const venueRecordSchema = z
     /** Test fixture: never in the production build's host map. */
     fixture: z.boolean().default(false),
     /**
+     * The venue has a business home page of its own (K-68): "/" is that page and the menu is at
+     * /menu; a printed code (/?b=…) still opens the menu. Absent = the menu is the home page.
+     */
+    home: z.boolean().default(false),
+    /**
      * The theme's per-venue look (D-39): a preset name the theme defines (Sade: "tezgah"). The
      * theme validates it; the core only carries it. Absent = the theme's default look.
      */

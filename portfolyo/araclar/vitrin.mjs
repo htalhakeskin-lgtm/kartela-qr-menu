@@ -19,13 +19,13 @@ import sharp from "sharp";
 const PORT = process.env.PORT ?? "3020";
 const WIDTHS = [640, 960];
 const SHOTS = [
-  // 10:30 in Istanbul: the morning menu is open, Rakım's day set.
+  // Home pages (K-68). 10:30 in Istanbul: Rakım's day set.
   { name: "rakim-gunduz", url: `http://rakim.localhost:${PORT}/`, at: "2027-01-05T07:30:00Z" },
   // 21:30: Rakım's evening set ("Gece defteri"), scrolled to the espresso bar so it does not
   // repeat the day shot's opening frame.
   {
     name: "rakim-aksam",
-    url: `http://rakim.localhost:${PORT}/`,
+    url: `http://rakim.localhost:${PORT}/menu`,
     at: "2027-01-05T18:30:00Z",
     scrollTo: "Espresso",
   },
@@ -34,12 +34,11 @@ const SHOTS = [
     url: `http://rakim.localhost:${PORT}/kesfet`,
     at: "2027-01-05T11:00:00Z",
   },
-  // Kepçe on Sade's tray opening (K-66): a Tuesday 12:30. The menu of the day holds the 14 business
-  // days after the seed: the day must fall inside that window.
+  // Kepçe: a Tuesday 12:30, open.
   { name: "kepce-tezgah", url: `http://kepce.localhost:${PORT}/`, at: "2027-01-05T09:30:00Z" },
 ];
 
-/** The sample venues (D-41…D-54): the first screen of the menu, one per kind of place. */
+/** The sample venues (D-41…D-54): the first screen of the site, one per kind of place. */
 const SAMPLES =
   "merdane hasat yosun perde livar makam kivilcim imbik peksimet sahanda duble sezlong revak kokten";
 for (const slug of SAMPLES.split(" ")) {

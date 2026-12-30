@@ -11,7 +11,7 @@ test("REQ-034: the phone shows the dominant image in the first screen (GK-01)", 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const hero = page.getByRole("img", { name: /^Rakım.* menüsünün telefondaki ilk ekranı/ });
+  const hero = page.getByRole("img", { name: /^Rakım.* sitesinin telefondaki ilk ekranı/ });
   await expect(hero).toBeVisible();
   const box = await hero.boundingBox();
   expect(box).not.toBeNull();
@@ -30,7 +30,7 @@ test("REQ-034: the venues, case study and the request's path are on the page", a
   expect(shown).toHaveLength(16);
   const cards = page.getByRole("list", { name: "Mekânlar" }).getByRole("heading", { level: 2 });
   expect((await cards.allTextContents()).sort()).toEqual(shown.sort());
-  await expect(page.getByRole("link", { name: "Rakım'ın menüsünü açın" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Rakım'ın sitesini açın" })).toHaveAttribute(
     "href",
     /rakim/,
   );

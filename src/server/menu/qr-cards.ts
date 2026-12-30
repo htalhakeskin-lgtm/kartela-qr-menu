@@ -3,7 +3,7 @@ import "server-only";
 import { eq } from "drizzle-orm";
 
 import type { ContextKind } from "@/platform/menu/vocabulary";
-import { getVenue, venueOrigin } from "@/platform/tenant/registry";
+import { getVenue, localeMenuPath, venueOrigin } from "@/platform/tenant/registry";
 import { db } from "@/server/db/client";
 import { venues } from "@/server/db/schema";
 import { listContexts, withVenue } from "@/server/db/tenant";
@@ -37,7 +37,13 @@ export async function qrCardsOf(
     venueName: venue.name,
     host: new URL(origin).host,
     cards: [
-      { key: "mekan", url: `${origin}/`, kind: null, name: null, zone: null },
+      {
+        key: "mekan",
+        url: `${origin}${localeMenuPath(record, record.defaultLocale)}`,
+        kind: null,
+        name: null,
+        zone: null,
+      },
       ...rows.map((row) => ({
         key: row.id,
         url: `${origin}/?b=${encodeURIComponent(row.code)}`,

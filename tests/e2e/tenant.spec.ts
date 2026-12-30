@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { venueHost, venueUrl } from "./routes";
+import { menuUrl, venueHost, venueUrl } from "./routes";
 
 /**
  * REQ-001, BR-KRC-004 — tenant routing by host on a running server (ADR-0002 v2). Unlike the unit
@@ -13,7 +13,7 @@ test.describe("tenant routing", () => {
   });
 
   test("each venue host opens its own theme tree", async ({ page }) => {
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rakım Kahve Kavurma · Menü");
     await expect(page.locator("html")).toHaveAttribute("lang", "tr");
 
@@ -36,7 +36,7 @@ test.describe("tenant routing", () => {
   test("D-08: the pre-paint script marks the venue's time of day before the first paint", async ({
     page,
   }) => {
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     await expect(page.locator("html")).toHaveAttribute(
       "data-gun-dilimi",
       /^(sabah|ogle|aksam|gece)$/,
@@ -116,7 +116,7 @@ test.describe("tenant routing", () => {
 
   test("the venue page's icon loads from its own host", async ({ page, request }) => {
     // Regression: the /tema-* block answered 404 for the theme tree's icon (Lighthouse console error).
-    await page.goto(venueUrl("rakim"));
+    await page.goto(menuUrl("rakim"));
     const hrefs = await page
       .locator('link[rel="icon"]')
       .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));

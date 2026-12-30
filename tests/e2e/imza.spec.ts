@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { venueUrl } from "./routes";
+import { menuUrl } from "./routes";
 
 /**
  * The venues' signatures (K-66): the one interaction each theme is built around. What it says must
@@ -16,7 +16,7 @@ const picksButton = (page: Page) =>
 test("Kepçe: a compartment serves the next dish and the whole tray goes to Seçtiklerim", async ({
   page,
 }) => {
-  await page.goto(venueUrl("kepce"));
+  await page.goto(menuUrl("kepce"));
   const soup = page.getByRole("button", { name: /Çorbalar.*Değiştir/ });
   const before = await soup.textContent();
   await soup.click();
@@ -26,7 +26,7 @@ test("Kepçe: a compartment serves the next dish and the whole tray goes to Seç
 });
 
 test("Rakım: choosing a height names its coffee", async ({ page }) => {
-  await page.goto(venueUrl("rakim"));
+  await page.goto(menuUrl("rakim"));
   const beans = page.getByRole("group", { name: "Çekirdekler, rakıma göre" });
   await beans.getByRole("button").first().click();
   await expect(beans.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
@@ -35,13 +35,13 @@ test("Rakım: choosing a height names its coffee", async ({ page }) => {
 });
 
 test("Merdane: the chosen shape names its sauces", async ({ page }) => {
-  await page.goto(venueUrl("merdane"));
+  await page.goto(menuUrl("merdane"));
   await page.getByRole("button", { name: "Pappardelle" }).click();
   await expect(page.getByRole("button", { name: "Dana ragu", exact: true })).toBeVisible();
 });
 
 test("Yosun: the order slip counts pieces into Seçtiklerim", async ({ page }) => {
-  await page.goto(venueUrl("yosun"));
+  await page.goto(menuUrl("yosun"));
   const add = page.getByRole("button", { name: "Artır: Somon nigiri" });
   await add.click();
   await add.click();
@@ -49,7 +49,7 @@ test("Yosun: the order slip counts pieces into Seçtiklerim", async ({ page }) =
 });
 
 test("Livar: the scale multiplies the kilo price", async ({ page }) => {
-  await page.goto(venueUrl("livar"));
+  await page.goto(menuUrl("livar"));
   const scale = page.getByRole("slider");
   // The first move can land before the page is interactive on a busy machine: move it again.
   await expect(async () => {
@@ -62,7 +62,7 @@ test("Livar: the scale multiplies the kilo price", async ({ page }) => {
 });
 
 test("Makam: a plate comes to the table and goes back", async ({ page }) => {
-  await page.goto(venueUrl("makam"));
+  await page.goto(menuUrl("makam"));
   const plate = page.getByRole("button", { name: "Haydari", exact: true });
   await plate.click();
   await expect(plate).toHaveAttribute("aria-pressed", "true");
@@ -72,7 +72,7 @@ test("Makam: a plate comes to the table and goes back", async ({ page }) => {
 });
 
 test("Kıvılcım: bir buçuk changes the price on the skewers", async ({ page }) => {
-  await page.goto(venueUrl("kivilcim"));
+  await page.goto(menuUrl("kivilcim"));
   const adana = page.getByRole("button", { name: /Adana kebap/ });
   await expect(adana).toContainText("490 ₺");
   await page.getByRole("button", { name: "Bir buçuk" }).click();
@@ -80,7 +80,7 @@ test("Kıvılcım: bir buçuk changes the price on the skewers", async ({ page }
 });
 
 test("İmbik: the map holds the alcohol-free drinks only (BR-YSL-004)", async ({ page }) => {
-  await page.goto(venueUrl("imbik"));
+  await page.goto(menuUrl("imbik"));
   const map = page.locator(".imbik-harita");
   await expect(map.getByRole("button")).toHaveCount(4);
   await map.getByRole("button", { name: "Kahve tonik" }).click();
@@ -89,7 +89,7 @@ test("İmbik: the map holds the alcohol-free drinks only (BR-YSL-004)", async ({
 
 test("Peksimet: the board puts the next batch first and counts down to it", async ({ page }) => {
   await page.clock.setFixedTime(tomorrow("06:30:00"));
-  await page.goto(venueUrl("peksimet"));
+  await page.goto(menuUrl("peksimet"));
   const first = page.locator(".peksimet-tahta li").first();
   // 09:30 in Istanbul: the 10:00 batch is next.
   await expect(first).toContainText("10:00");
@@ -97,14 +97,14 @@ test("Peksimet: the board puts the next batch first and counts down to it", asyn
 });
 
 test("Sahanda: the spread is counted per person, two at least", async ({ page }) => {
-  await page.goto(venueUrl("sahanda"));
+  await page.goto(menuUrl("sahanda"));
   await expect(page.getByRole("button", { name: "Bir kişi azalt" })).toBeDisabled();
   await page.getByRole("button", { name: "Bir kişi ekle" }).click();
   await expect(page.getByText("1.740 ₺")).toBeVisible();
 });
 
 test("Duble: the stack's price follows the product's own options", async ({ page }) => {
-  await page.goto(venueUrl("duble"));
+  await page.goto(menuUrl("duble"));
   await page.getByRole("button", { name: /^Üçlü/ }).click();
   await page.getByRole("button", { name: /^Göz yumurta/ }).click();
   await expect(page.getByRole("status")).toHaveText("485 ₺");
@@ -113,7 +113,7 @@ test("Duble: the stack's price follows the product's own options", async ({ page
 });
 
 test("Şezlong: the umbrella becomes the page's place", async ({ page }) => {
-  await page.goto(venueUrl("sezlong"));
+  await page.goto(menuUrl("sezlong"));
   await page.getByRole("button", { name: "Şezlong 2", exact: true }).click();
   await expect(page).toHaveURL(/[?&]b=S2/);
   await expect(
@@ -122,13 +122,13 @@ test("Şezlong: the umbrella becomes the page's place", async ({ page }) => {
 });
 
 test("Revak: the door card ticks breakfast into Seçtiklerim", async ({ page }) => {
-  await page.goto(venueUrl("revak"));
+  await page.goto(menuUrl("revak"));
   await page.getByRole("checkbox", { name: "İşaretle: Pankek" }).check();
   await expect(picksButton(page)).toContainText("1");
 });
 
 test("Kökten: the bowl's price and allergens follow the choices", async ({ page }) => {
-  await page.goto(venueUrl("kokten"));
+  await page.goto(menuUrl("kokten"));
   await page.getByRole("button", { name: /^Çıtır tofu/ }).click();
   await expect(page.getByRole("status")).toHaveText("430 ₺");
   await expect(page.getByText(/^Alerjen:.*Soya/)).toBeVisible();

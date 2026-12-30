@@ -59,6 +59,7 @@ export function HasatOpening({ venue, now }: OpeningProps) {
                 ratio={[3, 2]}
                 sizes="(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw"
                 priority
+                quality={45}
               />
             </div>
           ) : null}

@@ -7,15 +7,15 @@ import { uiText } from "../../i18n/ui";
 import type { Locale } from "../../tenant/registry-schema";
 
 /**
- * Home of the language the guest was in, read from the address: "/en/xyz" → "/en", "/xyz" → "/",
- * "/m/ornek/en/xyz" → "/m/ornek/en". The default language has no prefix, so a first segment that
- * is not this page's language means the default home.
+ * The menu in the language the guest was in, read from the address: "/en/xyz" → "/en/menu",
+ * "/xyz" → "/menu", "/m/ornek/en/xyz" → "/m/ornek/en/menu". The default language has no prefix, so a first segment that
+ * is not this page's language means the default language.
  */
-function homeFromPath(pathname: string, slug: string, locale: string): string {
+function menuFromPath(pathname: string, slug: string, locale: string): string {
   const prefix = pathname.startsWith(`/m/${slug}`) ? `/m/${slug}` : "";
   const rest = pathname.slice(prefix.length);
   const first = rest.split("/")[1] ?? "";
-  return first === locale ? `${prefix}/${locale}` : prefix || "/";
+  return `${first === locale ? `${prefix}/${locale}` : prefix}/menu`;
 }
 
 /**
@@ -29,10 +29,10 @@ export function VenueNotFound() {
   // No schema import: this component ships with every page of the theme tree.
   const locale = params.dil as Locale;
   const ui = uiText(locale);
-  const home = useSyncExternalStore(
+  const menu = useSyncExternalStore(
     () => () => undefined,
-    () => homeFromPath(window.location.pathname, params.mekan, locale),
-    () => "/",
+    () => menuFromPath(window.location.pathname, params.mekan, locale),
+    () => "/menu",
   );
   return (
     <main className="mx-auto flex min-h-dvh max-w-[40rem] flex-col justify-center px-4 py-16">
@@ -41,7 +41,7 @@ export function VenueNotFound() {
       <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{ui.notFoundTitle}</h1>
       <p className="mt-4 text-lg text-muted-foreground">{ui.notFoundBody}</p>
       <a
-        href={home}
+        href={menu}
         className="mt-8 inline-flex min-h-12 items-center justify-center self-start rounded-md bg-primary px-6 font-semibold text-primary-foreground"
       >
         {ui.backToMenu}

@@ -8,7 +8,7 @@
  *   node scripts/olcum/ilk-yuk-js.mjs http://localhost:3020 --mekan rakim ornek
  *
  * The empty page of the fresh skeleton gives the framework base; the budget is base + share.
- * --mekan measures each venue's quick menu, Keşfet and Bilgi through its path-prefixed preview
+ * --mekan measures each venue's home page, quick menu, Keşfet and Bilgi through its path-prefixed preview
  * (/m/{slug}/…) against NFR-05 (227 KB gzip); tests/e2e/static-cache.spec.ts enforces it in CI.
  */
 const VENUE_BUDGET_KB = 227;
@@ -17,7 +17,9 @@ import { gzipSync } from "node:zlib";
 const [base, ...rest] = process.argv.slice(2);
 const venueMode = rest[0] === "--mekan";
 const paths = venueMode
-  ? rest.slice(1).flatMap((slug) => ["", "/kesfet", "/bilgi"].map((page) => `/m/${slug}${page}`))
+  ? rest
+      .slice(1)
+      .flatMap((slug) => ["", "/menu", "/kesfet", "/bilgi"].map((page) => `/m/${slug}${page}`))
   : rest;
 if (!base || paths.length === 0) {
   console.error("usage: ilk-yuk-js.mjs <base-url> <path> [<path> …] | --mekan <slug> [<slug> …]");

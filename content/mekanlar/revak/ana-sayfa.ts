@@ -1,0 +1,85 @@
+import { defineHome } from "../../../src/platform/theme/home/content";
+import { foto } from "../_yazim";
+
+/** Ana sayfanın adı, açıklaması ve fotoğrafları (K-68); düzen src/themes/revak/home.tsx'te. */
+export default defineHome({
+  title: { tr: "Revak Otel · Sultanahmet", en: "Revak Hotel · Sultanahmet" },
+  description: {
+    tr: "Sultanahmet'te on dokuz odalı avlulu otel: odalar, revaklı avlu, hamam, kahvaltı ve yürüme mesafeleri.",
+    en: "A nineteen-room courtyard hotel in Sultanahmet: rooms, the arcade, the hamam, breakfast and walking distances.",
+  },
+  photos: {
+    hero: foto(
+      "1621165263528-1e3e07db1afe",
+      5616,
+      3744,
+      "Raimond Klavins",
+      "people-walking-near-fountain-during-daytime-7PQffYkzfCM",
+      "Ayasofya ve önündeki park|Hagia Sophia and the park before it",
+      [50, 45],
+    ),
+    avlu: foto(
+      "1762461838534-ca26dfa134a8",
+      5208,
+      7447,
+      "Georgi Kalaydzhiev",
+      "a-quaint-garden-patio-with-potted-plants-and-seating-KJ3BwWPA3mI",
+      "Saksı çiçekleri arasında demir masa ve sandalyeler|Iron chairs among potted flowers",
+      [50, 60],
+    ),
+    aksam: foto(
+      "1774901481404-b3e59bf97d34",
+      2272,
+      3408,
+      "Kiara Martin",
+      "outdoor-patio-with-string-lights-and-potted-plants-N7HhX_wvp2w",
+      "Duvar dibinde beyaz masa, üstünde ışık dizisi|A white table by the wall under a string of lights",
+      [50, 55],
+    ),
+    oda1: foto(
+      "1618773928121-c32242e63f39",
+      4608,
+      3072,
+      "Vojtech Bruzek",
+      "white-bed-linen-with-throw-pillows-Yrxr3bsPdS0",
+      "Beyaz çarşaflı, yastıklı geniş yatak|A wide bed with white linen and cushions",
+      [50, 55],
+    ),
+    oda2: foto(
+      "1611892440504-42a792e24d32",
+      5775,
+      3850,
+      "visualsofdana",
+      "hotel-bedroom-with-wooden-bed-T5pL6ciEn-I",
+      "Ahşap başlıklı otel yatağı|A hotel bedroom with a wooden bed",
+      [50, 55],
+    ),
+    oda3: foto(
+      "1759328257280-28bdb3050be3",
+      8064,
+      6048,
+      "Hiram Huang",
+      "sunlight-streams-through-sheer-curtains-in-a-hotel-room-NIbUk7ATSuw",
+      "Tül perdeden ışık alan oda|A room with sunlight through sheer curtains",
+      [50, 50],
+    ),
+    kahvalti: foto(
+      "1683260041390-e13c859f4b7b",
+      3759,
+      3759,
+      "Natalie Sum",
+      "a-tray-of-food-sitting-on-top-of-a-bed-DZQBffniTO8",
+      "Yatağın üstünde kahvaltı tepsisi|A breakfast tray on the bed",
+      [50, 50],
+    ),
+    hamam: foto(
+      "1659614536075-2cf8f82cf9db",
+      8944,
+      6708,
+      "engin akyurt",
+      "a-sink-with-a-faucet-kgrokorD4d0",
+      "Mermer kurnalar ve bronz musluklar|Marble basins and bronze taps",
+      [50, 50],
+    ),
+  },
+});

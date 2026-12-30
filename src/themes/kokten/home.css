@@ -1,0 +1,387 @@
+@import "../../platform/theme/home/home.css";
+
+/* Kökten's site: a cut through the ground (plan §11.10). Lime on top, then deeper and darker. */
+.kk-ana {
+  --cizgi: var(--foreground);
+  --alan-kose: 1.5rem;
+  --alan-cizgi: var(--foreground);
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+  }
+}
+.kk-kapak {
+  overflow: hidden;
+
+  h1 {
+    padding: 1.25rem 1rem 0;
+    font-size: clamp(3rem, 16vw, 5rem);
+    line-height: 1.02;
+  }
+  h1 span {
+    display: block;
+  }
+  h1 span:nth-child(2) {
+    margin-inline-start: 0.6em;
+  }
+  h1 span:nth-child(3) {
+    margin-inline-start: 1.2em;
+  }
+  > div {
+    padding: 1.25rem 1rem;
+    font-size: 1.125rem;
+  }
+  p:not(.kt-durum) {
+    max-width: 44ch;
+    margin-bottom: 0.75rem;
+  }
+}
+.kk-kapak-foto {
+  height: 46svh;
+}
+.kk-kat {
+  --kalin: 3.5rem;
+
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+  overflow: hidden;
+
+  > :not(.kk-kok) {
+    position: relative;
+  }
+  h2 {
+    font-size: clamp(3.25rem, 15vw, 16rem);
+  }
+  p {
+    max-width: 40ch;
+    font-size: 1.1875rem;
+  }
+}
+/* The taproot: thick at the top layer, thinner with every one below. */
+.kk-kok {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 1.25rem;
+  width: var(--kalin);
+  background: #b2264f;
+  clip-path: polygon(0 0, 100% 0, 92% 30%, 98% 55%, 84% 100%, 16% 100%, 6% 60%, 12% 28%);
+  transform-origin: top;
+}
+.kk-yaprak {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  background: #a9ca33;
+}
+.kk-govde {
+  --kalin: 2.5rem;
+
+  background: #5d7a1c;
+  color: #fbffe6;
+}
+.kk-toprak {
+  --kalin: 1.5rem;
+
+  background: #54341d;
+  color: #fdf0dc;
+}
+.kk-kompost {
+  --kalin: 0.6rem;
+
+  background: #21130a;
+  color: #fdf0dc;
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  ol {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 18rem;
+    margin-top: 2rem;
+  }
+  dl {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    color: #d6ef62;
+  }
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+  }
+  dd {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+}
+.kk-foto {
+  width: 68%;
+  margin-top: 1.5rem;
+  aspect-ratio: 3 / 4;
+  border-radius: 2rem;
+}
+.kk-foto-2 {
+  margin-top: 2rem;
+}
+.kk-metin {
+  margin-top: 1.5rem;
+  padding-inline-end: 4.5rem;
+}
+.kk-liste {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+
+  a {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid currentColor;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+}
+.kk-kase {
+  width: 108vw;
+  margin: 0 0 0 -22vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.kk-dugme {
+  display: inline-flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: #d6ef62;
+  color: #1c2a0a;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.kk-genis-foto {
+  width: calc(100% - 3rem);
+  margin-top: 1.5rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 2rem;
+}
+.kk-ofis {
+  > div {
+    padding: clamp(3rem, 7vw, 6rem) 1rem 2rem;
+  }
+  h2 + p {
+    max-width: 46ch;
+    margin: 1rem 0 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+.kk-ofis-foto {
+  aspect-ratio: 4 / 5;
+}
+.kk-adres {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 6vw, 5rem) 1rem 3rem;
+
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 3.5rem);
+  }
+}
+.kk-adres-foto {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+@media (min-width: 64rem) {
+  .kk-kapak {
+    position: relative;
+    height: calc(100svh - 3.5rem);
+    min-height: 42rem;
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      padding: 2.5vw 3vw 0;
+      font-size: min(12vw, 22svh);
+    }
+    > div {
+      position: absolute;
+      left: 3vw;
+      bottom: 2.75rem;
+      width: 24rem;
+      padding: 0;
+    }
+  }
+  .kk-kapak-foto {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    width: 40vw;
+    height: 100%;
+  }
+  .kk-kat {
+    padding-inline: 3vw 10vw;
+  }
+  .kk-metin {
+    padding: 0;
+  }
+  .kk-kok {
+    right: auto;
+    left: calc(95vw - var(--kalin));
+    width: calc(var(--kalin) * 2);
+  }
+  .kk-yaprak {
+    display: grid;
+    grid-template-columns: 26vw 1fr 26vw;
+    gap: 2rem 4vw;
+
+    h2 {
+      grid-column: 1 / -1;
+      font-size: 12.5vw;
+    }
+    .kk-metin {
+      align-self: center;
+      margin: 0;
+    }
+  }
+  .kk-foto {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 2 / 3;
+  }
+  .kk-foto-2 {
+    margin-top: -14vw;
+  }
+  .kk-govde {
+    display: grid;
+    grid-template-columns: 46vw 1fr;
+    gap: 5vw;
+    align-items: center;
+    padding-block: 5rem;
+
+    h2 {
+      font-size: 11vw;
+    }
+    p {
+      margin-top: 1.5rem;
+    }
+    .kk-metin {
+      margin: 0;
+    }
+  }
+  .kk-kase {
+    width: 50vw;
+    margin-left: -7vw;
+  }
+  .kk-toprak {
+    display: grid;
+    grid-template-columns: 1fr 34vw;
+    gap: 2rem 5vw;
+    align-items: center;
+
+    h2 {
+      grid-column: 1 / -1;
+    }
+  }
+  .kk-genis-foto {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+  }
+  .kk-kompost {
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5vw;
+      max-width: none;
+      margin-top: 3rem;
+    }
+    dl {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5vw;
+      margin-top: 4rem;
+    }
+    dl > div {
+      display: block;
+    }
+  }
+  .kk-ofis {
+    display: grid;
+    grid-template-columns: 1fr 40vw;
+    align-items: center;
+
+    > div {
+      max-width: 50rem;
+      padding: 6rem 5vw 6rem 3vw;
+    }
+  }
+  .kk-ofis-foto {
+    height: 100%;
+    min-height: 46rem;
+    aspect-ratio: auto;
+  }
+  .kk-adres {
+    grid-template-columns: 24vw 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+    padding-inline: 3vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kk-kapak h1 span {
+    animation: kk-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .kk-kapak h1 span:nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .kk-kapak h1 span:nth-child(3) {
+    animation-delay: 240ms;
+  }
+  @supports (animation-timeline: view()) {
+    .kk-kat {
+      view-timeline: --kk-kat block;
+    }
+    .kk-kok {
+      animation: kk-uza linear both;
+      animation-timeline: --kk-kat;
+      animation-range: entry 45% exit 25%;
+    }
+    .kk-kase img {
+      animation: kk-don linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes kk-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+@keyframes kk-uza {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kk-don {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(28deg);
+  }
+}

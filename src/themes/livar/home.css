@@ -1,0 +1,414 @@
+@import "../../platform/theme/home/home.css";
+
+/* Livar's site: sea, rope, ice and enamel labels (plan §11.10). */
+.lv-ana {
+  --cizgi: var(--border);
+
+  h1,
+  h2 {
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: clamp(2.75rem, 6.5vw, 6rem);
+    color: var(--primary);
+  }
+}
+.lv-kapak {
+  position: relative;
+  display: grid;
+  min-height: calc(100svh - 8rem);
+  overflow: hidden;
+  background: #37686a;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+/* The frame is larger than the screen so the boat sails clear of the words. */
+.lv-kapak-foto {
+  height: 128%;
+}
+.lv-kapak-yazi {
+  position: relative;
+  padding: 3.25rem 1rem 9rem;
+  color: #ffffff;
+
+  h1 {
+    max-width: 11ch;
+    font-size: clamp(3.25rem, 7.6vw, 8rem);
+    line-height: 0.84;
+  }
+  > p:not(.kt-durum) {
+    max-width: 36ch;
+    margin: 1.25rem 0 1rem;
+    font-size: 1.125rem;
+  }
+}
+.lv-dalga {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5.5rem;
+
+  svg {
+    position: absolute;
+    bottom: calc(var(--i) * -0.4rem);
+    left: -20%;
+    width: 150%;
+    height: calc(5rem - var(--i) * 1.4rem);
+  }
+  svg:nth-child(1) {
+    fill: #235457;
+  }
+  svg:nth-child(2) {
+    fill: var(--primary);
+  }
+  svg:nth-child(3) {
+    fill: var(--background);
+  }
+}
+.lv-halat {
+  padding: clamp(3rem, 7vw, 6rem) 1rem;
+
+  ol {
+    position: relative;
+    margin-top: 2rem;
+  }
+  /* The rope. */
+  ol::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0.35rem;
+    width: 0.6rem;
+    border-radius: 1rem;
+    background: repeating-linear-gradient(-35deg, var(--accent) 0 0.35rem, #ffffff 0.35rem 0.7rem);
+  }
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 0 0 2.5rem 2.25rem;
+  }
+  li .relative {
+    aspect-ratio: 4 / 3;
+  }
+  li span:first-child:not(.relative) {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 0.9;
+  }
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+}
+.lv-buz {
+  position: relative;
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+.lv-buz-foto {
+  min-height: 56rem;
+}
+.lv-buz-etiketler {
+  position: relative;
+  align-self: center;
+  padding: 2rem 1rem;
+
+  h2 {
+    display: inline-block;
+    padding: 0.5rem 1rem 0.35rem;
+    background: var(--background);
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  /* Enamel labels stuck into the ice. */
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 3px solid var(--primary);
+    background: var(--surface);
+  }
+  a:hover {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    line-height: 1;
+  }
+  .tabular-nums {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  a > span:last-child:not(.tabular-nums) {
+    grid-column: 1 / -1;
+  }
+}
+.lv-takvim {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+
+  p {
+    max-width: 44ch;
+    margin-top: 1rem;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px;
+  }
+  thead th {
+    font-weight: 600;
+  }
+  thead th:first-child {
+    width: 5.25rem;
+  }
+  tbody th {
+    padding-inline-end: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: start;
+  }
+  td {
+    height: 2.5rem;
+    background: var(--surface-muted);
+  }
+  td[data-gir] {
+    background: var(--primary);
+  }
+}
+.lv-iskele {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 3rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  > div {
+    padding: 0 1rem 1rem;
+  }
+  h2 {
+    color: inherit;
+  }
+  p:not(.kt-iletisim p) {
+    max-width: 46ch;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+  .lv-konum {
+    font-family: var(--font-display);
+    font-size: 1.75rem !important;
+  }
+}
+.lv-tekne {
+  width: min(70%, 20rem);
+  margin-inline: 1rem;
+  fill: #ffffff;
+  stroke: #ffffff;
+
+  .lv-kabin {
+    fill: none;
+    stroke-width: 5;
+  }
+  .lv-direk {
+    fill: none;
+    stroke-width: 4;
+  }
+  g {
+    transform-box: fill-box;
+    transform-origin: 50% 80%;
+  }
+}
+.lv-iskele-foto {
+  aspect-ratio: 4 / 5;
+}
+.lv-masa {
+  display: grid;
+  gap: 2rem;
+
+  > div {
+    padding: 0 1rem 3rem;
+  }
+  h2 + p {
+    margin: 1rem 0 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+.lv-masa-foto {
+  aspect-ratio: 3 / 2;
+}
+@media (min-width: 64rem) {
+  .lv-kapak {
+    min-height: calc(100svh - 4rem);
+  }
+  .lv-kapak-foto {
+    width: 136%;
+    height: 112%;
+  }
+  .lv-kapak-yazi {
+    align-self: center;
+    padding: 4rem 4vw 10rem;
+  }
+  .lv-dalga {
+    height: 9rem;
+
+    svg {
+      height: calc(8.5rem - var(--i) * 2.4rem);
+    }
+  }
+  .lv-halat {
+    padding-inline: 4vw;
+
+    h2 {
+      max-width: 12ch;
+    }
+    ol {
+      margin-top: 3rem;
+    }
+    ol::before {
+      left: calc(50% - 0.3rem);
+    }
+    li {
+      grid-template-columns: 1fr 1fr;
+      gap: 9vw;
+      align-items: center;
+      padding: 0 0 3rem;
+    }
+    li:nth-child(even) > :first-child {
+      order: 2;
+    }
+    li:nth-child(even) > div {
+      text-align: end;
+    }
+    li:nth-child(even) p {
+      margin-inline-start: auto;
+    }
+    li p {
+      max-width: 34ch;
+      font-size: 1.125rem;
+    }
+    li span:first-child:not(.relative) {
+      font-size: 6rem;
+    }
+    h3 {
+      font-size: 2.5rem;
+    }
+  }
+  .lv-buz-foto {
+    min-height: 48rem;
+  }
+  .lv-buz-etiketler {
+    padding: 4rem 4vw;
+
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    li:nth-child(even) {
+      margin-top: 2rem;
+    }
+    a {
+      padding: 1.25rem 1.5rem;
+    }
+    strong {
+      font-size: 2.75rem;
+    }
+  }
+  .lv-takvim {
+    grid-template-columns: 1fr 2fr;
+    gap: 5vw;
+    align-items: center;
+    padding-inline: 4vw;
+
+    thead th:first-child {
+      width: 11rem;
+    }
+    tbody th {
+      font-size: 1.125rem;
+    }
+    td {
+      height: 3.5rem;
+    }
+  }
+  .lv-iskele {
+    grid-template-columns: 26rem 1fr 34%;
+    align-items: center;
+    padding: 0 0 0 4vw;
+  }
+  .lv-tekne {
+    width: 100%;
+    margin: 0;
+  }
+  .lv-iskele > div {
+    padding: 4rem 3vw;
+  }
+  .lv-iskele-foto {
+    height: 100%;
+  }
+  .lv-masa {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+
+    > div {
+      padding: 6rem 5vw;
+    }
+  }
+  .lv-masa-foto {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lv-kapak-foto img {
+    animation: lv-surukle 20s ease-out both;
+  }
+  .lv-dalga svg {
+    animation: lv-dalga calc(7s + var(--i) * 2s) ease-in-out infinite alternate;
+  }
+  .lv-dalga svg:nth-child(2) {
+    animation-direction: alternate-reverse;
+  }
+  .lv-tekne[data-acik] g {
+    animation: lv-yuz 5s ease-in-out infinite alternate;
+  }
+  .lv-takvim [data-gir] {
+    --gelis: scale(0.2);
+
+    transition-delay: calc(var(--i) * 45ms);
+  }
+}
+@keyframes lv-surukle {
+  from {
+    transform: scale(1.12) translateX(2.5%);
+  }
+}
+@keyframes lv-dalga {
+  to {
+    transform: translateX(8.35%);
+  }
+}
+@keyframes lv-yuz {
+  from {
+    transform: rotate(-3deg) translateY(0);
+  }
+  to {
+    transform: rotate(3deg) translateY(-7px);
+  }
+}

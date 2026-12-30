@@ -1,0 +1,246 @@
+/*
+ * Business home pages (K-68): motion, the phone's action bar, the request form's bones. Colours
+ * come from the theme's tokens; each theme's own scenes are in src/themes/{theme}/home.css.
+ * Only transform and opacity move, and nothing moves under prefers-reduced-motion.
+ */
+.kt-ana {
+  overflow-x: clip;
+}
+.kt-ana [id] {
+  scroll-margin-top: 5rem;
+}
+.kt-ana h1,
+.kt-ana h2,
+.kt-ana h3 {
+  overflow-wrap: break-word;
+}
+.kt-durum::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.55em;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0;
+}
+.kt-durum[data-durum="acik"]::before {
+  opacity: 1;
+}
+.kt-durum[data-durum="kapali"]::before {
+  opacity: 0.4;
+}
+
+.kt-iletisim a,
+.kt-iletisim p {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+.kt-iletisim a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.kt-sorular details {
+  border-top: 1px solid var(--cizgi, var(--border));
+}
+.kt-sorular details:last-child {
+  border-bottom: 1px solid var(--cizgi, var(--border));
+}
+.kt-sorular summary {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+.kt-sorular summary::-webkit-details-marker {
+  display: none;
+}
+.kt-sorular summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  transition: transform 250ms;
+}
+.kt-sorular details[open] summary::after {
+  transform: rotate(45deg);
+}
+.kt-sorular details p {
+  max-width: 60ch;
+  padding-bottom: 1.25rem;
+}
+
+.kt-istek {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem;
+}
+.kt-istek label > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+}
+.kt-istek input:not([type="radio"], [type="checkbox"], [type="range"]),
+.kt-istek select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--alan-cizgi, currentcolor);
+  border-radius: var(--alan-kose, 0);
+  background: var(--alan-zemin, transparent);
+  color: inherit;
+  color-scheme: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+.kt-istek select option {
+  background: var(--background);
+  color: var(--foreground);
+}
+.kt-istek-genis,
+.kt-istek > button,
+.kt-istek-not {
+  grid-column: 1 / -1;
+}
+.kt-istek > button {
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: var(--alan-kose, 0);
+  background: var(--dugme-zemin, var(--primary));
+  color: var(--dugme-yazi, var(--primary-foreground));
+  font-weight: 700;
+  cursor: pointer;
+}
+.kt-istek-not {
+  font-size: 0.875rem;
+}
+
+.kt-site-menu {
+  position: fixed;
+  inset: 4rem 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--foreground);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The hero's second button: on a phone the bar at the bottom already carries it. */
+@media (max-width: 63.99rem) {
+  .kt-ana .kt-genis {
+    display: none;
+  }
+}
+.kt-son {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem 1rem calc(6rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.kt-cubuk {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+.kt-cubuk a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--foreground);
+  border-radius: var(--alan-kose, 0);
+  font-weight: 700;
+  text-align: center;
+}
+.kt-cubuk a:first-child {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+@media (min-width: 64rem) {
+  .kt-cubuk {
+    display: none;
+  }
+  .kt-son {
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* A long row that passes sideways as the page scrolls: the reader's hand moves it (WCAG 2.2.2). */
+.kt-serit {
+  overflow: hidden;
+}
+.kt-serit > * {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.kt-ana) {
+    scroll-behavior: smooth;
+  }
+  [data-gir] {
+    transition:
+      opacity 800ms ease-out,
+      transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-gir][data-bekle] {
+    opacity: 0;
+    transform: var(--gelis, translateY(2.5rem));
+  }
+  /* A photo that drifts inside its frame while the page scrolls past it. */
+  @supports (animation-timeline: view()) {
+    .kt-kayan img {
+      animation: kt-kayan linear both;
+      animation-timeline: view();
+    }
+    .kt-serit > * {
+      animation: kt-serit linear both;
+      animation-timeline: view();
+    }
+    .kt-serit-ters > * {
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes kt-serit {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+@keyframes kt-kayan {
+  from {
+    transform: scale(1.18) translateY(-5%);
+  }
+  to {
+    transform: scale(1.18) translateY(5%);
+  }
+}
+@media print {
+  .kt-cubuk {
+    display: none;
+  }
+}
