@@ -50,6 +50,27 @@ const SHOWCASE = [
   },
 ] as const;
 
+/** The other sample venues (D-41…D-54), one per kind of place: slug, kind, what the menu does there. */
+const SAMPLES = [
+  ["merdane", "Taze makarna", "Sos menüden, kesim ürünün içinden"],
+  ["hasat", "Restoran", "Mevsimi geçen yemek döneceği ayı yazar"],
+  ["yosun", "Sushi", "Adet fiyatı ve günlük kalan sayısı"],
+  ["perde", "Konsept restoran", "Üç perdelik menü ve parolalı gizli liste"],
+  ["livar", "Balıkçı", "Kiloyla fiyat, av mevsimi"],
+  ["makam", "Meyhane", "Tek ve paylaşmalık meze"],
+  ["kivilcim", "Ocakbaşı", "Bir, bir buçuk ve duble porsiyon"],
+  ["imbik", "Kokteyl barı", "Alkolsüz karışımlar önde"],
+  ["peksimet", "Fırın", "Ekmeğin sıradaki çıkış saati"],
+  ["sahanda", "Kahvaltı", "Kişi başı serpme ve sahanlar"],
+  ["duble", "Burger", "Köfte sayısı ve ekler seçilir"],
+  ["sezlong", "Plaj barı", "Karekod şezlong numarasını bilir"],
+  ["revak", "Otel oda servisi", "Kahvaltı, gün boyu ve gece menüsü"],
+  ["kokten", "Bitkisel mutfak", "Kâsenizi kendiniz kurarsınız"],
+].flatMap(([slug = "", kind = "", text = ""]) => {
+  const venue = getVenue(slug);
+  return venue ? [{ slug, kind, text, name: venue.name, href: venueOrigin(venue) }] : [];
+});
+
 const CASE = [
   {
     term: "Sorun",
@@ -66,8 +87,8 @@ const CASE = [
 ] as const;
 
 const FACTS = [
+  ["16 tür", "kahveciden otel oda servisine, tek motor"],
   ["227 KB", "mekân sayfası başına ilk yük JS bütçesi"],
-  ["0 bayt", "başka temanın yazı tipi ya da kodu"],
   ["3 dil", "Türkçe, İngilizce, Arapça (sağdan sola)"],
   ["Çerezsiz", "istatistik: okutma, aranan ama bulunamayan"],
 ] as const;
@@ -180,6 +201,43 @@ export default function PlatformHome() {
                     Canlı sayfayı açın
                   </a>
                 ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="ornekler" className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+          <h2 id="ornekler" className="text-2xl font-semibold tracking-tight md:text-3xl">
+            On dört mekân türü daha
+          </h2>
+          <p className="mt-3 max-w-[40rem] leading-relaxed text-muted-foreground">
+            Balıkçı kiloyla satar, fırın çıkış saatini yazar, otel menüyü saate göre açar. Her biri
+            canlı; hepsi kurgusal.
+          </p>
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
+            {SAMPLES.map((venue) => (
+              <li key={venue.slug}>
+                <a href={venue.href} className="group block">
+                  <span className="block overflow-hidden rounded-2xl border-4 border-foreground bg-foreground">
+                    <Image
+                      src={shot(venue.slug)}
+                      width={PHONE.width}
+                      height={PHONE.height}
+                      sizes="(min-width: 1024px) 206px, (min-width: 640px) 30vw, 45vw"
+                      alt=""
+                      className="aspect-[390/600] w-full object-cover object-top"
+                    />
+                  </span>
+                  <h3 className="mt-3 font-semibold underline-offset-4 group-hover:underline">
+                    {venue.name}
+                  </h3>
+                  <span className="mt-0.5 block text-sm font-medium">{venue.kind}</span>
+                  <span className="mt-1 block text-sm leading-snug text-muted-foreground">
+                    {venue.text}
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

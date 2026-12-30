@@ -104,7 +104,7 @@ export function addToIndex(source: string, slug: string): string {
   return withImport.replace(
     /export const venueRecords: readonly VenueRecordInput\[\] = \[([^\]]*)\];/,
     (_, list: string) =>
-      `export const venueRecords: readonly VenueRecordInput[] = [${list.trim()}, ${name}];`,
+      `export const venueRecords: readonly VenueRecordInput[] = [${list.trim().replace(/,$/, "")}, ${name}];`,
   );
 }
 

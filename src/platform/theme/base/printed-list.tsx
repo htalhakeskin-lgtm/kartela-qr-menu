@@ -115,6 +115,7 @@ export function PrintedList({ venue, kind }: { venue: VenueView; kind: PrintedLi
       <footer className="kt-list-notes mt-2 border-t border-foreground pt-3 text-sm">
         <p>{ui.vatIncluded}</p>
         <p>{ui.noServiceCharge}</p>
+        {venue.items.some((item) => item.alcohol) ? <p>{ui.alcoholNote}</p> : null}
         {kind === "table" ? (
           <p className="mt-1 text-xs text-muted-foreground">
             {venue.info?.allergenStatement ? (

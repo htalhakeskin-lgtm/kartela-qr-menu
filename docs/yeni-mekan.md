@@ -102,3 +102,9 @@ Ardından adları değiştirir ve `THEMES`, ESLint tema sınırları ile `src/th
 Bir tema başka temanın klasöründen içe aktarma yapamaz. Rota girişindeki dosyalar paylaşılan CSS ya da yazı tipi içe aktarmaz (K-35).
 
 Mekânı yeni temaya almak için `mekan.ts`'te `theme: "{id}"` yazın; yeni mekânda da `pnpm mekan:yeni --tema {id}` kullanabilirsiniz.
+
+## Görünüm seçmek ve yeni görünüm eklemek (K-64)
+
+Var olan görünümler `src/themes/sade/looks.ts` içindedir; mekân kaydına `look: "…"` yazmak yeter. Yeni görünüm için: `looks.ts`'e başlık yazısı ve yerleşimi, `look-colors.ts`'e açık ve koyu renkleri yazın, `pnpm sade:gorunum` ile `sade.css`'i üretin, `pnpm test` ile kontrast ve uyum testini koşun.
+
+Kısa içerik dosyası için `content/mekanlar/_yazim.ts` yardımcıları: `yemek`, `icecek`, `alkol`, `boy`, `foto`, `saat`, `sss`. Metin `"Türkçe|English"` biçimindedir. Örnek: `content/mekanlar/merdane/`.

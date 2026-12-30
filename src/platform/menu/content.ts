@@ -308,6 +308,28 @@ const itemSchema = z
     for (const problem of priceProblems(lines)) {
       ctx.addIssue({ code: "custom", path: ["prices"], message: `Fiyat satırları: ${problem}` });
     }
+    // BR-YSL-004 (K-65): Law 4250 art. 6 forbids promoting alcohol in any form, so such a product
+    // is a line of facts: no photo, sales text or pairing.
+    if (
+      item.alcohol &&
+      (item.image !== undefined ||
+        item.description !== undefined ||
+        item.pairings.length > 0 ||
+        item.suggestions.length > 0)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["alcohol"],
+        message: "Alkollü ürün görsel, açıklama, eşleşme ya da öneri taşımaz (BR-YSL-004)",
+      });
+    }
+    if (item.alcohol && item.volumeMl === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["volumeMl"],
+        message: "Alkollü üründe hacim zorunlu (BR-YSL-004)",
+      });
+    }
     // Per-kind attributes (D-14): a bean must describe itself; a drink may carry its recipe.
     const attributes =
       item.kind === "bean"
@@ -537,6 +559,33 @@ export const menuContentSchema = z
         }
       });
     });
+    // BR-YSL-004: no dish, story or featured place points at an alcoholic drink either.
+    const alcoholic = new Set(content.items.filter((item) => item.alcohol).map((i) => i.slug));
+    const promoted = [
+      ...content.items.flatMap((item) => [
+        ...item.pairings.map((pairing) => pairing.item),
+        ...item.suggestions,
+        ...item.components.map((component) => component.item),
+        ...item.courses.flatMap((course) => (course.item ? [course.item] : [])),
+      ]),
+      ...content.stories.flatMap((story) => story.items),
+      ...content.menus.flatMap((menu) =>
+        menu.sections.flatMap((section) =>
+          [section, ...section.children].flatMap((part) =>
+            part.items.filter((placed) => placed.featured).map((placed) => placed.item),
+          ),
+        ),
+      ),
+    ];
+    for (const ref of new Set(promoted)) {
+      if (alcoholic.has(ref)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items"],
+          message: `Alkollü ürün öne çıkarılamaz, bağlanamaz: ${ref} (BR-YSL-004)`,
+        });
+      }
+    }
     const kinds = new Map(content.items.map((item) => [item.slug, item.kind]));
     const known = (slugRef: string) => kinds.has(slugRef);
     content.items.forEach((item, index) => {

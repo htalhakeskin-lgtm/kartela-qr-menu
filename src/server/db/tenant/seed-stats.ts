@@ -25,6 +25,11 @@ import {
  * tables (Masa 1–8) when the venue has no contexts yet.
  */
 const TABLES = 8;
+/** Where the code is printed when it is not a table (D-52 sunbeds, D-53 hotel rooms). */
+const PLACES: Record<string, { kind: string; code: string; first: number }> = {
+  beach_bar: { kind: "sunbed", code: "S", first: 1 },
+  room_service: { kind: "room", code: "O", first: 101 },
+};
 const MISSES = ["ısırgan", "glutensiz ekmek", "yulaf sütü", "vegan tatlı", "mantı", "kafeinsiz"];
 
 /** 0–1, stable per key. */
@@ -80,7 +85,7 @@ async function insertChunks<T>(rows: T[], write: (chunk: T[]) => Promise<unknown
 
 export async function seedStatHistory(
   venueId: string,
-  venue: { slug: string; timeZone: string; locales: readonly string[] },
+  venue: { slug: string; timeZone: string; locales: readonly string[]; kind?: string },
   options: { weeks?: number; now?: Date } = {},
 ): Promise<{ written: boolean; days: number }> {
   const days = pastDays(options.now ?? new Date(), venue.timeZone, (options.weeks ?? 10) * 7);
@@ -92,11 +97,12 @@ export async function seedStatHistory(
       await tx.select({ code: contexts.code }).from(contexts).orderBy(asc(contexts.sort))
     ).map((row) => row.code);
     if (codes.length === 0) {
+      const place = PLACES[venue.kind ?? ""] ?? { kind: "table", code: "M", first: 1 };
       const demo = Array.from({ length: TABLES }, (_, index) => ({
         venueId,
-        code: `M${String(index + 1)}`,
-        kind: "table",
-        name: String(index + 1),
+        code: `${place.code}${String(place.first + index)}`,
+        kind: place.kind,
+        name: String(place.first + index),
         sort: index,
       }));
       await tx.insert(contexts).values(demo);

@@ -27,7 +27,7 @@ export function SadeQuickMenu({
   return (
     <QuickMenu
       venue={venue}
-      lead={lead ?? (config.priceColumns ? <TezgahShowcase venue={venue} /> : undefined)}
+      lead={lead ?? (config.showcase ? <TezgahShowcase venue={venue} /> : undefined)}
       slots={config.priceColumns ? tezgahSlots : baseSlots}
       layout={config.layout}
     />

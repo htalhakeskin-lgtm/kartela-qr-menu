@@ -75,6 +75,7 @@ export function BaseLegalNote({ venue }: LegalNoteProps) {
       <p>
         {ui.vatIncluded} {ui.noServiceCharge} {ui.printedList}
       </p>
+      {venue.items.some((item) => item.alcohol) ? <p className="mt-3">{ui.alcoholNote}</p> : null}
       <p className="mt-3">
         {venue.info?.allergenStatement ? (
           <T text={venue.info.allergenStatement} page={venue.locale} />

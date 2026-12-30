@@ -1,6 +1,8 @@
 # Kartela — Tek altyapı, her mekâna kendi QR menüsü
 
-> **Canlı demo:** [kartela-platform.vercel.app](https://kartela-platform.vercel.app) · [Rakım](https://rakim-kahve.vercel.app) · [Kepçe](https://kepce-lokanta.vercel.app) · **Panel:** [/panel](https://kartela-platform.vercel.app/panel) (giriş sayfasındaki demo hesap düğmeleri)
+> **Canlı demo:** [kartela-platform.vercel.app](https://kartela-platform.vercel.app) · [Rakım](https://rakim-kahve.vercel.app) · [Kepçe](https://kepce-lokanta.vercel.app)
+>
+> **Diğer mekân türleri:** [Merdane Makarna](https://merdane-kartela.vercel.app) · [Hasat](https://hasat-kartela.vercel.app) · [Yosun Sushi](https://yosun-kartela.vercel.app) · [Perde](https://perde-kartela.vercel.app) · [Livar Balık](https://livar-kartela.vercel.app) · [Makam Meyhanesi](https://makam-kartela.vercel.app) · [Kıvılcım Ocakbaşı](https://kivilcim-kartela.vercel.app) · [İmbik](https://imbik-kartela.vercel.app) · [Peksimet Fırın](https://peksimet-kartela.vercel.app) · [Sahanda](https://sahanda-kartela.vercel.app) · [Duble Burger](https://duble-kartela.vercel.app) · [Şezlong](https://sezlong-kartela.vercel.app) · [Revak Otel](https://revak-kartela.vercel.app) · [Kökten](https://kokten-kartela.vercel.app) · **Panel:** [/panel](https://kartela-platform.vercel.app/panel) (giriş sayfasındaki demo hesap düğmeleri)
 > Konsept / demo proje. Platform, mekânlar, kişiler ve fiyatlar kurgusaldır; site gösterim amaçlıdır.
 
 ## Özet
@@ -48,8 +50,8 @@ Tek bir Next.js uygulaması, alan adına bakarak hangi mekânın hangi temayla a
 | Lighthouse (mobil, 3 koşu ortancası) | Performans 0,92–0,97 · Erişilebilirlik 1,00 · İyi uygulamalar 1,00 · SEO: demo `noindex` dışında tam | 8 sayfa (platform, 3 mekân × menü + Keşfet), 2026-12-11 |
 | Kiracı tabloları | 31 tablo, hepsi RLS altında | `src/server/db/tenant/tables` |
 | Yeni mekân | Kepçe ≈ 2 saat (kodsuz yol ≈ 40 dk) | `docs/yeni-mekan.md`, 2026-12-10 |
-| İçerik | 3 mekân · Kepçe 45 ürün × 3 dil · Rakım 29 ürün, 12 hikâye | Tohum çıktısı |
-| Geliştirme | 41 dikey dilim, 62 PR, 26 migration, 6 ADR | Depo |
+| İçerik | 16 mekân (16 tür) · Kepçe 45 ürün × 3 dil · Rakım 29 ürün, 12 hikâye | Tohum çıktısı |
+| Geliştirme | 55 dikey dilim, 64 PR, 26 migration, 6 ADR | Depo |
 
 ## Görseller
 

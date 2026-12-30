@@ -1,11 +1,12 @@
 # İlerleme — Kartela: Çok Mekânlı QR Menü Platformu
 
-> **Son güncelleme:** 2026-11-04 · **Faz:** 4 (Faz 1 dilimleri) · **Sıradaki dilim:** D-02
+> **Son güncelleme:** 2026-12-30 · **Faz:** 7 tamam + 14 örnek mekân · **Sıradaki dilim:** yok
 
 ## Şu an
 
 - **Etkin dilim:** — (Faz 5 kalite kapıları ve Faz 7 portfolyo bitti; demo yayında)
-- **Son yapılan:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
+- **Son yapılan:** D-41…D-54 (2026-12-30): kalan 14 mekân türünün örnek siteleri, Sade'ye 14 görünüm, alkol kuralı (K-65), telefonda konum bilgisi düzeltmesi, CI'da parçalı e2e ve Lighthouse (K-64).
+- **Önceki:** D-40 cila: demo mekânın içerik sürümü (`version`; yükselince yayında demo menü ve istatistik yeniden yazılır, K-63), gün sonu işi demo mekânların günün menüsünü 14 güne tamamlar, Keşfet kapakları CDN'de gösterim oranına kırpılır (Kepçe Keşfet 0,95), Sade Keşfet'te kapak ile başlık arası düzeltildi. D-39: deneme mekânı Kepçe 2026-12-10'da yayında; Blob deposu `kartela-media` aynı gün bağlandı.
 - **Sıradaki adım:** Proje demo olarak tamam. Kalanlar yalnızca canlı müşteri yayınında anlamlı (16 §8): alan adı, e-posta alan adı, hukuki inceleme, izleme, Search Console, gerçek cihaz denemesi.
 
 ## Gözetimsiz çalışma notları
@@ -100,6 +101,25 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | D-38 | Platform tanıtım sayfası: vaka çalışması özeti, mekân vitrinleri, mimari şema (Faz 3 kabuğunun yerini alır) | QR-34 · REQ-034 · SCR-050 | M | P1 | ✅ | 390 + 1440 | 2 e2e (telefonda ilk ekranın yarısından fazlası görsel; vitrin, vaka çalışması, isteğin yolu ve bağlantılar), yükleyici birim testi; ortak matris (taşma, axe, görsel keskinliği, SEO) |
 | D-39 | Deneme mekânı Kepçe, 1 iş günü kabul testi: (a) iki konsept + onay, görsel, içerik (CSV içe aktarma); (b) Sade yapılandırması, matris, inceleme, alan adı, yayın. Adım süreleri `docs/yeni-mekan.md`'ye | QR-35 · REQ-035 | L (2 × M) | P0 | ✅ | 390 + 1440 (TR, AR, Keşfet, Bilgi) | 5 e2e (görünüm statik HTML'de; hafta içi tencereler tam / yarım sütunda ve sesli adlarıyla; pazar boş günün menüsü; yarımsız liste tek fiyat; AR sağdan sola) + görünüm uyum ve kontrast birim testleri; matris Kepçe'yi kendiliğinden kapsar (taşma, axe, görsel keskinliği, SEO, Lighthouse listesi) |
 | D-40 | Cila: performans ince ayarı, boş durumlar, mikro metinler, hareket | — | M | P1 | ✅ | 390 + 1440 (Rakım ve Kepçe Keşfet, Kepçe menü) | 2 birim (kapak kırpma) + 3 entegrasyon (içerik sürümüyle yenileme, günün menüsünü tamamlama ×2) |
+
+### Mekân dilimleri (P2, 2026-12-30)
+
+| Dilim | Kapsam | Plan | Boyut | Öncelik | Durum | Görsel inceleme | Testler |
+|---|---|---|---|---|---|---|---|
+| D-41 | Merdane Makarna (`pasta`, görünüm `hamur`): Taze makarna; kesim ve hamur ürünün içinde seçilir, kesime uyan sos hikâyede | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-42 | Hasat (`restaurant`, görünüm `pancar`): Mevsim lokantası; mevsimi geçen yemek soluk durur ve döneceği ayı yazar, tadım menüsü ayrı | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-43 | Yosun Sushi (`sushi`, görünüm `nori`): Sushi tezgâhı; adet fiyatı, günlük kalan sayısı, ızgara yerleşimi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-44 | Perde (`concept`, görünüm `kadife`): Üç perdelik menü ve parolalı gizli liste "Kulis" | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-45 | Livar Balık (`fish`, görünüm `liman`): Balıkçı; kilo fiyatı, av mevsimi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-46 | Makam Meyhanesi (`meyhane`, görünüm `cini`): Meyhane; tek ve paylaşmalık meze, alkollü içki yalnız fiyat listesi olarak (K-65) | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-47 | Kıvılcım Ocakbaşı (`ocakbasi`, görünüm `kor`): Ocakbaşı; bir, bir buçuk ve duble porsiyon | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-48 | İmbik (`cocktail_bar`, görünüm `bakir`): Kokteyl barı; alkolsüz karışımlar önde, alkollüler yalnız fiyat listesi (K-65) | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-49 | Peksimet Fırın (`bakery`, görünüm `kabuk`): Fırın; ekmeğin sıradaki çıkış saati ve kalan sayısı | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-50 | Sahanda (`breakfast`, görünüm `zeytin`): Bütün gün kahvaltı; kişi başı serpme | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-51 | Duble Burger (`burger`, görünüm `hardal`): Burger; köfte sayısı ve ekler seçenek gruplarında | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-52 | Şezlong (`beach_bar`, görünüm `kumsal`): Alkolsüz plaj barı; karekod şezlong numarasını bilir | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-53 | Revak Otel (`room_service`, görünüm `avlu`): Otel oda servisi; kahvaltı, gün boyu ve gece menüsü saate göre, karekod oda numarasını bilir | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
+| D-54 | Kökten (`plant_based`, görünüm `filiz`): Tamamı bitkisel mutfak; kendin kur kâsesi | P2 · K-64 | S | P2 | ✅ | 390 + 1440 (menü), 390 (Keşfet) | `ornek-mekanlar.spec.ts` + ortak mekân matrisi |
 
 **Kapsam izlenebilirliği:** Plan §5'teki her P0 / P1 özellik ve §6'daki her P0 ekran aşağıdaki dilimlerden birine bağlıdır. Faz 2 sonunda ve Faz 5 başında denetlenir; dilimsiz satır varsa yeni dilim açılır.
 
@@ -240,6 +260,9 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 | 2026-12-10 | D-39 / Kepçe hızlı menü 390 | GK-01, GK-05 | İlk ekranda baskın görsel: ilk Keşfet hikâyesinin kapağı (buharlı tencere), altında hikâyeye bağlantı; krem zemin, lacivert mürekkep, domates yalnızca "Keşfet" etiketinde ve sekme çizgisinde | ✅ |
 | 2026-12-10 | D-39 / Kepçe hızlı menü 390 + 1280 | GK-11, GK-13 | Tam / Yarım sütunları satırdan satıra hizalı; yarımsız bölümde (Çorbalar, İçecekler) başlık yok, fiyat kenarda; fotoğraflı satırda küçük görsel başta, fiyat sütunları kaymıyor | ✅ |
 | 2026-12-10 | D-39 / Kepçe AR 390 | GK-08 | Sağdan sola: sütun başlıkları ve fiyatlar solda, ok ters; Plex Sans Arabic; mekân adı Latin harfli kalıyor (kayıttaki ad) | ✅ |
+| 2026-12-30 | D-41…D-54 / 14 mekânın menüsü (390, 1440) ve Keşfet'i (390) | GK-01, GK-05, GK-08 | Her mekân kendi açılış fotoğrafı, zemin rengi ve başlık yazısıyla ayrılıyor; liste, kart ve ızgara yerleşimleri fotoğrafsız üründe de dolu; yatay taşma yok | ✅ |
+| 2026-12-30 | D-46 / Makam fiyat listesi, koyu takım 390 | GK-08 | Alkollü ürünler görselsiz ve açıklamasız: hacim, derece, marka, fiyat; 18 yaş notu yasal blokta | ✅ |
+| 2026-12-30 | D-52, D-53 / üst çubuk 390 | GK-13 | Sade'de "Şezlong 1" / "Oda 101" telefonda gizliydi; mekân adının altına ikinci satır olarak alındı | ✅ düzeltildi |
 
 ## Kalite kapısı raporu
 
@@ -350,3 +373,6 @@ Faz 1'in son dilimi (D-22) bitip Rakım yayına çıkınca durulur; teslim: yay�
 - 2026-12-10 · D-39 · Hazır temada "mekâna özel ayar"ı serbest renk ve yazı tipi seçimi yerine temanın tanımladığı adlı görünümler olarak kurmak, kontrast ve uyum testini görünüm başına bir kez yazılan bir kayda bağlıyor; yeni mekân yine kodsuz. Tek kök düzen bütün mekânlara hizmet ettiğinde `next/font`'un ön yüklemesi mekâna göre seçilemiyor: kapatınca FCP 0,93 → 1,68 sn (CI'da kapı düştü), açık bırakınca her mekân ötekinin yazı tipini indirir. Çözüm kendi barındırılan alt küme + görünüme göre `<link rel="preload">`; `react-dom`'un `preload()`'ı statik düzende yalnızca RSC yüküne gitti, HTML'e değil. Tarayıcıda seçilen günün menüsü sayfanın üstündeyse yer ayrılmadan CLS 0,22. Tek mekânlı temayı varsayan testler ("Sade = fikstür") ikinci mekânda kırıldı: testler kayıttan türetilmeli. **Sisteme taşı:** 20-gorsel-kalite (hazır temada görünüm kataloğu), iskelet tema notu.
 - 2026-12-11 · D-40 · "Yalnız boş mekâna yaz" kuralı panel düzenlemelerini korurken demo içeriğin güncellenmesini de kilitliyordu; içerik dosyasına sürüm numarası koyup yalnız demo kipindeki mekânı ve yalnız sürüm yükselince yeniden yazmak iki ihtiyacı ayırdı. Tohumun "önümüzdeki 14 gün" gibi zamana bağlı içeriği de bir kez yazılınca demo iki hafta sonra boşalıyor; bu tür içerik gün sonu işinde tamamlanmalı. Lighthouse'un simüle LCP'sinde dış CDN görselinin süresi bayt kadar bağlantı kurulumundan da geliyor: dikey kapağı kırpmak baytı beşte bire indirdi, LCP'yi değiştirmedi (Kepçe'de kazanç `priority` ile geldi).
 - 2026-12-11 · Faz 5 · Yönetici kılavuzu "panel modülüyle aynı dilimde" kuralına rağmen hiç yazılmamıştı; kalite kapısı onu ancak Faz 5'te yakaladı. Kılavuzu dilim kapanış listesine bağlamak (B maddesi) yetmiyor, PR şablonunda kutucuk olmalı. Klavye turu otomatikleştirilince eksik "İçeriğe geç" bağlantısı hemen görüldü: platform ve panelde vardı, mekân kabuklarında yoktu.
+- 2026-12-30 · D-41…D-54 · Hazır temanın üst çubuğu konum bilgisini ("Masa 3") dar ekranda gizliyordu; önceki test yalnız özel temayı (Rakım) denetlediği için görülmedi. Karekodla gelen misafir hep telefondadır: konumla ilgili her test hazır temada ve telefon genişliğinde de koşmalı.
+- 2026-12-30 · D-41…D-54 · On dört mekân yeni bileşen istemeden açıldı: fark, görünüm kaydından (renk, başlık yazısı, yerleşim) ve menü motorunun alanlarından (kilo, kalan sayısı, çıkış saati, mevsim, saat aralığı) geldi. İçerik yazımını kısa yardımcılara (`_yazim.ts`) almak tekrarı kaldırdı.
+- 2026-12-30 · D-41…D-54 · Mekân matrisi mekân sayısıyla çarpılarak büyür; CI'da e2e ve Lighthouse'u dörder parçaya bölmek denetimi eksiltmeden süreyi tuttu.

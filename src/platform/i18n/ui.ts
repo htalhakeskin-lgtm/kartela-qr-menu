@@ -57,6 +57,9 @@ export type UiText = {
   unavailable: string;
   vatIncluded: string;
   noServiceCharge: string;
+  /** BR-YSL-004: strength and brand of an alcoholic drink; the note under a menu that lists any. */
+  alcohol: string;
+  alcoholNote: string;
   printedList: string;
   allergenStatement: string;
   demoNote: string;
@@ -198,6 +201,8 @@ const tr: UiText = {
   unavailable: "Bugün yok",
   vatIncluded: "Fiyatlara KDV dahildir.",
   noServiceCharge: "Servis, masa ya da kuver ücreti alınmaz.",
+  alcohol: "Alkol",
+  alcoholNote: "Alkollü içkiler 18 yaşını doldurmamış kişilere satılmaz ve sunulmaz.",
   printedList: "Basılı fiyat listesini isteyebilirsiniz.",
   allergenStatement:
     "Ürünlerimiz alerjen içeren malzemelerle aynı mutfakta hazırlanır. Alerjiniz varsa sipariş vermeden önce personele bildirin.",
@@ -341,6 +346,8 @@ const en: UiText = {
   unavailable: "Not today",
   vatIncluded: "Prices include VAT.",
   noServiceCharge: "No service, table or cover charge.",
+  alcohol: "Alcohol",
+  alcoholNote: "Alcoholic drinks are not sold or served to anyone under 18.",
   printedList: "A printed price list is available on request.",
   allergenStatement:
     "Our dishes are prepared in a kitchen that handles allergens. Please tell our staff about any allergy before you order.",
@@ -483,6 +490,8 @@ const ar: UiText = {
   unavailable: "غير متوفر اليوم",
   vatIncluded: "الأسعار تشمل ضريبة القيمة المضافة.",
   noServiceCharge: "لا توجد رسوم خدمة أو طاولة.",
+  alcohol: "الكحول",
+  alcoholNote: "لا تُباع المشروبات الكحولية ولا تُقدَّم لمن هم دون 18 عامًا.",
   printedList: "يمكنكم طلب قائمة الأسعار المطبوعة.",
   allergenStatement:
     "تُحضَّر أطباقنا في مطبخ يتعامل مع مسببات الحساسية. يرجى إبلاغ الموظفين بأي حساسية قبل الطلب.",

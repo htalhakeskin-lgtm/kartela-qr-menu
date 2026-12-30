@@ -5,7 +5,8 @@ import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 
 import { themeMeta } from "@/themes/meta";
-import { SADE_LOOKS, sadeLookName } from "@/themes/sade/looks";
+import { SADE_LOOK_COLORS } from "@/themes/sade/look-colors";
+import { sadeLookName } from "@/themes/sade/looks";
 
 import { THEMES } from "../tenant/registry-schema";
 import type { ThemeTokens } from "./contract";
@@ -62,21 +63,20 @@ describe("BR-TMA-002: theme conformance (contract ↔ CSS)", () => {
     },
   );
 
-  it.each(Object.entries(SADE_LOOKS).filter(([, look]) => "colors" in look))(
+  it.each(Object.entries(SADE_LOOK_COLORS))(
     "BR-TMA-002: Sade look %s declares its colours in sade.css, light and dark",
     (name, look) => {
       const css = readFileSync(
         path.join(process.cwd(), "src", "themes", "sade", "sade.css"),
         "utf8",
       );
-      if (!("colors" in look)) return;
       expectSame(
-        look.colors.light,
+        look.light,
         cssBlock(css, new RegExp(`:root\\[data-gorunum="${name}"\\] `)),
         `${name} light`,
       );
       expectSame(
-        look.colors.dark,
+        look.dark,
         cssBlock(css, new RegExp(`:root\\[data-gorunum="${name}"\\]\\[data-renk="koyu"\\]`)),
         `${name} koyu`,
       );

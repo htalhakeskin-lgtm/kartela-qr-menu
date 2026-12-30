@@ -1,0 +1,1 @@
+On the first day onions melt over a low flame, on the second the chickpeas are mashed and rest with tahini, on the third the topik is wrapped. Inside are cinnamon and currants. Eat it cold, with a squeeze of lemon.

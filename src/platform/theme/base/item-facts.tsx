@@ -50,6 +50,12 @@ export function BaseItemFacts({
           : `${formatNumber(item.volumeMl ?? 0)} ml`,
     });
   }
+  if (item.alcohol) {
+    facts.push({
+      label: ui.alcohol,
+      value: `%${formatNumber(item.alcohol.abvTenths / 10)} · ${item.alcohol.brand}`,
+    });
+  }
   if (item.spiceLevel > 0) facts.push({ label: ui.spice, value: ui.spiceLevels[item.spiceLevel] });
   if (item.origin)
     facts.push({ label: ui.origin, value: <T text={item.origin} page={venue.locale} /> });

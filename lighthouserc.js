@@ -14,8 +14,26 @@ const base = `http://localhost:${port}`;
 // Platform home + legal text template + the venue matrix (D-22): every venue's quick menu and
 // Keşfet on its own host (ADR-0002 v2; Chrome resolves *.localhost). The fixture venue runs Sade
 // (the e2e job seeds it). A venue added with `pnpm mekan:yeni` is added to this list.
-const venueSlugs = ["rakim", "ornek", "kepce"];
-const urls = [
+const venueSlugs = [
+  "rakim",
+  "ornek",
+  "kepce",
+  "merdane",
+  "hasat",
+  "yosun",
+  "perde",
+  "livar",
+  "makam",
+  "kivilcim",
+  "imbik",
+  "peksimet",
+  "sahanda",
+  "duble",
+  "sezlong",
+  "revak",
+  "kokten",
+];
+const allUrls = [
   `${base}/`,
   `${base}/kvkk`,
   ...venueSlugs.flatMap((slug) => [
@@ -23,6 +41,10 @@ const urls = [
     `http://${slug}.localhost:${port}/kesfet`,
   ]),
 ];
+// LHCI_SHARD="2/4": CI measures the pages on several runners at once, each page on one (K-64).
+// Never two Lighthouse runs on one machine: they would share the processor and the scores drop.
+const [shard, shards] = (process.env.LHCI_SHARD ?? "1/1").split("/").map(Number);
+const urls = allUrls.filter((_, index) => index % shards === shard - 1);
 
 // Category scores are judged on the median run of the three ("median-run"); the default would
 // take the best run, which hid a 0.93 performance run behind a 0.99 one (D-01 CI).
